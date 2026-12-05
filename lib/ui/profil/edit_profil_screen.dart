@@ -269,25 +269,27 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
             return Column(
               children: [
                 ProfilHeader(
+                  title: 'Edit Profil',
                   showBack: true,
+                  showHelp: false,
                   horizontalPadding: h,
                   controller: widget.controller,
                 ),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(h, 8, h, 24),
+                    padding: EdgeInsets.fromLTRB(h, 4, h, 24),
                     children: [
                       InkWell(
                         key: const Key('edit_profile_photo_button'),
                         onTap: _isBusy ? null : _pickAndStagePhoto,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
                           child: Row(
                             children: [
                               _pickingPhoto
                                   ? const SizedBox(
-                                      width: 44,
-                                      height: 44,
+                                      width: 48,
+                                      height: 48,
                                       child: Padding(
                                         padding: EdgeInsets.all(10),
                                         child: CircularProgressIndicator(
@@ -302,15 +304,15 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                           ?.profilePicture,
                                       baseUrl: widget.controller.baseUrl,
                                       previewBytes: _pendingPhotoBytes,
-                                      radius: 22,
+                                      radius: 24,
                                       backgroundColor: AppColors.color1,
                                       fallback: const Icon(
                                         Icons.person_outline,
                                         color: Colors.white,
-                                        size: 22,
+                                        size: 24,
                                       ),
                                     ),
-                              const SizedBox(width: 12),
+                              const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -322,20 +324,18 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 ? 'Foto baru dipilih (tekan Simpan)'
                                                 : 'Edit foto profil'),
                                       style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: _pendingPhotoBytes != null
-                                            ? FontWeight.w600
-                                            : FontWeight.normal,
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w600,
                                         color: _pendingPhotoBytes != null
                                             ? AppColors.color1
-                                            : AppColors.secondaryText,
+                                            : AppColors.text,
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: 3),
                                     const Text(
                                       'Rasio bebas (crop lingkaran), maks. 2 MB',
                                       style: TextStyle(
-                                        fontSize: 10,
+                                        fontSize: 12.5,
                                         color: AppColors.secondaryText,
                                       ),
                                     ),
@@ -350,7 +350,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                   ),
                                   icon: const Icon(
                                     Icons.close,
-                                    size: 18,
+                                    size: 20,
                                     color: AppColors.secondaryText,
                                   ),
                                 ),
@@ -388,26 +388,29 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                         thickness: 1,
                         color: Colors.black26,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 18),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: FilledButton(
                           key: const Key('edit_profil_save_button'),
                           onPressed: (_hasChanges && !_isBusy) ? _save : null,
                           style: FilledButton.styleFrom(
-                            minimumSize: const Size(0, 36),
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            minimumSize: const Size(0, 42),
+                            padding: const EdgeInsets.symmetric(horizontal: 22),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
                                 AppTheme.cardRadius,
                               ),
                             ),
-                            textStyle: const TextStyle(fontSize: 12),
+                            textStyle: const TextStyle(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           child: _saving
                               ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
+                                  width: 18,
+                                  height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
                                     color: Colors.white,
@@ -442,12 +445,13 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: AppColors.text),
-              const SizedBox(width: 6),
+              Icon(icon, size: 18, color: AppColors.text),
+              const SizedBox(width: 8),
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -455,7 +459,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                 const SizedBox(width: 6),
                 const Icon(
                   Icons.lock_outline,
-                  size: 12,
+                  size: 14,
                   color: AppColors.secondaryText,
                 ),
               ],
@@ -471,13 +475,13 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
             onChanged: readOnly ? null : (_) => setState(() {}),
             onSubmitted: readOnly ? null : (_) => _save(),
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 15.5,
               color: readOnly ? AppColors.secondaryText : AppColors.text,
             ),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 color: AppColors.secondaryText,
               ),
               isDense: true,

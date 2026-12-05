@@ -5,6 +5,7 @@ import 'package:path_mobile/data/pengajar/pengajar_model.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -62,6 +63,18 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
   Future<void> _editKelas() async {
     if (!_isGuru) return;
     final updated = await editKelasWithDialog(
+      context,
+      _class,
+      widget.controller,
+    );
+    if (updated != null && mounted) {
+      setState(() => _class = updated);
+    }
+  }
+
+  Future<void> _changeBanner() async {
+    if (!_isGuru && !(widget.controller?.isAdmin ?? false)) return;
+    final updated = await changeKelasBannerWithDialog(
       context,
       _class,
       widget.controller,
@@ -347,254 +360,212 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
             constraints.maxWidth,
             maxWidth: 960,
           );
-          return Column(
-            children: [
-              Padding(
-                padding: alignedBackTitlePadding(h),
-                child: Row(
+          final canManageClass =
+              _isGuru || (widget.controller?.isAdmin ?? false);
+          final tabBar = TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            indicatorSize: TabBarIndicatorSize.label,
+            indicatorColor: AppColors.color1,
+            labelColor: AppColors.color1,
+            unselectedLabelColor: AppColors.secondaryText,
+            labelStyle: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 15),
+            dividerColor: Colors.black12,
+            padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
+            tabs: const [
+              Tab(text: 'Materi'),
+              Tab(text: 'Tugas'),
+              Tab(text: 'Anggota'),
+            ],
+          );
+          return NestedScrollView(
+            headerSliverBuilder: (context, _) => [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: BackTitleRow(title: _class.title)),
-                    if (_isGuru)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: IconButton(
-                          tooltip: 'Edit kelas',
-                          onPressed: _editKelas,
-                          icon: const Icon(
-                            Icons.edit_outlined,
-                            color: AppColors.text,
-                          ),
-                        ),
+                    Padding(
+                      padding: alignedBackTitlePadding(h),
+                      child: const BackTitleRow(title: 'Detail Kelas'),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(h, 2, h, 8),
+                      child: ClassDetailHeader(
+                        classData: _class,
+                        baseUrl: widget.controller?.baseUrl,
+                        showCodePill: false,
+                        onEditClass: _isGuru ? _editKelas : null,
+                        onChangeBanner: canManageClass ? _changeBanner : null,
                       ),
+                    ),
                   ],
                 ),
               ),
-              if (_class.description.isNotEmpty)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(h, 0, h, 8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      _class.description,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.secondaryText,
-                      ),
-                    ),
-                  ),
-                ),
-              TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                indicatorSize: TabBarIndicatorSize.label,
-                indicatorColor: AppColors.text,
-                labelColor: AppColors.text,
-                unselectedLabelColor: AppColors.secondaryText,
-                labelStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-                unselectedLabelStyle: const TextStyle(fontSize: 13),
-                dividerColor: Colors.transparent,
-                padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
-                tabs: const [
-                  Tab(text: 'Materi'),
-                  Tab(text: 'Tugas'),
-                  Tab(text: 'Anggota'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    _isLoading && _materiList.isEmpty
-                        ? const Center(child: CircularProgressIndicator())
-                        : _buildMateriTab(h),
-                    _isLoading && _tugasList.isEmpty
-                        ? const Center(child: CircularProgressIndicator())
-                        : _buildTugasTab(h),
-                    AnggotaKelasTab(
-                      kodeKelas: _class.code,
-                      baseUrl: widget.controller?.baseUrl,
-                      currentUserId: widget.controller?.currentUserId,
-                      isAdmin: widget.controller?.isAdmin ?? false,
-                      loadMembers: widget.controller == null
-                          ? null
-                          : () =>
-                                widget.controller!.getListAnggota(_class.code),
-                      onPromoteToGuru: _isGuru && widget.controller != null
-                          ? (member) => widget.controller!.promoteToGuru(
-                              _class.code,
-                              member.penggunaId,
-                            )
-                          : null,
-                      onDemoteToMurid: _isGuru && widget.controller != null
-                          ? (member) => widget.controller!.demoteToMurid(
-                              _class.code,
-                              member.penggunaId,
-                            )
-                          : null,
-                      horizontalPadding: h,
-                    ),
-                  ],
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: PinnedHeaderBarDelegate(
+                  height: tabBar.preferredSize.height,
+                  child: tabBar,
                 ),
               ),
             ],
+            body: TabBarView(
+              children: [
+                _isLoading && _materiList.isEmpty
+                    ? const Center(child: CircularProgressIndicator())
+                    : _buildMateriTab(h),
+                _isLoading && _tugasList.isEmpty
+                    ? const Center(child: CircularProgressIndicator())
+                    : _buildTugasTab(h),
+                AnggotaKelasTab(
+                  kodeKelas: _class.code,
+                  baseUrl: widget.controller?.baseUrl,
+                  currentUserId: widget.controller?.currentUserId,
+                  isAdmin: widget.controller?.isAdmin ?? false,
+                  loadMembers: widget.controller == null
+                      ? null
+                      : () => widget.controller!.getListAnggota(_class.code),
+                  onPromoteToGuru: _isGuru && widget.controller != null
+                      ? (member) => widget.controller!.promoteToGuru(
+                          _class.code,
+                          member.penggunaId,
+                        )
+                      : null,
+                  onDemoteToMurid: _isGuru && widget.controller != null
+                      ? (member) => widget.controller!.demoteToMurid(
+                          _class.code,
+                          member.penggunaId,
+                        )
+                      : null,
+                  onKickMurid: canManageClass && widget.controller != null
+                      ? (member) => widget.controller!.kickMurid(
+                          _class.code,
+                          member.penggunaId,
+                        )
+                      : null,
+                  horizontalPadding: h,
+                ),
+              ],
+            ),
           );
         },
       ),
     );
   }
 
-  Widget _buildEmptyRefreshable(String emptyLabel) {
-    return RefreshIndicator(
-      onRefresh: _loadPosts,
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      emptyLabel,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.secondaryText),
-                    ),
-                    if (_errorMessage != null) ...[
-                      const SizedBox(height: 12),
-                      ElevatedButton(
-                        onPressed: _loadPosts,
-                        style: AppTheme.softCompactButton,
-                        child: const Text('Coba Lagi'),
-                      ),
-                    ],
+  Widget _buildMateriTab(double horizontalPadding) {
+    final header = _isGuru
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ClassCodeCard(
+              classData: _class,
+              trailingAction: FilledButton.icon(
+                onPressed: () => openPage(
+                  context,
+                  breadcrumb: [
+                    widget.breadcrumbRoot,
+                    _class.title,
+                    'Buat Materi',
                   ],
+                  page: BuatMateriScreen(
+                    classData: _class,
+                    controller: widget.controller,
+                    breadcrumbRoot: widget.breadcrumbRoot,
+                    onCreated: _handleMateriCreated,
+                  ),
                 ),
+                icon: const Icon(Icons.add_box_outlined, size: 18),
+                label: const Text('Buat Materi'),
               ),
             ),
-          ),
+          )
+        : null;
+
+    return RefreshIndicator(
+      onRefresh: _loadPosts,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          horizontalPadding,
+          12,
+          horizontalPadding,
+          20,
         ),
+        children: [
+          ?header,
+          if (_materiList.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Belum ada materi',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.secondaryText),
+                  ),
+                  if (_errorMessage != null) ...[
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: _loadPosts,
+                      style: AppTheme.softCompactButton,
+                      child: const Text('Coba Lagi'),
+                    ),
+                  ],
+                ],
+              ),
+            )
+          else
+            for (var i = 0; i < _materiList.length; i++) ...[
+              if (i > 0) const SizedBox(height: 10),
+              PostCard(
+                icon: Icons.menu_book_outlined,
+                label: 'Materi Baru:',
+                title: _materiList[i].title,
+                date: _materiList[i].postedAt,
+                onTap: () => openPage(
+                  context,
+                  breadcrumb: [
+                    widget.breadcrumbRoot,
+                    _class.title,
+                    _materiList[i].title,
+                  ],
+                  page: PengajarMateriDetailScreen(
+                    materi: _materiList[i],
+                    isGuru: _isGuru,
+                    controller: widget.controller,
+                    jenjang: _class.grade,
+                    baseUrl: widget.controller?.baseUrl,
+                    onEdit: _isGuru ? () => _editMateri(_materiList[i]) : null,
+                    onDelete:
+                        _isGuru ? () => _deleteMateri(_materiList[i]) : null,
+                  ),
+                ),
+                menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
+                onMenuItemSelected: _isGuru
+                    ? (idx) {
+                        if (idx == 0) {
+                          _editMateri(_materiList[i]);
+                        } else {
+                          _deleteMateri(_materiList[i]);
+                        }
+                      }
+                    : null,
+              ),
+            ],
+        ],
       ),
     );
   }
 
-  Widget _buildMateriTab(double horizontalPadding) {
-    return Column(
-      children: [
-        if (_isGuru)
-          SizedBox(
-            width: double.infinity,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                horizontalPadding,
-                12,
-                horizontalPadding,
-                12,
-              ),
-              child: Wrap(
-                spacing: 16,
-                runSpacing: 12,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  ClassCodeCard(classData: _class),
-                  ElevatedButton.icon(
-                    style: AppTheme.softCompactButton,
-                    onPressed: () => openPage(
-                      context,
-                      breadcrumb: [
-                        widget.breadcrumbRoot,
-                        _class.title,
-                        'Buat Materi',
-                      ],
-                      page: BuatMateriScreen(
-                        classData: _class,
-                        controller: widget.controller,
-                        breadcrumbRoot: widget.breadcrumbRoot,
-                        onCreated: _handleMateriCreated,
-                      ),
-                    ),
-                    icon: const Icon(Icons.add_box_outlined, size: 18),
-                    label: const Text('Buat Materi'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        Expanded(
-          child: _materiList.isEmpty
-              ? _buildEmptyRefreshable('Belum ada materi')
-              : RefreshIndicator(
-                  onRefresh: _loadPosts,
-                  child: ListView.separated(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      _isGuru ? 0 : 12,
-                      horizontalPadding,
-                      16,
-                    ),
-                    itemCount: _materiList.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (context, i) {
-                      final m = _materiList[i];
-                      return PostCard(
-                        icon: Icons.menu_book_outlined,
-                        label: 'Materi Baru:',
-                        title: m.title,
-                        date: m.postedAt,
-                        onTap: () => openPage(
-                          context,
-                          breadcrumb: [
-                            widget.breadcrumbRoot,
-                            _class.title,
-                            m.title,
-                          ],
-                          page: PengajarMateriDetailScreen(
-                            materi: m,
-                            isGuru: _isGuru,
-                            controller: widget.controller,
-                            jenjang: _class.grade,
-                            baseUrl: widget.controller?.baseUrl,
-                            onEdit: _isGuru ? () => _editMateri(m) : null,
-                            onDelete: _isGuru ? () => _deleteMateri(m) : null,
-                          ),
-                        ),
-                        menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
-                        onMenuItemSelected: _isGuru
-                            ? (idx) {
-                                if (idx == 0) {
-                                  _editMateri(m);
-                                } else {
-                                  _deleteMateri(m);
-                                }
-                              }
-                            : null,
-                      );
-                    },
-                  ),
-                ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildTugasTab(double horizontalPadding) {
-    return Column(
-      children: [
-        if (_isGuru)
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              horizontalPadding,
-              12,
-              horizontalPadding,
-              12,
-            ),
+    final header = _isGuru
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 12),
             child: Align(
               alignment: Alignment.centerLeft,
               child: ElevatedButton.icon(
@@ -618,79 +589,100 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                 label: const Text('Tambah Tugas'),
               ),
             ),
-          ),
-        Expanded(
-          child: _tugasList.isEmpty
-              ? _buildEmptyRefreshable('Belum ada tugas')
-              : RefreshIndicator(
-                  onRefresh: _loadPosts,
-                  child: ListView.separated(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      _isGuru ? 0 : 12,
-                      horizontalPadding,
-                      16,
+          )
+        : null;
+
+    return RefreshIndicator(
+      onRefresh: _loadPosts,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          horizontalPadding,
+          12,
+          horizontalPadding,
+          20,
+        ),
+        children: [
+          ?header,
+          if (_tugasList.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Belum ada tugas',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.secondaryText),
+                  ),
+                  if (_errorMessage != null) ...[
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: _loadPosts,
+                      style: AppTheme.softCompactButton,
+                      child: const Text('Coba Lagi'),
                     ),
-                    itemCount: _tugasList.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (context, i) {
-                      final t = _tugasList[i];
-                      return PostCard(
-                        icon: Icons.list_alt_outlined,
-                        label: 'Tugas Baru:',
-                        title: t.title,
-                        date: t.postedAt,
-                        onTap: () => openPage(
-                          context,
-                          breadcrumb: [
-                            widget.breadcrumbRoot,
-                            _class.title,
-                            t.title,
-                          ],
-                          page: PengajarTugasDetailScreen(
-                            classData: _class,
-                            tugas: t,
-                            isGuru: _isGuru,
-                            controller: widget.controller,
-                            baseUrl: widget.controller?.baseUrl,
-                            onEdited: _isGuru
-                                ? (draft) => _handleTugasEdited(t, draft)
-                                : null,
-                            onDelete: _isGuru ? () => _deleteTugas(t) : null,
-                          ),
-                        ),
-                        menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
-                        onMenuItemSelected: _isGuru
-                            ? (idx) {
-                                if (idx == 0) {
-                                  openPage(
-                                    context,
-                                    breadcrumb: [
-                                      widget.breadcrumbRoot,
-                                      _class.title,
-                                      'Tugas',
-                                      'Edit Tugas',
-                                    ],
-                                    page: TugasFormScreen(
-                                      classData: _class,
-                                      existing: t,
-                                      controller: widget.controller,
-                                      onSaved: (draft) =>
-                                          _handleTugasEdited(t, draft),
-                                    ),
-                                  );
-                                } else {
-                                  _deleteTugas(t);
-                                }
-                              }
-                            : null,
-                      );
-                    },
+                  ],
+                ],
+              ),
+            )
+          else
+            for (var i = 0; i < _tugasList.length; i++) ...[
+              if (i > 0) const SizedBox(height: 10),
+              PostCard(
+                icon: Icons.list_alt_outlined,
+                label: 'Tugas Baru:',
+                title: _tugasList[i].title,
+                date: _tugasList[i].postedAt,
+                onTap: () => openPage(
+                  context,
+                  breadcrumb: [
+                    widget.breadcrumbRoot,
+                    _class.title,
+                    _tugasList[i].title,
+                  ],
+                  page: PengajarTugasDetailScreen(
+                    classData: _class,
+                    tugas: _tugasList[i],
+                    isGuru: _isGuru,
+                    controller: widget.controller,
+                    baseUrl: widget.controller?.baseUrl,
+                    onEdited: _isGuru
+                        ? (draft) => _handleTugasEdited(_tugasList[i], draft)
+                        : null,
+                    onDelete:
+                        _isGuru ? () => _deleteTugas(_tugasList[i]) : null,
                   ),
                 ),
-        ),
-      ],
+                menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
+                onMenuItemSelected: _isGuru
+                    ? (idx) {
+                        if (idx == 0) {
+                          openPage(
+                            context,
+                            breadcrumb: [
+                              widget.breadcrumbRoot,
+                              _class.title,
+                              'Tugas',
+                              'Edit Tugas',
+                            ],
+                            page: TugasFormScreen(
+                              classData: _class,
+                              existing: _tugasList[i],
+                              controller: widget.controller,
+                              onSaved: (draft) =>
+                                  _handleTugasEdited(_tugasList[i], draft),
+                            ),
+                          );
+                        } else {
+                          _deleteTugas(_tugasList[i]);
+                        }
+                      }
+                    : null,
+              ),
+            ],
+        ],
+      ),
     );
   }
 }

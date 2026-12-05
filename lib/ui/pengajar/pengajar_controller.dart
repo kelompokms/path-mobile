@@ -9,6 +9,7 @@ export 'package:path_mobile/data/kelas/kelas_repository.dart'
     show ExplainMateriAiResult;
 export 'package:path_mobile/data/pengajar/pengajar_repository.dart'
     show AssessmentCheckAiResult, GeneratedMateriAiResult, KoreksiAiResult;
+import 'package:path_mobile/utils/class_banner_helper.dart';
 import 'package:path_mobile/utils/lampiran_helper.dart';
 
 class PengajarController extends ChangeNotifier {
@@ -94,14 +95,19 @@ class PengajarController extends ChangeNotifier {
     String deskripsi = '',
     required String gradeInput,
     String? tahunAjaran,
+    String? banner,
   }) async {
     if (_disposed) return null;
     _isLoading = true;
     _errorMessage = null;
     _safeNotify();
 
+    final existingCodes = _listKelas.map((k) => k.kodeKelas).toSet();
     final tingkat = parseTingkat(gradeInput);
     final normalizedTahunAjaran = (tahunAjaran ?? '').trim();
+    final resolvedBanner = (banner != null && banner.trim().isNotEmpty)
+        ? ClassBannerManager.normalizeBannerValue(banner)
+        : ClassBannerManager.instance.pickRandomDefaultBanner();
 
     final err = await _repo.createKelas(
       CreateKelasRequest(
@@ -111,6 +117,7 @@ class PengajarController extends ChangeNotifier {
         tahunAjaran: normalizedTahunAjaran.isEmpty
             ? defaultTahunAjaran()
             : normalizedTahunAjaran,
+        banner: resolvedBanner,
       ),
     );
     if (_disposed) return err;
@@ -123,6 +130,15 @@ class PengajarController extends ChangeNotifier {
     }
 
     await getListKelas();
+    for (final k in _listKelas) {
+      if (!existingCodes.contains(k.kodeKelas) && k.kodeKelas.isNotEmpty) {
+        final effectiveBanner = k.banner.isNotEmpty ? k.banner : resolvedBanner;
+        await ClassBannerManager.instance.saveBannerForClass(
+          k.kodeKelas,
+          effectiveBanner,
+        );
+      }
+    }
     return null;
   }
 
@@ -130,13 +146,17 @@ class PengajarController extends ChangeNotifier {
     String kodeKelas, {
     required String nama,
     required String deskripsi,
+    String? banner,
   }) async {
     final (updated, err) = await _repo.updateKelas(
       kodeKelas,
-      UpdateKelasRequest(nama: nama, deskripsi: deskripsi),
+      UpdateKelasRequest(nama: nama, deskripsi: deskripsi, banner: banner),
     );
     if (err != null || updated == null) {
       return (null, err ?? 'Gagal memperbarui kelas');
+    }
+    if (banner != null && banner.trim().isNotEmpty) {
+      await ClassBannerManager.instance.saveBannerForClass(kodeKelas, banner);
     }
     if (_disposed) return (updated, null);
 
@@ -146,6 +166,35 @@ class PengajarController extends ChangeNotifier {
       _safeNotify();
     }
     return (updated, null);
+  }
+
+  Future<String?> updateBannerKelas(
+    String kodeKelas,
+    String banner, {
+    String? nama,
+    String? deskripsi,
+  }) async {
+    final normalized = ClassBannerManager.normalizeBannerValue(banner);
+    final idx = _listKelas.indexWhere((k) => k.kodeKelas == kodeKelas);
+    final existing = idx != -1 ? _listKelas[idx] : null;
+    final (updated, err) = await _repo.updateBannerKelas(
+      kodeKelas,
+      normalized,
+      nama: nama ?? existing?.nama,
+      deskripsi: deskripsi ?? existing?.deskripsi,
+    );
+    if (err != null) return err;
+
+    if (!_disposed && idx != -1) {
+      _listKelas[idx] = (updated ?? _listKelas[idx]).copyWith(
+        banner: (updated?.banner.isNotEmpty ?? false)
+            ? updated!.banner
+            : normalized,
+      );
+      _safeNotify();
+    }
+    await ClassBannerManager.instance.saveBannerForClass(kodeKelas, normalized);
+    return null;
   }
 
   @override
@@ -160,6 +209,10 @@ class PengajarController extends ChangeNotifier {
 
   Future<String?> demoteToMurid(String kodeKelas, int penggunaId) {
     return _repo.demoteToMurid(kodeKelas, penggunaId);
+  }
+
+  Future<String?> kickMurid(String kodeKelas, int penggunaId) {
+    return _repo.kickMurid(kodeKelas, penggunaId);
   }
 
   List<String> resolveLampiranPaths(List<LampiranItem> items) {

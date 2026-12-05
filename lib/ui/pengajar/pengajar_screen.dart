@@ -143,7 +143,7 @@ class _TeachingClassesSectionState extends State<TeachingClassesSection> {
             final width = constraints.maxWidth;
             final h = responsiveHorizontalInset(
               width,
-              maxWidth: ResponsiveBreakpoints.wide,
+              maxWidth: 960,
             );
 
             return Column(
@@ -155,8 +155,8 @@ class _TeachingClassesSectionState extends State<TeachingClassesSection> {
                       padding: EdgeInsets.fromLTRB(h, 12, h, 12),
                       child: Text(
                         widget.headerTitle,
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
                       ),
@@ -165,24 +165,21 @@ class _TeachingClassesSectionState extends State<TeachingClassesSection> {
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: widget.controller.getListKelas,
-                    child: GridView.builder(
+                    child: ListView.separated(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: responsiveListPadding(
                         width,
-                        maxWidth: ResponsiveBreakpoints.wide,
+                        maxWidth: 960,
                         top: 0,
-                        bottom: 16,
-                      ),
-                      gridDelegate: responsiveClassGridDelegate(
-                        context,
-                        width,
-                        maxContentWidth: ResponsiveBreakpoints.wide,
+                        bottom: 20,
                       ),
                       itemCount: classes.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
                       itemBuilder: (context, i) {
                         final item = classes[i];
                         return ClassCard(
                           data: item,
+                          baseUrl: widget.controller.baseUrl,
                           onTap: () => openPage(
                             context,
                             breadcrumb: [widget.breadcrumbRoot, item.title],
@@ -197,6 +194,14 @@ class _TeachingClassesSectionState extends State<TeachingClassesSection> {
                             (
                               label: 'Edit kelas',
                               onSelected: () => editKelasWithDialog(
+                                context,
+                                item,
+                                widget.controller,
+                              ),
+                            ),
+                            (
+                              label: 'Ubah banner kelas',
+                              onSelected: () => changeKelasBannerWithDialog(
                                 context,
                                 item,
                                 widget.controller,

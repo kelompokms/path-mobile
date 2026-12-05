@@ -69,6 +69,14 @@ flutter:
   assets:
     - assets/images/google.svg
     - assets/images/path.svg
+    - assets/banners/banner_ocean.svg
+    - assets/banners/banner_emerald.svg
+    - assets/banners/banner_sunset.svg
+    - assets/banners/banner_indigo.svg
+    - assets/banners/banner_teal.svg
+    - assets/banners/banner_crimson.svg
+    - assets/banners/banner_violet.svg
+    - assets/banners/banner_slate.svg
 
   # To add assets to your application, add an assets section, like this:
   # assets:

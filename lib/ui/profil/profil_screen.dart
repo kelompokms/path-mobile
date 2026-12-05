@@ -156,7 +156,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                         child: Text(
                                           'Foto profil',
                                           style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.text,
                                           ),
@@ -207,9 +207,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                         ),
                                       ),
                                       style: FilledButton.styleFrom(
-                                        minimumSize: const Size(0, 36),
+                                        minimumSize: const Size(0, 42),
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 18,
+                                          horizontal: 20,
                                         ),
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
@@ -217,7 +217,8 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                           ),
                                         ),
                                         textStyle: const TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                       child: const Text('Edit profil'),
@@ -240,9 +241,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                           elevation: AppTheme.cardElevation,
                                           shadowColor: AppTheme.shadowColor,
                                           side: AppTheme.thinBorderSide,
-                                          minimumSize: const Size(0, 36),
+                                          minimumSize: const Size(0, 42),
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 18,
+                                            horizontal: 20,
                                           ),
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
@@ -250,7 +251,8 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                             ),
                                           ),
                                           textStyle: const TextStyle(
-                                            fontSize: 12,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                         child: const Text('Ganti password'),

@@ -8,7 +8,6 @@ import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_items.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_tugas_detail_screen.dart';
 import 'package:path_mobile/utils/date_time_helper.dart';
-import 'package:path_mobile/utils/lampiran_helper.dart';
 
 class TugasFormScreen extends StatefulWidget {
   final ClassItem classData;
@@ -170,7 +169,8 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Judul',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
                       ),
@@ -180,13 +180,13 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 17,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ketikkan judul tugas',
                         hintStyle: TextStyle(
-                          fontSize: 16,
+                          fontSize: 17,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -199,7 +199,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                         child: Text(
                           'Isian wajib diisi',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12.5,
                             color: AppColors.secondaryText,
                           ),
                         ),
@@ -209,7 +209,8 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Deskripsi',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
                       ),
@@ -221,13 +222,13 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 15,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Deskripsi petunjuk (opsional)',
                         hintStyle: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -247,7 +248,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                             child: Text(
                               'Menerima kiriman',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 14,
                                 color: AppColors.text,
                               ),
                             ),
@@ -259,7 +260,8 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                     const Text(
                       'Tenggat waktu',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -269,7 +271,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                           child: InkWell(
                             onTap: _pickDueDate,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              padding: const EdgeInsets.symmetric(vertical: 6),
                               decoration: const BoxDecoration(
                                 border: Border(
                                   bottom: BorderSide(
@@ -286,7 +288,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         color: AppColors.text,
                                       ),
                                     ),

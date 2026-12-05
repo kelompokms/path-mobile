@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -273,9 +274,6 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final meta =
-        '${_tugas.author} • ${formatTanggal(_tugas.postedAt)} • ${formatJam(_tugas.postedAt)}';
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTwoColumn =
@@ -285,7 +283,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
           maxWidth: isTwoColumn ? 1120 : 760,
         );
 
-        final details = _buildTaskDetails(meta);
+        final details = _buildTaskDetails();
         final submission = _buildSubmissionCard();
 
         return Column(
@@ -293,12 +291,12 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
           children: [
             Padding(
               padding: alignedBackTitlePadding(h),
-              child: BackTitleRow(title: _tugas.title),
+              child: const BackTitleRow(title: 'Detail Tugas'),
             ),
             Expanded(
               child: isTwoColumn
                   ? Padding(
-                      padding: EdgeInsets.fromLTRB(h, 4, h, 0),
+                      padding: EdgeInsets.fromLTRB(h, 6, h, 0),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -321,7 +319,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                       ),
                     )
                   : SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(h, 4, h, 24),
+                      padding: EdgeInsets.fromLTRB(h, 6, h, 24),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -338,56 +336,41 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
     );
   }
 
-  Widget _buildTaskDetails(String meta) {
+  Widget _buildTaskDetails() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          meta,
-          style: const TextStyle(
-            fontSize: 11,
-            color: AppColors.secondaryText,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              '${_tugas.points} poin',
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.secondaryText,
-              ),
+        MaterialDetailHeader(
+          categoryLabel: 'Tugas',
+          categoryIcon: Icons.assignment_outlined,
+          accentColor: AppColors.color1,
+          title: _tugas.title,
+          secondaryBadge: '${_tugas.points} poin',
+          metaItems: [
+            DetailHeaderMeta(
+              icon: Icons.person_outline_rounded,
+              label:
+                  '${_tugas.author} • ${formatTanggal(_tugas.postedAt)} • ${formatJam(_tugas.postedAt)}',
             ),
-            Container(
-              width: 1,
-              height: 10,
-              color: AppColors.secondaryText,
-            ),
-            Text(
-              _tugas.dueDate == null
+            DetailHeaderMeta(
+              icon: Icons.event_available_outlined,
+              label: _tugas.dueDate == null
                   ? 'Tanpa tenggat'
                   : 'Tenggat: ${formatTanggal(_tugas.dueDate!)}',
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.secondaryText,
-              ),
+              color: _tugas.dueDate != null ? AppColors.color3 : null,
             ),
           ],
         ),
         const SizedBox(height: 14),
         Wrap(
-          spacing: 24,
+          spacing: 16,
           runSpacing: 4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             const Text(
               'Nilai',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.text,
               ),
@@ -396,19 +379,23 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
               '${_tugas.score ?? '...'}/${_tugas.points}',
               key: const Key('murid_nilai_text'),
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 15,
                 fontWeight: _tugas.score != null
-                    ? FontWeight.w600
-                    : FontWeight.normal,
-                color: AppColors.text,
+                    ? FontWeight.w700
+                    : FontWeight.w500,
+                color: _tugas.score != null ? AppColors.color1 : AppColors.text,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         Text(
           _tugas.description,
-          style: const TextStyle(fontSize: 12, color: AppColors.text),
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.55,
+            color: AppColors.text,
+          ),
         ),
         if (_tugas.lampiran.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -464,8 +451,8 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                   child: Text(
                     'Tugas',
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
                   ),
@@ -473,7 +460,8 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 Text(
                   submissionsClosed ? 'Ditutup' : _tugas.status,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
                     color: submissionsClosed
                         ? AppColors.error
                         : AppColors.secondaryText,
@@ -493,7 +481,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 child: const Text(
                   'Pengumpulan tugas sedang ditutup oleh pengajar.',
                   key: Key('submissions_closed_notice'),
-                  style: TextStyle(fontSize: 11, color: AppColors.error),
+                  style: TextStyle(fontSize: 13.5, color: AppColors.error),
                 ),
               ),
             ],
@@ -527,7 +515,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tarik Pengumpulan',
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: 14),
                         ),
                 ),
               ),
@@ -577,7 +565,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                           )
                         : const Text(
                             'Serahkan',
-                            style: TextStyle(fontSize: 12),
+                            style: TextStyle(fontSize: 14),
                           ),
                   ),
                 )
@@ -591,7 +579,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                     style: _primarySubmissionButtonStyle,
                     child: const Text(
                       'Tandai Sebagai Selesai',
-                      style: TextStyle(fontSize: 12),
+                      style: TextStyle(fontSize: 14),
                     ),
                   ),
                 ),
@@ -603,7 +591,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                       ? null
                       : () => setState(() => _composing = true),
                   icon: const Icon(Icons.add_box_outlined, size: 18),
-                  label: const Text('Tambah', style: TextStyle(fontSize: 12)),
+                  label: const Text('Tambah', style: TextStyle(fontSize: 14)),
                   style: AppTheme.softCompactButton,
                 ),
               ),
@@ -626,7 +614,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tandai Sebagai Selesai',
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: 14),
                         ),
                 ),
               ),

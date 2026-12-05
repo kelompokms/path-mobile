@@ -129,7 +129,7 @@ class _StatsTabPill extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: selected ? Colors.white : AppColors.color1,
             ),
@@ -168,15 +168,15 @@ class ClassParticipationChartCard extends StatelessWidget {
             const Text(
               'Partisipasi per Kelas',
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
             ),
             Text(
               '${classProgress.length} kelas',
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 color: AppColors.secondaryText,
               ),
             ),
@@ -188,7 +188,7 @@ class ClassParticipationChartCard extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
               'Belum ada data kelas yang diampu',
-              style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+              style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
             ),
           )
         else
@@ -247,7 +247,7 @@ class _ClassProgressRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -255,7 +255,7 @@ class _ClassProgressRow extends StatelessWidget {
                 Text(
                   rightLabel,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: rate != null ? barColor : AppColors.secondaryText,
                   ),
@@ -272,13 +272,13 @@ class _ClassProgressRow extends StatelessWidget {
                 valueColor: AlwaysStoppedAnimation<Color>(barColor),
               ),
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: 4),
             Text(
               '${entry.studentCount} murid • ${entry.taskCount} tugas',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontSize: 10,
+                fontSize: 12.5,
                 color: AppColors.secondaryText,
               ),
             ),
@@ -324,15 +324,15 @@ class SubmissionActivityChartCard extends StatelessWidget {
             const Text(
               'Aktivitas 7 Hari Terakhir',
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
             ),
             Text(
               '$total7Days kiriman',
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: AppColors.color1,
               ),
@@ -345,7 +345,7 @@ class SubmissionActivityChartCard extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
               'Belum ada aktivitas pengumpulan',
-              style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+              style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
             ),
           )
         else
@@ -362,7 +362,7 @@ class SubmissionActivityChartCard extends StatelessWidget {
                         child: Text(
                           '${bucket.count}',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: bucket.count > 0
                                 ? FontWeight.w600
                                 : FontWeight.normal,
@@ -403,7 +403,7 @@ class SubmissionActivityChartCard extends StatelessWidget {
                         child: Text(
                           bucket.label,
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: bucket.isToday
                                 ? FontWeight.w700
                                 : FontWeight.normal,
@@ -424,7 +424,7 @@ class SubmissionActivityChartCard extends StatelessWidget {
         const Text(
           'Komposisi Kiriman',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: AppColors.text,
           ),
@@ -499,7 +499,7 @@ class _CompositionLegend extends StatelessWidget {
         const SizedBox(width: 5),
         Text(
           label,
-          style: const TextStyle(fontSize: 10, color: AppColors.secondaryText),
+          style: const TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
         ),
       ],
     );

@@ -91,6 +91,7 @@ class AdminKelasModel {
   final int pengampu;
   final String namaPengampu;
   final String dibuat;
+  final String banner;
 
   const AdminKelasModel({
     required this.id,
@@ -102,7 +103,34 @@ class AdminKelasModel {
     this.pengampu = 0,
     this.namaPengampu = '',
     this.dibuat = '',
+    this.banner = '',
   });
+
+  AdminKelasModel copyWith({
+    int? id,
+    String? nama,
+    String? deskripsi,
+    int? tingkat,
+    String? tahunAjaran,
+    String? kodeKelas,
+    int? pengampu,
+    String? namaPengampu,
+    String? dibuat,
+    String? banner,
+  }) {
+    return AdminKelasModel(
+      id: id ?? this.id,
+      nama: nama ?? this.nama,
+      deskripsi: deskripsi ?? this.deskripsi,
+      tingkat: tingkat ?? this.tingkat,
+      tahunAjaran: tahunAjaran ?? this.tahunAjaran,
+      kodeKelas: kodeKelas ?? this.kodeKelas,
+      pengampu: pengampu ?? this.pengampu,
+      namaPengampu: namaPengampu ?? this.namaPengampu,
+      dibuat: dibuat ?? this.dibuat,
+      banner: banner ?? this.banner,
+    );
+  }
 
   String get gradeLabel {
     switch (tingkat) {
@@ -117,7 +145,10 @@ class AdminKelasModel {
     }
   }
 
-  ClassItem toClassItem({int? coverIndex}) {
+  ClassItem toClassItem({int? coverIndex, String? banner}) {
+    final resolvedBanner = (banner != null && banner.trim().isNotEmpty)
+        ? banner.trim()
+        : (this.banner.trim().isNotEmpty ? this.banner.trim() : null);
     return ClassItem(
       title: nama,
       description: deskripsi,
@@ -126,12 +157,15 @@ class AdminKelasModel {
           ? 'Pengampu: $namaPengampu'
           : 'Pengampu: Belum ditentukan',
       coverIndex: coverIndex ?? id,
+      banner: resolvedBanner,
       code: kodeKelas,
       isGuru: false,
     );
   }
 
   factory AdminKelasModel.fromJson(Map<String, dynamic> json) {
+    final rawBanner =
+        (json['banner'] ?? json['banner_url'])?.toString().trim() ?? '';
     return AdminKelasModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
       nama: json['nama'] as String? ?? '',
@@ -142,6 +176,7 @@ class AdminKelasModel {
       pengampu: (json['pengampu'] as num?)?.toInt() ?? 0,
       namaPengampu: json['nama_pengampu'] as String? ?? '',
       dibuat: json['dibuat']?.toString() ?? '',
+      banner: rawBanner,
     );
   }
 
@@ -155,6 +190,7 @@ class AdminKelasModel {
     'pengampu': pengampu,
     'nama_pengampu': namaPengampu,
     'dibuat': dibuat,
+    if (banner.isNotEmpty) 'banner': banner,
   };
 }
 

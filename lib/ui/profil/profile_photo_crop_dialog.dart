@@ -161,8 +161,8 @@ class _ProfilePhotoCropDialogState extends State<ProfilePhotoCropDialog> {
                 child: Text(
                   'Atur Area Foto Profil',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.text,
                   ),
                 ),
@@ -173,7 +173,7 @@ class _ProfilePhotoCropDialogState extends State<ProfilePhotoCropDialog> {
                 child: Text(
                   'Geser dan cubit untuk menyesuaikan area lingkaran foto profil.',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     color: AppColors.secondaryText,
                   ),
                 ),

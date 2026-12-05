@@ -9,14 +9,18 @@ import 'package:path_mobile/ui/profil/bantuan_screen.dart';
 import 'package:path_mobile/ui/profil/profil_controller.dart';
 
 class ProfilHeader extends StatelessWidget {
+  final String title;
   final bool showBack;
+  final bool showHelp;
   final VoidCallback? onLogout;
   final double horizontalPadding;
   final ProfilController? controller;
 
   const ProfilHeader({
     super.key,
+    this.title = 'Profil',
     this.showBack = false,
+    this.showHelp = true,
     this.onLogout,
     this.horizontalPadding = 16,
     this.controller,
@@ -39,12 +43,13 @@ class ProfilHeader extends StatelessWidget {
     final leftPad = showBack
         ? math.max(4.0, horizontalPadding - 12)
         : horizontalPadding;
+    final hasActions = showHelp || onLogout != null;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < ResponsiveBreakpoints.narrow;
-        final textScale = MediaQuery.textScalerOf(context).scale(11) / 11;
-        final stackActions = isNarrow && textScale >= 1.35;
+        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        final stackActions = hasActions && isNarrow && textScale >= 1.35;
 
         final buttonStyle = ElevatedButton.styleFrom(
           backgroundColor: AppColors.card,
@@ -55,33 +60,36 @@ class ProfilHeader extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.cardRadius),
           ),
-          padding: EdgeInsets.symmetric(horizontal: isNarrow ? 10 : 14),
-          minimumSize: const Size(0, 32),
-          textStyle: const TextStyle(fontSize: 11),
+          padding: EdgeInsets.symmetric(horizontal: isNarrow ? 12 : 16),
+          minimumSize: const Size(0, 36),
+          textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500),
         );
 
-        final actions = Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          alignment: WrapAlignment.end,
-          children: [
-            ElevatedButton(
-              onPressed: () => openPage(
-                context,
-                breadcrumb: const ['Profil', 'Bantuan'],
-                page: BantuanScreen(controller: controller),
-              ),
-              style: buttonStyle,
-              child: const Text('Bantuan'),
-            ),
-            if (onLogout != null)
-              ElevatedButton(
-                onPressed: onLogout,
-                style: buttonStyle,
-                child: const Text('Keluar'),
-              ),
-          ],
-        );
+        final actions = hasActions
+            ? Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                alignment: WrapAlignment.end,
+                children: [
+                  if (showHelp)
+                    ElevatedButton(
+                      onPressed: () => openPage(
+                        context,
+                        breadcrumb: const ['Profil', 'Bantuan'],
+                        page: BantuanScreen(controller: controller),
+                      ),
+                      style: buttonStyle,
+                      child: const Text('Bantuan'),
+                    ),
+                  if (onLogout != null)
+                    ElevatedButton(
+                      onPressed: onLogout,
+                      style: buttonStyle,
+                      child: const Text('Keluar'),
+                    ),
+                ],
+              )
+            : null;
 
         return Padding(
           padding: EdgeInsets.fromLTRB(leftPad, 8, horizontalPadding, 8),
@@ -99,14 +107,14 @@ class ProfilHeader extends StatelessWidget {
                               color: AppColors.text,
                             ),
                           ),
-                        const Expanded(
+                        Expanded(
                           child: Text(
-                            'Profil',
+                            title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.text,
                             ),
                           ),
@@ -114,7 +122,7 @@ class ProfilHeader extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Align(alignment: Alignment.centerRight, child: actions),
+                    Align(alignment: Alignment.centerRight, child: actions!),
                   ],
                 )
               : Row(
@@ -127,20 +135,22 @@ class ProfilHeader extends StatelessWidget {
                           color: AppColors.text,
                         ),
                       ),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Profil',
+                        title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    actions,
+                    if (actions != null) ...[
+                      const SizedBox(width: 8),
+                      actions,
+                    ],
                   ],
                 ),
         );
@@ -170,12 +180,13 @@ class ProfilInfoRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: AppColors.text),
-              const SizedBox(width: 6),
+              Icon(icon, size: 18, color: AppColors.text),
+              const SizedBox(width: 8),
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -184,7 +195,10 @@ class ProfilInfoRow extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             value,
-            style: const TextStyle(fontSize: 13, color: AppColors.text),
+            style: const TextStyle(
+              fontSize: 15.5,
+              color: AppColors.text,
+            ),
           ),
         ],
       ),

@@ -533,8 +533,8 @@ void main() {
     );
   });
 
-  group('DashboardScreen responsive grids and role views', () {
-    testWidgets('scales class grid columns across sizes for Murid and Guru views without overflow', (
+  group('DashboardScreen responsive single-column class list and role views', () {
+    testWidgets('renders single-column full-width class list across sizes for Murid and Guru views without overflow', (
       tester,
     ) async {
       final client = _mockClient();
@@ -566,23 +566,25 @@ void main() {
 
       await pumpAt(const Size(320, 480), scale: 1.6);
       expect(find.text('Beranda Murid'), findsOneWidget);
+      expect(find.byType(GridView), findsNothing);
       expect(_gridColumnsCount(tester), 1);
 
       await pumpAt(const Size(320, 480), scale: 1.6, isGuruRole: true);
       expect(find.text('Beranda Guru'), findsOneWidget);
+      expect(find.byType(GridView), findsNothing);
       expect(_gridColumnsCount(tester), 1);
 
       await pumpAt(const Size(390, 844));
-      expect(_gridColumnsCount(tester), 2);
+      expect(find.byType(GridView), findsNothing);
+      expect(_gridColumnsCount(tester), 1);
 
       await pumpAt(const Size(768, 1024));
-      expect(_gridColumnsCount(tester), 3);
+      expect(find.byType(GridView), findsNothing);
+      expect(_gridColumnsCount(tester), 1);
 
       await pumpAt(const Size(1280, 800), isGuruRole: true);
-      final grid = tester.widget<GridView>(find.byType(GridView).first);
-      final delegate =
-          grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
-      expect(delegate.crossAxisCount, 5);
+      expect(find.byType(GridView), findsNothing);
+      expect(_gridColumnsCount(tester), 1);
     });
   });
 

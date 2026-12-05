@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -96,71 +97,75 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
             constraints.maxWidth,
             maxWidth: 960,
           );
-          return Column(
-            children: [
-              Padding(
-                padding: alignedBackTitlePadding(h),
-                child: BackTitleRow(title: widget.classData.title),
-              ),
-              if (widget.classData.description.isNotEmpty)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(h, 0, h, 8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      widget.classData.description,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.secondaryText,
-                      ),
-                    ),
-                  ),
-                ),
-              TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                indicatorSize: TabBarIndicatorSize.label,
-                indicatorColor: AppColors.text,
-                labelColor: AppColors.text,
-                unselectedLabelColor: AppColors.secondaryText,
-                labelStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-                unselectedLabelStyle: const TextStyle(fontSize: 13),
-                dividerColor: Colors.transparent,
-                padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
-                tabs: const [
-                  Tab(text: 'Materi'),
-                  Tab(text: 'Tugas'),
-                  Tab(text: 'Anggota'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
+          final tabBar = TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            indicatorSize: TabBarIndicatorSize.label,
+            indicatorColor: AppColors.color1,
+            labelColor: AppColors.color1,
+            unselectedLabelColor: AppColors.secondaryText,
+            labelStyle: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 15),
+            dividerColor: Colors.black12,
+            padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
+            tabs: const [
+              Tab(text: 'Materi'),
+              Tab(text: 'Tugas'),
+              Tab(text: 'Anggota'),
+            ],
+          );
+          return NestedScrollView(
+            headerSliverBuilder: (context, _) => [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _isLoading && _materiList.isEmpty
-                        ? const Center(child: CircularProgressIndicator())
-                        : _buildMateriTab(h),
-                    _isLoading && _tugasList.isEmpty
-                        ? const Center(child: CircularProgressIndicator())
-                        : _buildTugasTab(h),
-                    AnggotaKelasTab(
-                      kodeKelas: widget.classData.code,
-                      baseUrl: widget.controller?.baseUrl,
-                      loadMembers: widget.controller == null
-                          ? null
-                          : () => widget.controller!.getListAnggota(
-                              widget.classData.code,
-                            ),
-                      horizontalPadding: h,
+                    Padding(
+                      padding: alignedBackTitlePadding(h),
+                      child: const BackTitleRow(title: 'Detail Kelas'),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(h, 2, h, 8),
+                      child: ClassDetailHeader(
+                        classData: widget.classData,
+                        baseUrl: widget.controller?.baseUrl,
+                        showCodePill: true,
+                      ),
                     ),
                   ],
                 ),
               ),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: PinnedHeaderBarDelegate(
+                  height: tabBar.preferredSize.height,
+                  child: tabBar,
+                ),
+              ),
             ],
+            body: TabBarView(
+              children: [
+                _isLoading && _materiList.isEmpty
+                    ? const Center(child: CircularProgressIndicator())
+                    : _buildMateriTab(h),
+                _isLoading && _tugasList.isEmpty
+                    ? const Center(child: CircularProgressIndicator())
+                    : _buildTugasTab(h),
+                AnggotaKelasTab(
+                  kodeKelas: widget.classData.code,
+                  baseUrl: widget.controller?.baseUrl,
+                  loadMembers: widget.controller == null
+                      ? null
+                      : () => widget.controller!.getListAnggota(
+                          widget.classData.code,
+                        ),
+                  horizontalPadding: h,
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -261,7 +266,8 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
           const Text(
             'Assigned',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
               color: AppColors.text,
             ),

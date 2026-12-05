@@ -245,8 +245,8 @@ class _KalenderScreenState extends State<KalenderScreen> {
         title: const Text(
           'Upload CSV Kalender',
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
         ),
@@ -257,13 +257,13 @@ class _KalenderScreenState extends State<KalenderScreen> {
             children: [
               const Text(
                 'Unggah file CSV kalender akademik (format tanggal YYYY-MM-DD). Mengunggah CSV akan memperbarui daftar kegiatan kalender akademik.',
-                style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 10),
               const Text(
                 'Format kolom CSV:',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -271,7 +271,7 @@ class _KalenderScreenState extends State<KalenderScreen> {
               const SizedBox(height: 4),
               const SelectableText(
                 _kalenderCsvTemplate,
-                style: TextStyle(fontSize: 11, color: AppColors.text),
+                style: TextStyle(fontSize: 13, color: AppColors.text),
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -281,10 +281,10 @@ class _KalenderScreenState extends State<KalenderScreen> {
                   OutlinedButton.icon(
                     key: const Key('admin_kalender_csv_download_template_button'),
                     onPressed: _downloadKalenderTemplateCsv,
-                    icon: const Icon(Icons.download_outlined, size: 15),
+                    icon: const Icon(Icons.download_outlined, size: 16),
                     label: const Text(
                       'Download Template',
-                      style: TextStyle(fontSize: 11),
+                      style: TextStyle(fontSize: 13),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -305,10 +305,10 @@ class _KalenderScreenState extends State<KalenderScreen> {
                         _showSnack('Template CSV disalin ke clipboard');
                       }
                     },
-                    icon: const Icon(Icons.copy_outlined, size: 15),
+                    icon: const Icon(Icons.copy_outlined, size: 16),
                     label: const Text(
                       'Salin Template',
-                      style: TextStyle(fontSize: 11),
+                      style: TextStyle(fontSize: 13),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -427,8 +427,8 @@ class _KalenderScreenState extends State<KalenderScreen> {
           const Text(
             'Kalender',
             style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
           ),
@@ -477,8 +477,8 @@ class _KalenderScreenState extends State<KalenderScreen> {
         title: Text(
           'Agenda • ${formatTanggal(day)}',
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
         ),
@@ -492,16 +492,16 @@ class _KalenderScreenState extends State<KalenderScreen> {
                 Text(
                   items[i].title,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   formatAgendaMeta(items[i]),
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13.5,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -509,7 +509,7 @@ class _KalenderScreenState extends State<KalenderScreen> {
                   const SizedBox(height: 6),
                   Text(
                     items[i].description,
-                    style: const TextStyle(fontSize: 13, color: AppColors.text),
+                    style: const TextStyle(fontSize: 14.5, color: AppColors.text),
                   ),
                 ],
               ],
@@ -640,8 +640,8 @@ class _KalenderScreenState extends State<KalenderScreen> {
                             child: const Text(
                               'Agenda',
                               style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.text,
                               ),
                             ),
@@ -680,8 +680,8 @@ class _KalenderScreenState extends State<KalenderScreen> {
                               child: Text(
                                 'Agenda',
                                 style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.text,
                                 ),
                               ),

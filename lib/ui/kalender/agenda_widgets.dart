@@ -35,8 +35,8 @@ class AgendaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
-    final dayColWidth = math.max(44.0, textScaler.scale(15) + 26.0);
-    final badgeSize = math.max(28.0, textScaler.scale(12) + 16.0);
+    final dayColWidth = math.max(46.0, textScaler.scale(16) + 26.0);
+    final badgeSize = math.max(32.0, textScaler.scale(14) + 16.0);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -60,7 +60,7 @@ class AgendaRow extends StatelessWidget {
                         '${date.day}',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -68,8 +68,8 @@ class AgendaRow extends StatelessWidget {
                   : Text(
                       '${date.day}',
                       style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
                     ),
@@ -164,8 +164,8 @@ class AgendaCard extends StatelessWidget {
         title: Text(
           item.title,
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
         ),
@@ -177,7 +177,7 @@ class AgendaCard extends StatelessWidget {
               Text(
                 formatAgendaMeta(item),
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 13.5,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -185,7 +185,7 @@ class AgendaCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   item.description,
-                  style: const TextStyle(fontSize: 13, color: AppColors.text),
+                  style: const TextStyle(fontSize: 14.5, color: AppColors.text),
                 ),
               ],
             ],
@@ -254,15 +254,15 @@ class AgendaCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w500,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
                             ),
                             Text(
                               item.time,
                               style: const TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 color: AppColors.secondaryText,
                               ),
                             ),
@@ -323,19 +323,19 @@ class AgendaCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
                   ),
                   if (item.description.isNotEmpty) ...[
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       item.description,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 10,
+                        fontSize: 12.5,
                         color: AppColors.secondaryText,
                       ),
                     ),

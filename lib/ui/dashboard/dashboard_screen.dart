@@ -343,6 +343,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           EmbeddedClassGrid(
             items: teachingItems,
             width: width,
+            baseUrl: ctrl.pengajarController?.baseUrl,
             onTapItem: _openTeachingDetail,
           ),
       ],
@@ -465,6 +466,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           EmbeddedClassGrid(
             items: assistantItems,
             width: width,
+            baseUrl: ctrl.pengajarController?.baseUrl,
             onTapItem: _openTeachingDetail,
           ),
         ],
@@ -484,6 +486,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           EmbeddedClassGrid(
             items: enrolledItems,
             width: width,
+            baseUrl: ctrl.kelasController?.baseUrl,
             onTapItem: (item) => _openStudentDetail(item),
           ),
       ],

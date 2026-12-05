@@ -169,6 +169,7 @@ class AdminRepository {
     required int tingkat,
     required String tahunAjaran,
     int? pengampuId,
+    String? banner,
   }) async {
     try {
       final response = await _client
@@ -181,6 +182,8 @@ class AdminRepository {
               'tingkat': tingkat,
               'tahun_ajaran': tahunAjaran,
               'pengampu_id': ?pengampuId,
+              if (banner != null && banner.trim().isNotEmpty)
+                'banner': banner.trim(),
             }),
           )
           .timeout(const Duration(seconds: 10));
@@ -242,6 +245,62 @@ class AdminRepository {
         return _extractMessage(
           response.body,
           'Gagal memperbarui pengampu kelas',
+        );
+      }
+      return null;
+    } on TimeoutException {
+      return 'Request timed out. Please try again.';
+    } catch (e) {
+      return 'Network error: $e';
+    }
+  }
+
+  Future<String?> updateBannerKelas(
+    String kodeKelas,
+    String banner, {
+    String? nama,
+    String? deskripsi,
+  }) async {
+    try {
+      final encodedCode = Uri.encodeComponent(kodeKelas);
+      var response = await _client
+          .patch(
+            _client.uri('/admin/kelas/$encodedCode/banner'),
+            headers: _client.JSON,
+            body: jsonEncode({'banner': banner}),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 404 || response.statusCode == 405) {
+        response = await _client
+            .patch(
+              _client.uri('/kelas/$encodedCode/banner'),
+              headers: _client.JSON,
+              body: jsonEncode({'banner': banner}),
+            )
+            .timeout(const Duration(seconds: 10));
+      }
+
+      if ((response.statusCode == 404 || response.statusCode == 405) &&
+          nama != null &&
+          nama.trim().isNotEmpty) {
+        response = await _client
+            .patch(
+              _client.uri('/kelas/$encodedCode'),
+              headers: _client.JSON,
+              body: jsonEncode({
+                'nama': nama.trim(),
+                'deskripsi': (deskripsi ?? '').trim(),
+                'banner': banner,
+              }),
+            )
+            .timeout(const Duration(seconds: 10));
+      }
+
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        return _extractMessage(
+          response.body,
+          'Gagal memperbarui banner kelas',
         );
       }
       return null;

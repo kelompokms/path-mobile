@@ -1,11 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:path_mobile/data/kalender/kalender_model.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
-import 'package:path_mobile/ui/core/responsive.dart';
 
 export 'dashboard_models.dart';
 
@@ -32,8 +29,8 @@ class RoleHeader extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
             ),
@@ -43,7 +40,7 @@ class RoleHeader extends StatelessWidget {
         Text(
           subtitle,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: 14,
             color: AppColors.secondaryText,
           ),
         ),
@@ -133,7 +130,7 @@ class DashboardStatCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: accentColor),
+              Icon(icon, size: 18, color: accentColor),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -141,8 +138,8 @@ class DashboardStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -153,7 +150,7 @@ class DashboardStatCard extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: FontWeight.w700,
               color: accentColor,
             ),
@@ -164,7 +161,7 @@ class DashboardStatCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 12.5,
               color: AppColors.secondaryText,
             ),
           ),
@@ -199,8 +196,8 @@ class SectionHeaderRow extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
           ),
@@ -260,7 +257,7 @@ class SummaryListCard extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final badgeWidthEstimate =
-                    MediaQuery.textScalerOf(context).scale(11) *
+                    MediaQuery.textScalerOf(context).scale(12.5) *
                     badgeLabel.length;
                 final stackBadge =
                     constraints.maxWidth < 300 ||
@@ -274,18 +271,18 @@ class SummaryListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
                       subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -315,8 +312,8 @@ class SummaryListCard extends StatelessWidget {
                       ? CrossAxisAlignment.start
                       : CrossAxisAlignment.center,
                   children: [
-                    Icon(icon, size: 20, color: AppColors.color1),
-                    const SizedBox(width: 10),
+                    Icon(icon, size: 22, color: AppColors.color1),
+                    const SizedBox(width: 12),
                     Expanded(child: textContent),
                     if (!stackBadge) ...[
                       const SizedBox(width: 8),
@@ -334,7 +331,7 @@ class SummaryListCard extends StatelessWidget {
 
   Widget _buildBadge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: badgeColor.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
@@ -344,7 +341,7 @@ class SummaryListCard extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12.5,
           fontWeight: FontWeight.w600,
           color: badgeColor,
         ),
@@ -416,12 +413,12 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 13,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: AppColors.text,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 3),
                           Text(
                             DateUtils.isSameDay(
                                   item.tanggalMulai,
@@ -432,7 +429,7 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               color: AppColors.secondaryText,
                             ),
                           ),
@@ -452,28 +449,26 @@ class EmbeddedClassGrid extends StatelessWidget {
   final List<ClassItem> items;
   final double width;
   final ValueChanged<ClassItem> onTapItem;
+  final String? baseUrl;
 
   const EmbeddedClassGrid({
     super.key,
     required this.items,
     required this.width,
     required this.onTapItem,
+    this.baseUrl,
   });
 
   @override
   Widget build(BuildContext context) {
-    final maxWidth = math.min(width, ResponsiveBreakpoints.wide);
-    return GridView.builder(
+    return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: responsiveClassGridDelegate(
-        context,
-        maxWidth,
-        maxContentWidth: ResponsiveBreakpoints.wide,
-      ),
       itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, i) => ClassCard(
         data: items[i],
+        baseUrl: baseUrl,
         onTap: () => onTapItem(items[i]),
       ),
     );
@@ -492,7 +487,7 @@ class EmptyNoticeBox extends StatelessWidget {
       decoration: AppTheme.cardDecoration(),
       child: Text(
         message,
-        style: const TextStyle(fontSize: 12, color: AppColors.secondaryText),
+        style: const TextStyle(fontSize: 14, color: AppColors.secondaryText),
       ),
     );
   }

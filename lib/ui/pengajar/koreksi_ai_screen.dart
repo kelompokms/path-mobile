@@ -248,8 +248,8 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                     Text(
                       tugas.title,
                       style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.text,
                       ),
                     ),
@@ -268,7 +268,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                       const SizedBox(height: 12),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(14),
                         decoration: AppTheme.cardDecoration(),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,21 +276,21 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                             const Text(
                               'Ringkasan Analisa AI',
                               style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.text,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             for (final line in _analisa)
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 4),
+                                padding: const EdgeInsets.only(bottom: 6),
                                 child: Text(
                                   '• $line',
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13.5,
                                     color: AppColors.secondaryText,
-                                    height: 1.4,
+                                    height: 1.45,
                                   ),
                                 ),
                               ),
@@ -370,8 +370,8 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                   Text(
                     tugas.title,
                     style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
                   ),
@@ -380,33 +380,34 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(top: 1),
+                        padding: EdgeInsets.only(top: 2),
                         child: Icon(
-                          Icons.info,
-                          size: 12,
-                          color: AppColors.text,
+                          Icons.info_outline,
+                          size: 16,
+                          color: AppColors.color1,
                         ),
                       ),
-                      SizedBox(width: 6),
+                      SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           'AI akan membantu mengoreksi pekerjaan siswa menggunakan '
                           'lampiran file kunci jawaban yang sudah diunggah atau buat '
                           'sendiri kunci jawaban menggunakan AI',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 13,
+                            height: 1.4,
                             color: AppColors.secondaryText,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   const Text(
                     'Kunci jawaban',
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
                   ),
@@ -414,11 +415,11 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                   const Text(
                     'File (PDF, DOCX, TXT, CSV • maks. 10 MB)',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 13,
                       color: AppColors.secondaryText,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
@@ -436,7 +437,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : const Icon(Icons.upload_file_outlined, size: 16),
+                            : const Icon(Icons.upload_file_outlined, size: 18),
                         label: Text(
                           _pickingFile ? 'Memilih...' : 'Upload file',
                         ),
@@ -447,7 +448,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                           children: [
                             const Icon(
                               Icons.description_outlined,
-                              size: 16,
+                              size: 18,
                               color: AppColors.color1,
                             ),
                             const SizedBox(width: 4),
@@ -461,7 +462,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                                       ? '$_keyFileName (${_formatFileSize(_keyFileBytes!.length)})'
                                       : _keyFileName!,
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13.5,
                                     color: AppColors.text,
                                   ),
                                   maxLines: 1,
@@ -475,17 +476,17 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                                 _keyFileName = null;
                                 _keyFileBytes = null;
                               }),
-                              icon: const Icon(Icons.close, size: 16),
+                              icon: const Icon(Icons.close, size: 18),
                             ),
                           ],
                         ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   const Text(
                     'Atau buat kunci jawaban menggunakan AI',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 13,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -501,11 +502,11 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                         _runKoreksiAi();
                       }
                     },
-                    style: const TextStyle(fontSize: 11, color: AppColors.text),
+                    style: const TextStyle(fontSize: 14.5, color: AppColors.text),
                     decoration: const InputDecoration(
                       hintText: 'Deskripsi kunci jawaban yang akan dibuat AI',
                       hintStyle: TextStyle(
-                        fontSize: 11,
+                        fontSize: 14,
                         color: AppColors.secondaryText,
                       ),
                       isDense: true,
@@ -655,7 +656,7 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                   value: _filter,
                   isDense: true,
                   isExpanded: true,
-                  style: const TextStyle(fontSize: 11, color: AppColors.text),
+                  style: const TextStyle(fontSize: 14, color: AppColors.text),
                   items: [
                     for (final f in _filters)
                       DropdownMenuItem(
@@ -707,7 +708,7 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                     child: Text(
                       status,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 14.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -716,13 +717,13 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                   Text(
                     '${rows.length} Orang',
                     style: const TextStyle(
-                      fontSize: 10,
+                      fontSize: 12.5,
                       color: AppColors.secondaryText,
                     ),
                   ),
                 ],
               ),
-              const Divider(height: 14, thickness: 1, color: AppColors.text),
+              const Divider(height: 14, thickness: 1, color: Colors.black12),
               for (var i = 0; i < rows.length; i++) ...[
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -742,14 +743,14 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                             Text(
                               rows[i].studentName,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 14.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
                             ),
                             if (rows[i].lampiran.isNotEmpty)
                               Padding(
-                                padding: const EdgeInsets.only(top: 2),
+                                padding: const EdgeInsets.only(top: 3),
                                 child: Text(
                                   rows[i].lampiran
                                       .map((a) => a.name)
@@ -757,7 +758,7 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 12.5,
                                     color: AppColors.secondaryText,
                                     decoration: TextDecoration.underline,
                                   ),
@@ -765,11 +766,11 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                               )
                             else if (rows[i].fileName != null)
                               Padding(
-                                padding: const EdgeInsets.only(top: 2),
+                                padding: const EdgeInsets.only(top: 3),
                                 child: Text(
                                   rows[i].fileName!,
                                   style: const TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 12.5,
                                     color: AppColors.secondaryText,
                                     decoration: TextDecoration.underline,
                                   ),
@@ -787,9 +788,9 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                                       widget.feedbacks[rows[i].keyId]!,
                                   ].join(' '),
                                   style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 13,
                                     color: AppColors.secondaryText,
-                                    height: 1.35,
+                                    height: 1.4,
                                   ),
                                 ),
                               ),
@@ -799,7 +800,7 @@ class _PengumpulanChecklistState extends State<PengumpulanChecklist> {
                       Text(
                         '${widget.scores[rows[i].keyId] ?? rows[i].score ?? '...'}/${widget.maxScore}',
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),

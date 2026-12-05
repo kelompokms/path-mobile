@@ -4,20 +4,25 @@ import 'package:path_mobile/data/kelas/kelas_model.dart';
 import 'package:path_mobile/data/kelas/kelas_repository.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
+import 'package:path_mobile/ui/core/responsive.dart';
 
 class AdminKelasDetailScreen extends StatefulWidget {
   final AdminKelasModel kelas;
   final KelasRepository? kelasRepository;
   final Future<AdminKelasModel?> Function(AdminKelasModel kelas)?
   onChangePengampu;
+  final Future<AdminKelasModel?> Function(AdminKelasModel kelas)?
+  onChangeBanner;
 
   const AdminKelasDetailScreen({
     super.key,
     required this.kelas,
     this.kelasRepository,
     this.onChangePengampu,
+    this.onChangeBanner,
   });
 
   @override
@@ -83,97 +88,94 @@ class _AdminKelasDetailScreenState extends State<AdminKelasDetailScreen> {
     }
   }
 
+  Future<void> _editBanner() async {
+    final handler = widget.onChangeBanner;
+    if (handler == null) return;
+    final updated = await handler(_kelas);
+    if (updated != null && mounted) {
+      setState(() => _kelas = updated);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final k = _kelas;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        BackTitleRow(title: k.nama),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${k.gradeLabel} • Tahun Ajaran ${k.tahunAjaran} • Kode: ${k.kodeKelas}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.secondaryText,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final h = responsiveHorizontalInset(
+          constraints.maxWidth,
+          maxWidth: 960,
+        );
+        return NestedScrollView(
+          headerSliverBuilder: (context, _) => [
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    k.namaPengampu.isNotEmpty
-                        ? 'Pengampu: ${k.namaPengampu}'
-                        : 'Pengampu: Belum ditentukan',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.secondaryText,
+                  Padding(
+                    padding: alignedBackTitlePadding(h),
+                    child: const BackTitleRow(title: 'Detail Kelas'),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(h, 2, h, 8),
+                    child: ClassDetailHeader(
+                      classData: k.toClassItem(),
+                      baseUrl: widget.kelasRepository?.baseUrl,
+                      showCodePill: true,
+                      onChangePengampu: widget.onChangePengampu != null
+                          ? _editPengampu
+                          : null,
+                      onChangeBanner: widget.onChangeBanner != null
+                          ? _editBanner
+                          : null,
                     ),
                   ),
-                  if (widget.onChangePengampu != null)
-                    TextButton.icon(
-                      key: const Key('admin_detail_ubah_pengampu_button'),
-                      onPressed: _editPengampu,
-                      icon: const Icon(Icons.edit_outlined, size: 14),
-                      label: const Text('Ubah Pengampu'),
-                      style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                      ),
-                    ),
                 ],
               ),
-              if (k.deskripsi.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(
-                  k.deskripsi,
-                  style: const TextStyle(fontSize: 13, color: AppColors.text),
+            ),
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: PinnedHeaderBarDelegate(
+                height: 52,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: h, vertical: 6),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          ChoiceChip(
+                            label: const Text('Postingan'),
+                            selected: _tabIndex == 0,
+                            onSelected: (_) => setState(() => _tabIndex = 0),
+                          ),
+                          const SizedBox(width: 8),
+                          ChoiceChip(
+                            label: const Text('Anggota'),
+                            selected: _tabIndex == 1,
+                            onSelected: (_) => setState(() => _tabIndex = 1),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ],
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              ChoiceChip(
-                label: const Text('Postingan'),
-                selected: _tabIndex == 0,
-                onSelected: (_) => setState(() => _tabIndex = 0),
               ),
-              ChoiceChip(
-                label: const Text('Anggota'),
-                selected: _tabIndex == 1,
-                onSelected: (_) => setState(() => _tabIndex = 1),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: _tabIndex == 1
+            ),
+          ],
+          body: _tabIndex == 1
               ? AnggotaKelasTab(
                   key: ValueKey('anggota_${k.kodeKelas}_${k.pengampu}'),
                   kodeKelas: k.kodeKelas,
-                  horizontalPadding: 16,
+                  horizontalPadding: h,
                   baseUrl: widget.kelasRepository?.baseUrl,
                   currentUserId: widget.kelasRepository?.currentUserId,
                   isAdmin: true,
                   loadMembers: widget.kelasRepository != null
-                      ? () => widget.kelasRepository!.getListAnggota(
-                          k.kodeKelas,
-                        )
+                      ? () =>
+                            widget.kelasRepository!.getListAnggota(k.kodeKelas)
                       : null,
                   onDemoteToMurid: widget.kelasRepository != null
                       ? (member) => widget.kelasRepository!.demoteToMurid(
@@ -181,14 +183,20 @@ class _AdminKelasDetailScreenState extends State<AdminKelasDetailScreen> {
                           member.penggunaId,
                         )
                       : null,
+                  onKickMurid: widget.kelasRepository != null
+                      ? (member) => widget.kelasRepository!.kickMurid(
+                          k.kodeKelas,
+                          member.penggunaId,
+                        )
+                      : null,
                 )
-              : _buildPostsTab(),
-        ),
-      ],
+              : _buildPostsTab(h),
+        );
+      },
     );
   }
 
-  Widget _buildPostsTab() {
+  Widget _buildPostsTab(double horizontalPadding) {
     if (_loadingPosts && _materi.isEmpty && _tugas.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -245,9 +253,14 @@ class _AdminKelasDetailScreenState extends State<AdminKelasDetailScreen> {
       onRefresh: _loadPosts,
       child: ListView.separated(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: EdgeInsets.fromLTRB(
+          horizontalPadding,
+          4,
+          horizontalPadding,
+          24,
+        ),
         itemCount: combined.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 8),
+        separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemBuilder: (context, i) {
           final entry = combined[i];
           return PostCard(
@@ -296,38 +309,66 @@ class AdminPostDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = post.lampiranItems;
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-      children: [
-        BackTitleRow(title: post.judul),
-        Text(
-          '${isTugas ? 'Tugas' : 'Materi'} • ${formatTanggal(post.dibuat)}',
-          style: const TextStyle(fontSize: 12, color: AppColors.secondaryText),
-        ),
-        if (post.deskripsi.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(
-            post.deskripsi,
-            style: const TextStyle(fontSize: 14, color: AppColors.text),
-          ),
-        ],
-        if (items.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          const Text(
-            'Lampiran',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.text,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final h = responsiveHorizontalInset(
+          constraints.maxWidth,
+          maxWidth: 960,
+        );
+        return ListView(
+          padding: EdgeInsets.fromLTRB(h, 4, h, 24),
+          children: [
+            BackTitleRow(title: isTugas ? 'Detail Tugas' : 'Detail Materi'),
+            const SizedBox(height: 6),
+            MaterialDetailHeader(
+              categoryLabel: isTugas ? 'Tugas' : 'Materi',
+              categoryIcon: isTugas
+                  ? Icons.assignment_outlined
+                  : Icons.menu_book_outlined,
+              accentColor: isTugas ? AppColors.color3 : AppColors.color1,
+              title: post.judul,
+              metaItems: [
+                DetailHeaderMeta(
+                  icon: Icons.calendar_today_outlined,
+                  label: formatTanggal(post.dibuat),
+                ),
+                if (items.isNotEmpty)
+                  DetailHeaderMeta(
+                    icon: Icons.attach_file_rounded,
+                    label: '${items.length} lampiran',
+                  ),
+              ],
             ),
-          ),
-          const SizedBox(height: 8),
-          for (final item in items) ...[
-            FileCard.fromItem(item, baseUrl: baseUrl),
-            const SizedBox(height: 8),
+            if (post.deskripsi.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text(
+                post.deskripsi,
+                style: const TextStyle(
+                  fontSize: 15,
+                  height: 1.55,
+                  color: AppColors.text,
+                ),
+              ),
+            ],
+            if (items.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              const Text(
+                'Lampiran',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.text,
+                ),
+              ),
+              const SizedBox(height: 10),
+              for (final item in items) ...[
+                FileCard.fromItem(item, baseUrl: baseUrl),
+                const SizedBox(height: 10),
+              ],
+            ],
           ],
-        ],
-      ],
+        );
+      },
     );
   }
 }

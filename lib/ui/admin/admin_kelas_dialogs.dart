@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:path_mobile/data/admin/admin_model.dart';
 import 'package:path_mobile/ui/admin/admin_controller.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 
 class CreateKelasDialogResult {
   final String nama;
@@ -9,6 +10,7 @@ class CreateKelasDialogResult {
   final int tingkat;
   final String tahunAjaran;
   final int? pengampuId;
+  final String? banner;
 
   const CreateKelasDialogResult({
     required this.nama,
@@ -16,6 +18,7 @@ class CreateKelasDialogResult {
     required this.tingkat,
     required this.tahunAjaran,
     this.pengampuId,
+    this.banner,
   });
 }
 
@@ -36,6 +39,7 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
   );
   int _tingkat = 10;
   int? _selectedPengampuId;
+  String? _selectedBanner;
   bool _triedSubmit = false;
 
   bool get _canSubmit =>
@@ -63,6 +67,7 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
         tingkat: _tingkat,
         tahunAjaran: _tahunController.text.trim(),
         pengampuId: _selectedPengampuId,
+        banner: _selectedBanner,
       ),
     );
   }
@@ -94,8 +99,8 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
               const Text(
                 'Tambah Kelas',
                 style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
               ),
@@ -215,10 +220,59 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
                   border: OutlineInputBorder(),
                 ),
               ),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String?>(
+                key: const Key('admin_create_kelas_banner'),
+                initialValue: _selectedBanner,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Banner Kelas (opsional)',
+                  isDense: true,
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  const DropdownMenuItem<String?>(
+                    value: null,
+                    child: Text(
+                      'Acak (Banner default otomatis)',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  for (final preset in classBannerPresets)
+                    DropdownMenuItem<String?>(
+                      value: preset.assetPath,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                colors: [
+                                  preset.primaryColor,
+                                  preset.secondaryColor,
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              preset.label,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+                onChanged: (v) => setState(() => _selectedBanner = v),
+              ),
               const SizedBox(height: 8),
               const Text(
                 'Jika guru pengampu belum dipilih sekarang, pengampu tetap dapat diubah nanti dari menu kelas.',
-                style: TextStyle(fontSize: 11, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 12),
               SizedBox(
@@ -299,8 +353,8 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   Text(
                     'Ubah Pengampu • ${widget.kelas.nama}',
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
                   ),
@@ -308,7 +362,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   const Text(
                     'Pilih guru pengampu utama untuk kelas ini:',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13.5,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -346,7 +400,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                     widget.controller.usersError ??
                                         'Belum ada pengguna ber-role Guru.',
                                     style: const TextStyle(
-                                      fontSize: 12,
+                                      fontSize: 13.5,
                                       color: AppColors.secondaryText,
                                     ),
                                   ),
@@ -369,7 +423,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                         ? Text(
                                             guru.email,
                                             style: const TextStyle(
-                                              fontSize: 11,
+                                              fontSize: 13,
                                             ),
                                           )
                                         : null,

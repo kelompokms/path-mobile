@@ -64,6 +64,10 @@ class KelasController extends ChangeNotifier {
     return _repo.demoteToMurid(kodeKelas, penggunaId);
   }
 
+  Future<String?> kickMurid(String kodeKelas, int penggunaId) {
+    return _repo.kickMurid(kodeKelas, penggunaId);
+  }
+
   Future<KelasModel?> getKelas(String kodeKelas) async {
     final (kelas, err) = await _repo.getKelas(kodeKelas);
     if (_disposed) return err != null ? null : kelas;

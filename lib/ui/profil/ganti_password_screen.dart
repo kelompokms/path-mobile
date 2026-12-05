@@ -90,8 +90,8 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       child: Text(
                         'Ganti Password',
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
                       ),
@@ -102,9 +102,9 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                         'Masukkan kata sandi lama dan kata sandi baru minimal 8 karakter.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13.5,
                           color: AppColors.secondaryText,
-                          height: 1.4,
+                          height: 1.45,
                         ),
                       ),
                     ),
@@ -112,7 +112,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Lama',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -126,13 +126,13 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Masukkan password lama',
                         hintStyle: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -147,7 +147,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Baru',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -161,13 +161,13 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Minimal 8 karakter',
                         hintStyle: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -178,20 +178,20 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 18),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
                         onPressed: _canSend ? _submit : null,
                         style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(44),
+                          minimumSize: const Size.fromHeight(46),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
                               AppTheme.cardRadius,
                             ),
                           ),
                           textStyle: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+  <defs>
+    <linearGradient id="emeraldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D32"/>
+      <stop offset="55%" stop-color="#1B5E20"/>
+      <stop offset="100%" stop-color="#0F3D19"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="240" fill="url(#emeraldBg)"/>
+  <polygon points="560,0 800,0 800,240 460,240" fill="#66BB6A" fill-opacity="0.16"/>
+  <polygon points="640,0 800,0 800,190 580,240" fill="#A5D6A7" fill-opacity="0.14"/>
+  <circle cx="105" cy="40" r="80" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="705" cy="185" r="70" fill="#FFFFFF" fill-opacity="0.08"/>
+  <path d="M0 185 Q 220 135 450 180 T 800 145 L 800 240 L 0 240 Z" fill="#81C784" fill-opacity="0.18"/>
+</svg>

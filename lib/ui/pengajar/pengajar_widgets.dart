@@ -3,12 +3,16 @@ import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_items.dart';
-import 'package:path_mobile/utils/lampiran_helper.dart';
 
 class ClassCodeCard extends StatelessWidget {
   final ClassItem classData;
+  final Widget? trailingAction;
 
-  const ClassCodeCard({super.key, required this.classData});
+  const ClassCodeCard({
+    super.key,
+    required this.classData,
+    this.trailingAction,
+  });
 
   void _showBigCode(BuildContext context) {
     showDialog<void>(
@@ -22,7 +26,7 @@ class ClassCodeCard extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 8, 16),
+            padding: const EdgeInsets.fromLTRB(20, 14, 10, 18),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,7 +36,11 @@ class ClassCodeCard extends StatelessWidget {
                   children: [
                     const Text(
                       'Kode kelas',
-                      style: TextStyle(fontSize: 13, color: AppColors.text),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
@@ -40,25 +48,27 @@ class ClassCodeCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 4),
                 Padding(
-                  padding: const EdgeInsets.only(right: 12),
+                  padding: const EdgeInsets.only(right: 10),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
                       classData.code,
                       style: const TextStyle(
-                        fontSize: 72,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.text,
+                        fontSize: 64,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 3,
+                        color: AppColors.color3,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Text(
                   classData.title,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -72,101 +82,155 @@ class ClassCodeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: AppTheme.cardElevation,
-      shadowColor: AppTheme.shadowColor,
-      color: AppColors.card,
-      surfaceTintColor: Colors.transparent,
-      margin: EdgeInsets.zero,
-      shape: AppTheme.cardShape(),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Kode kelas',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppColors.secondaryText,
-                  ),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.color1.withValues(alpha: 0.24)),
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 10,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.color1.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                const SizedBox(width: 4),
-                SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: PopupMenuButton<int>(
-                    padding: EdgeInsets.zero,
-                    iconSize: 18,
-                    icon: const Icon(Icons.more_vert, color: AppColors.text),
-                    elevation: AppTheme.cardElevation,
-                    shadowColor: AppTheme.shadowColor,
-                    color: AppColors.background,
-                    surfaceTintColor: Colors.transparent,
-                    shape: AppTheme.cardShape(),
-                    onSelected: (i) {
-                      if (i == 0) {
-                        copyPengajarText(
-                          context,
-                          classData.inviteLink,
-                          'Link undangan kelas disalin',
-                        );
-                      } else {
-                        copyPengajarText(
-                          context,
-                          classData.code,
-                          'Kode kelas disalin',
-                        );
-                      }
-                    },
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(
-                        value: 0,
-                        child: Text('Salin link undangan kelas'),
-                      ),
-                      PopupMenuItem(
-                        value: 1,
-                        child: Text('Menyalin kode kelas'),
-                      ),
-                    ],
-                  ),
+                child: const Icon(
+                  Icons.key_rounded,
+                  size: 20,
+                  color: AppColors.color1,
                 ),
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      classData.code,
-                      style: const TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.text,
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Kode kelas',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.secondaryText,
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 2),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              classData.code,
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.5,
+                                color: AppColors.color3,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        IconButton(
+                          tooltip: 'Salin kode kelas',
+                          onPressed: () => copyPengajarText(
+                            context,
+                            classData.code,
+                            'Kode kelas disalin',
+                          ),
+                          icon: const Icon(
+                            Icons.copy_rounded,
+                            size: 18,
+                            color: AppColors.color1,
+                          ),
+                          padding: EdgeInsets.zero,
+                          visualDensity: VisualDensity.compact,
+                          constraints: const BoxConstraints(
+                            minWidth: 32,
+                            minHeight: 32,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Perbesar kode kelas',
+                          onPressed: () => _showBigCode(context),
+                          icon: const Icon(
+                            Icons.open_in_full_rounded,
+                            size: 18,
+                            color: AppColors.text,
+                          ),
+                          padding: EdgeInsets.zero,
+                          visualDensity: VisualDensity.compact,
+                          constraints: const BoxConstraints(
+                            minWidth: 32,
+                            minHeight: 32,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: PopupMenuButton<int>(
+                            padding: EdgeInsets.zero,
+                            iconSize: 18,
+                            icon: const Icon(
+                              Icons.more_vert,
+                              color: AppColors.text,
+                            ),
+                            tooltip: 'Opsi kode kelas',
+                            elevation: AppTheme.cardElevation,
+                            shadowColor: AppTheme.shadowColor,
+                            color: AppColors.background,
+                            surfaceTintColor: Colors.transparent,
+                            shape: AppTheme.cardShape(),
+                            onSelected: (i) {
+                              if (i == 0) {
+                                copyPengajarText(
+                                  context,
+                                  classData.inviteLink,
+                                  'Link undangan kelas disalin',
+                                );
+                              } else {
+                                copyPengajarText(
+                                  context,
+                                  classData.code,
+                                  'Kode kelas disalin',
+                                );
+                              }
+                            },
+                            itemBuilder: (_) => const [
+                              PopupMenuItem(
+                                value: 0,
+                                child: Text('Salin link undangan kelas'),
+                              ),
+                              PopupMenuItem(
+                                value: 1,
+                                child: Text('Menyalin kode kelas'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                InkWell(
-                  onTap: () => _showBigCode(context),
-                  child: const Icon(
-                    Icons.open_in_full,
-                    size: 16,
-                    color: AppColors.text,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+          ?trailingAction,
+        ],
       ),
     );
   }
@@ -250,22 +314,22 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
               Text(
                 widget.headerTitle,
                 style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               const Text(
                 'Edit Judul',
-                style: TextStyle(fontSize: 10, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
               ),
               TextField(
                 controller: _titleCtrl,
                 onChanged: (_) => setState(() {}),
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                style: const TextStyle(fontSize: 16, color: AppColors.text),
+                style: const TextStyle(fontSize: 17, color: AppColors.text),
                 decoration: InputDecoration(
                   hintText: widget.titleHint,
                   errorText: _hasTitle ? null : 'Judul wajib diisi',
@@ -273,10 +337,10 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
                   border: const UnderlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               const Text(
                 'Edit Deskripsi',
-                style: TextStyle(fontSize: 10, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
               ),
               TextField(
                 controller: _descCtrl,
@@ -285,7 +349,7 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                style: const TextStyle(fontSize: 12, color: AppColors.text),
+                style: const TextStyle(fontSize: 14.5, color: AppColors.text),
                 decoration: InputDecoration(
                   hintText: widget.descHint,
                   isDense: true,

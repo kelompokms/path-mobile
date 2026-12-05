@@ -397,8 +397,8 @@ Future<void> _pumpRouter(WidgetTester tester, GoRouter router) async {
 }
 
 void main() {
-  group('Admin shell, 4-tab navigation, and role isolation', () {
-    testWidgets('admin navbar shows exactly 4 tabs on mobile & desktop, with header profile/logout', (
+  group('Admin shell, navbar navigation & logout, and role isolation', () {
+    testWidgets('admin navbar includes logout on mobile & desktop, with header profile icon only', (
       tester,
     ) async {
       final today = DateTime.now();
@@ -415,16 +415,24 @@ void main() {
       final bottomNav = tester.widget<BottomNavigationBar>(
         find.byType(BottomNavigationBar),
       );
-      expect(bottomNav.items, hasLength(4));
+      expect(bottomNav.items, hasLength(5));
       expect(
         bottomNav.items.map((item) => item.label).toList(),
-        ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender'],
+        ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender', 'Keluar'],
+      );
+      // Logout is placed in the bottom navbar, not in the PageFrame header
+      expect(
+        find.descendant(
+          of: find.byType(BottomNavigationBar),
+          matching: find.byKey(const Key('admin_navbar_logout_button')),
+        ),
+        findsOneWidget,
       );
       expect(find.byType(AdminDashboardScreen), findsOneWidget);
       expect(find.text('Rangkuman Statistik Sekolah'), findsOneWidget);
       expect(find.text('Ringkasan Penggunaan AI'), findsOneWidget);
 
-      // Navigate via all 4 bottom nav tabs
+      // Navigate via all 4 destination tabs
       await tester.tap(find.text('Guru & Murid'));
       await tester.pumpAndSettle();
       expect(find.byType(AdminUsersScreen), findsOneWidget);
@@ -446,11 +454,18 @@ void main() {
       expect(find.byType(ProfilScreen), findsOneWidget);
       expect(find.text('admin@example.com'), findsOneWidget);
 
-      // Desktop layout switches to 4-destination NavigationRail
+      // Desktop layout switches to 4-destination NavigationRail with trailing logout
       tester.view.physicalSize = const Size(1200, 800);
       await tester.pumpAndSettle();
       final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
       expect(rail.destinations, hasLength(4));
+      expect(
+        find.descendant(
+          of: find.byType(NavigationRail),
+          matching: find.byKey(const Key('admin_navbar_logout_button')),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('admin cannot enter /pengajar and non-admin cannot enter /admin/pengguna', (
@@ -503,7 +518,7 @@ void main() {
       );
     });
 
-    testWidgets('admin header logout prompts confirmation and clears auth state', (
+    testWidgets('admin navbar logout prompts confirmation and clears auth state', (
       tester,
     ) async {
       final client = _createAdminMockClient(today: DateTime.now());
@@ -511,7 +526,7 @@ void main() {
       addTearDown(router.dispose);
 
       await _pumpRouter(tester, router);
-      await tester.tap(find.byTooltip('Keluar'));
+      await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
       await tester.pumpAndSettle();
@@ -619,6 +634,11 @@ void main() {
       expect(find.text('Menampilkan 3 dari 3 kelas'), findsOneWidget);
       expect(find.text('X PPLG 1'), findsOneWidget);
       expect(find.text('XI RPL 1'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('XII TKJ 1'),
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text('XII TKJ 1'), findsOneWidget);
 
       // Filter by tahun ajaran
@@ -844,6 +864,14 @@ void main() {
         findsOneWidget,
       );
       expect(ctrl.muridList, hasLength(2));
+      await tester.scrollUntilVisible(
+        find.text('Rina Lestari'),
+        150,
+        scrollable: find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        ),
+      );
       expect(find.text('Rina Lestari'), findsOneWidget);
     });
 
@@ -982,8 +1010,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2 kelas berhasil dibuat dari CSV'), findsOneWidget);
-      expect(find.text('X AKL 1'), findsOneWidget);
       expect(find.text('XI AKL 1'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('X AKL 1'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('X AKL 1'), findsOneWidget);
 
       // 3. Assign pengampu from Daftar Guru via ClassCard menu on X DKV 1
       await tester.scrollUntilVisible(

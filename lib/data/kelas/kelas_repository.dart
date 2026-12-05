@@ -204,6 +204,95 @@ class KelasRepository {
     }
   }
 
+  Future<String?> kickMurid(String kodeKelas, int penggunaId) async {
+    try {
+      final encodedCode = Uri.encodeComponent(kodeKelas);
+      final response = await _client
+          .delete(_client.uri('/kelas/$encodedCode/anggota/$penggunaId'))
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode != 200 && response.statusCode != 204) {
+        return _extractMessage(
+          response.body,
+          'Gagal mengeluarkan murid dari kelas',
+        );
+      }
+
+      return null;
+    } on TimeoutException {
+      return 'Request timed out. Please try again.';
+    } catch (e) {
+      return 'Network error: $e';
+    }
+  }
+
+  Future<(KelasModel?, String?)> updateBannerKelas(
+    String kodeKelas,
+    String banner, {
+    String? nama,
+    String? deskripsi,
+  }) async {
+    try {
+      final encodedCode = Uri.encodeComponent(kodeKelas);
+      final response = await _client
+          .patch(
+            _client.uri('/kelas/$encodedCode/banner'),
+            headers: _client.JSON,
+            body: jsonEncode({'banner': banner}),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        if (response.body.trim().isNotEmpty) {
+          final decoded = jsonDecode(response.body);
+          if (decoded is Map<String, dynamic> &&
+              decoded.containsKey('kode_kelas')) {
+            final parsed = KelasModel.fromJson(decoded);
+            return (
+              parsed.banner.isNotEmpty ? parsed : parsed.copyWith(banner: banner),
+              null,
+            );
+          }
+        }
+        return (null, null);
+      }
+
+      if ((response.statusCode == 404 || response.statusCode == 405) &&
+          nama != null &&
+          nama.trim().isNotEmpty) {
+        final fallback = await updateKelas(
+          kodeKelas,
+          UpdateKelasRequest(
+            nama: nama.trim(),
+            deskripsi: (deskripsi ?? '').trim(),
+            banner: banner,
+          ),
+        );
+        if (fallback.$2 == null) {
+          final updated = fallback.$1;
+          return (
+            updated == null
+                ? null
+                : (updated.banner.isNotEmpty
+                      ? updated
+                      : updated.copyWith(banner: banner)),
+            null,
+          );
+        }
+        return fallback;
+      }
+
+      return (
+        null,
+        _extractMessage(response.body, 'Gagal memperbarui banner kelas'),
+      );
+    } on TimeoutException {
+      return (null, 'Request timed out. Please try again.');
+    } catch (e) {
+      return (null, 'Network error: $e');
+    }
+  }
+
   Future<String?> joinKelas(String kodeKelas) async {
     try {
       final encodedCode = Uri.encodeComponent(kodeKelas);

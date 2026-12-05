@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -389,15 +390,15 @@ class _PengajarMateriDetailScreenState
 
   MarkdownStyleSheet _markdownStyle(BuildContext context) {
     final base = const TextStyle(
-      fontSize: 12,
-      height: 1.5,
+      fontSize: 14.5,
+      height: 1.55,
       color: AppColors.text,
     );
     return MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
       p: base,
-      h1: base.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
-      h2: base.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
-      h3: base.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+      h1: base.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
+      h2: base.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
+      h3: base.copyWith(fontSize: 15.5, fontWeight: FontWeight.w600),
       strong: base.copyWith(fontWeight: FontWeight.w700),
       em: base.copyWith(fontStyle: FontStyle.italic),
       listBullet: base,
@@ -411,7 +412,7 @@ class _PengajarMateriDetailScreenState
       ),
       code: base.copyWith(
         fontFamily: 'monospace',
-        fontSize: 11,
+        fontSize: 13,
         backgroundColor: Colors.black.withValues(alpha: 0.05),
       ),
       codeblockDecoration: BoxDecoration(
@@ -451,8 +452,6 @@ class _PengajarMateriDetailScreenState
   @override
   Widget build(BuildContext context) {
     final materi = widget.materi;
-    final meta =
-        'Pengajar • ${formatTanggal(materi.postedAt)} • ${formatJam(materi.postedAt)}';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -466,18 +465,36 @@ class _PengajarMateriDetailScreenState
         final detailColumn = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              meta,
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.secondaryText,
-              ),
+            MaterialDetailHeader(
+              categoryLabel: 'Materi',
+              categoryIcon: Icons.menu_book_outlined,
+              accentColor: AppColors.color1,
+              title: materi.title,
+              secondaryBadge: widget.jenjang.trim().isNotEmpty
+                  ? widget.jenjang.trim()
+                  : null,
+              metaItems: [
+                DetailHeaderMeta(
+                  icon: Icons.schedule_outlined,
+                  label:
+                      'Pengajar • ${formatTanggal(materi.postedAt)} • ${formatJam(materi.postedAt)}',
+                ),
+                if (materi.lampiran.isNotEmpty)
+                  DetailHeaderMeta(
+                    icon: Icons.attach_file_rounded,
+                    label: '${materi.lampiran.length} lampiran',
+                  ),
+              ],
             ),
             if (materi.description.isNotEmpty) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Text(
                 materi.description,
-                style: const TextStyle(fontSize: 12, color: AppColors.text),
+                style: const TextStyle(
+                  fontSize: 15,
+                  height: 1.55,
+                  color: AppColors.text,
+                ),
               ),
             ],
             const SizedBox(height: 16),
@@ -507,7 +524,13 @@ class _PengajarMateriDetailScreenState
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: Text('Bantuan AI', style: TextStyle(fontSize: 12)),
+                      child: Text(
+                        'Bantuan AI',
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                     SizedBox(width: 8),
                     Icon(Icons.chevron_right, size: 20),
@@ -525,7 +548,7 @@ class _PengajarMateriDetailScreenState
               padding: alignedBackTitlePadding(h),
               child: Row(
                 children: [
-                  Expanded(child: BackTitleRow(title: materi.title)),
+                  const Expanded(child: BackTitleRow(title: 'Detail Materi')),
                   if (widget.isGuru && widget.onEdit != null)
                     IconButton(
                       tooltip: 'Edit materi',
@@ -614,8 +637,8 @@ class _PengajarMateriDetailScreenState
         const Text(
           'Bantuan AI',
           style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
         ),
@@ -623,7 +646,7 @@ class _PengajarMateriDetailScreenState
         const Text(
           'Apakah anda kebingungan?\nPilih bantuan yang diinginkan',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.text,
           ),
@@ -650,8 +673,11 @@ class _PengajarMateriDetailScreenState
                     borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  minimumSize: const Size(0, 34),
-                  textStyle: const TextStyle(fontSize: 11),
+                  minimumSize: const Size(0, 38),
+                  textStyle: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 child: Text(label),
               ),
@@ -667,13 +693,13 @@ class _PengajarMateriDetailScreenState
                 FilledButton.icon(
                   key: const Key('pengajar_ai_visual_explain_button'),
                   onPressed: _loadingAi ? null : () => _sendAi(),
-                  icon: const Icon(Icons.auto_awesome, size: 15),
+                  icon: const Icon(Icons.auto_awesome, size: 16),
                   label: Text(
                     'Buat Bantuan (${_selectedModes.where((m) => m != 'Kombinasi').join(', ')})',
-                    style: const TextStyle(fontSize: 11),
+                    style: const TextStyle(fontSize: 13.5),
                   ),
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size(0, 34),
+                    minimumSize: const Size(0, 38),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
@@ -685,12 +711,12 @@ class _PengajarMateriDetailScreenState
                   key: const Key('pengajar_ai_ringkas_dokumen_button'),
                   onPressed: _loadingAi ? null : () => _ringkasDokumenAi(),
                   style: AppTheme.softCompactButton,
-                  icon: const Icon(Icons.summarize_outlined, size: 16),
+                  icon: const Icon(Icons.summarize_outlined, size: 17),
                   label: Text(
                     _summarizableDocumentPaths.isNotEmpty
                         ? 'Ringkas Dokumen AI'
                         : 'Ringkas Materi AI',
-                    style: const TextStyle(fontSize: 11),
+                    style: const TextStyle(fontSize: 13.5),
                   ),
                 ),
             ],
@@ -713,7 +739,7 @@ class _PengajarMateriDetailScreenState
                     ? 'Model AI gratis (nonaktif untuk Ilustrasi/Kombinasi)'
                     : 'Gunakan model AI gratis',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13.5,
                   color: _usesImageMode
                       ? AppColors.secondaryText
                       : AppColors.text,
@@ -729,7 +755,7 @@ class _PengajarMateriDetailScreenState
               child: Text(
                 'Atau tanyakan melalui chat',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -744,8 +770,8 @@ class _PengajarMateriDetailScreenState
                     _textController.clear();
                   });
                 },
-                icon: const Icon(Icons.refresh, size: 14),
-                label: const Text('Reset Chat', style: TextStyle(fontSize: 11)),
+                icon: const Icon(Icons.refresh, size: 16),
+                label: const Text('Reset Chat', style: TextStyle(fontSize: 13)),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -764,7 +790,7 @@ class _PengajarMateriDetailScreenState
                 msg.content,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -812,7 +838,7 @@ class _PengajarMateriDetailScreenState
                   child: Text(
                     _loadingLabel,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -837,13 +863,13 @@ class _PengajarMateriDetailScreenState
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _sendAi(),
             textInputAction: TextInputAction.send,
-            style: const TextStyle(fontSize: 12, color: AppColors.text),
+            style: const TextStyle(fontSize: 14.5, color: AppColors.text),
             decoration: InputDecoration(
               hintText: _messages.isEmpty
                   ? 'Tanyakan sesuatu dari materi'
                   : 'Lanjutkan percakapan...',
               hintStyle: const TextStyle(
-                fontSize: 12,
+                fontSize: 14.5,
                 color: AppColors.secondaryText,
               ),
               contentPadding: const EdgeInsets.symmetric(

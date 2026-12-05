@@ -48,9 +48,9 @@ class MonthCalendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
-    final weekdayHeight = math.max(36.0, textScaler.scale(13) + 18.0);
-    final cellHeight = math.max(44.0, textScaler.scale(12) + 28.0);
-    final circleDiameter = math.max(32.0, textScaler.scale(12) + 18.0);
+    final weekdayHeight = math.max(38.0, textScaler.scale(14) + 18.0);
+    final cellHeight = math.max(46.0, textScaler.scale(13.5) + 28.0);
+    final circleDiameter = math.max(34.0, textScaler.scale(13.5) + 18.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,8 +70,8 @@ class MonthCalendar extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
                   ),
@@ -92,7 +92,7 @@ class MonthCalendar extends StatelessWidget {
                     child: Text(
                       d,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -326,7 +326,7 @@ class MonthCalendar extends StatelessWidget {
                 child: Text(
                   '${date.day}',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13.5,
                     color: textColor,
                     fontWeight: (isToday || isSelected || hasGlobalAgenda)
                         ? FontWeight.w600
@@ -427,7 +427,7 @@ class CalendarLegendItem extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 13,
             color: AppColors.secondaryText,
           ),
         ),

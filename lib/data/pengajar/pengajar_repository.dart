@@ -108,6 +108,24 @@ class PengajarRepository {
     return _kelasRepo.demoteToMurid(kodeKelas, penggunaId);
   }
 
+  Future<String?> kickMurid(String kodeKelas, int penggunaId) {
+    return _kelasRepo.kickMurid(kodeKelas, penggunaId);
+  }
+
+  Future<(KelasModel?, String?)> updateBannerKelas(
+    String kodeKelas,
+    String banner, {
+    String? nama,
+    String? deskripsi,
+  }) {
+    return _kelasRepo.updateBannerKelas(
+      kodeKelas,
+      banner,
+      nama: nama,
+      deskripsi: deskripsi,
+    );
+  }
+
   Future<(List<PostinganModel>?, String?)> getListPostingan(
     String kodeKelas, {
     int? tipe,

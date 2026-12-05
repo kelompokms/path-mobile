@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
+import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -73,8 +74,6 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
     final tugas = widget.tugas;
     final isGuru = widget.isGuru;
     final baseUrl = widget.baseUrl;
-    final meta =
-        'Pengajar • ${formatJam(tugas.postedAt)} • ${formatTanggal(tugas.postedAt)}';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -89,7 +88,7 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
               padding: alignedBackTitlePadding(h),
               child: Row(
                 children: [
-                  Expanded(child: BackTitleRow(title: tugas.title)),
+                  const Expanded(child: BackTitleRow(title: 'Detail Tugas')),
                   if (isGuru && widget.onEdited != null)
                     IconButton(
                       tooltip: 'Edit tugas',
@@ -116,52 +115,38 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
             ),
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(h, 4, h, 24),
+                padding: EdgeInsets.fromLTRB(h, 6, h, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      meta,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: AppColors.secondaryText,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          '${tugas.points} poin',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: AppColors.secondaryText,
-                          ),
+                    MaterialDetailHeader(
+                      categoryLabel: 'Tugas',
+                      categoryIcon: Icons.assignment_outlined,
+                      accentColor: AppColors.color1,
+                      title: tugas.title,
+                      secondaryBadge: '${tugas.points} poin',
+                      metaItems: [
+                        DetailHeaderMeta(
+                          icon: Icons.person_outline_rounded,
+                          label:
+                              'Pengajar • ${formatTanggal(tugas.postedAt)} • ${formatJam(tugas.postedAt)}',
                         ),
-                        Container(
-                          width: 1,
-                          height: 10,
-                          color: AppColors.secondaryText,
-                        ),
-                        Text(
-                          tugas.dueDate == null
+                        DetailHeaderMeta(
+                          icon: Icons.event_available_outlined,
+                          label: tugas.dueDate == null
                               ? 'Tanpa tenggat'
                               : 'Tenggat: ${formatTanggal(tugas.dueDate!)}',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: AppColors.secondaryText,
-                          ),
+                          color: tugas.dueDate != null ? AppColors.color3 : null,
                         ),
                       ],
                     ),
                     if (tugas.description.isNotEmpty) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 16),
                       Text(
                         tugas.description,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 15,
+                          height: 1.55,
                           color: AppColors.text,
                         ),
                       ),
@@ -172,15 +157,15 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
                       const SizedBox(height: 12),
                     ],
                     if (isGuru) ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                       const Text(
                         'AI bisa membantu guru dalam mengecek jawaban siswa',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 13,
                           color: AppColors.secondaryText,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 10),
                       FilledButton.icon(
                         onPressed: () => openPage(
                           context,

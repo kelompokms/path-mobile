@@ -15,6 +15,7 @@ class AnggotaKelasTab extends StatefulWidget {
   final AnggotaLoader? loadMembers;
   final PromoteMemberCallback? onPromoteToGuru;
   final PromoteMemberCallback? onDemoteToMurid;
+  final PromoteMemberCallback? onKickMurid;
   final int? currentUserId;
   final bool isAdmin;
   final double horizontalPadding;
@@ -26,6 +27,7 @@ class AnggotaKelasTab extends StatefulWidget {
     this.loadMembers,
     this.onPromoteToGuru,
     this.onDemoteToMurid,
+    this.onKickMurid,
     this.currentUserId,
     this.isAdmin = false,
     required this.horizontalPadding,
@@ -148,6 +150,53 @@ class _AnggotaKelasTabState extends State<AnggotaKelasTab> {
     await _load();
   }
 
+  Future<void> _handleKick(AnggotaKelasModel member) async {
+    final onKick = widget.onKickMurid;
+    if (onKick == null ||
+        member.isGuru ||
+        member.penggunaId == widget.currentUserId ||
+        _mutatingUserId != null) {
+      return;
+    }
+
+    final displayName = member.nama.isNotEmpty
+        ? member.nama
+        : 'Pengguna #${member.penggunaId}';
+    final confirmed = await showConfirmDialog(
+      context,
+      title: 'Keluarkan Murid',
+      message:
+          'Apakah Anda yakin ingin mengeluarkan $displayName dari kelas ini?',
+    );
+    if (!confirmed || !mounted) return;
+
+    setState(() => _mutatingUserId = member.penggunaId);
+    final err = await onKick(member);
+    if (!mounted) return;
+    setState(() => _mutatingUserId = null);
+
+    if (err != null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(err)));
+      return;
+    }
+
+    setState(() {
+      _members = _members
+          .where((m) => m.penggunaId != member.penggunaId)
+          .toList();
+    });
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('$displayName berhasil dikeluarkan dari kelas'),
+        ),
+      );
+    await _load();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading && _members.isEmpty) {
@@ -218,6 +267,7 @@ class _AnggotaKelasTabState extends State<AnggotaKelasTab> {
             currentUserId: widget.currentUserId,
             mutatingUserId: _mutatingUserId,
             onPromote: widget.onPromoteToGuru == null ? null : _handlePromote,
+            onKick: widget.onKickMurid == null ? null : _handleKick,
           ),
         ],
       ),
@@ -235,6 +285,7 @@ class _AnggotaSectionCard extends StatelessWidget {
   final int? mutatingUserId;
   final ValueChanged<AnggotaKelasModel>? onPromote;
   final ValueChanged<AnggotaKelasModel>? onDemote;
+  final ValueChanged<AnggotaKelasModel>? onKick;
 
   const _AnggotaSectionCard({
     required this.title,
@@ -246,6 +297,7 @@ class _AnggotaSectionCard extends StatelessWidget {
     this.mutatingUserId,
     this.onPromote,
     this.onDemote,
+    this.onKick,
   });
 
   String _initials(String name) {
@@ -265,7 +317,7 @@ class _AnggotaSectionCard extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       shape: AppTheme.cardShape(),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -275,8 +327,8 @@ class _AnggotaSectionCard extends StatelessWidget {
                   child: Text(
                     title,
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                       color: isTeacherSection
                           ? AppColors.color1
                           : AppColors.text,
@@ -286,20 +338,21 @@ class _AnggotaSectionCard extends StatelessWidget {
                 Text(
                   '${members.length} Orang',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
                     color: AppColors.secondaryText,
                   ),
                 ),
               ],
             ),
-            const Divider(height: 16, thickness: 1, color: AppColors.text),
+            const Divider(height: 18, thickness: 1, color: Colors.black12),
             if (members.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Text(
                   emptyMessage,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -307,20 +360,20 @@ class _AnggotaSectionCard extends StatelessWidget {
             else
               for (var i = 0; i < members.length; i++) ...[
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Row(
                     children: [
                       UserAvatar(
                         picturePath: members[i].profilePicture,
                         baseUrl: baseUrl,
-                        radius: 18,
+                        radius: 20,
                         backgroundColor: isTeacherSection
                             ? AppColors.color1
                             : AppColors.color2.withValues(alpha: 0.3),
                         fallback: Text(
                           _initials(members[i].nama),
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w600,
                             color: isTeacherSection
                                 ? Colors.white
@@ -340,29 +393,31 @@ class _AnggotaSectionCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
                             ),
-                            if (members[i].email.isNotEmpty)
+                            if (members[i].email.isNotEmpty) ...[
+                              const SizedBox(height: 2),
                               Text(
                                 members[i].email,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 13,
                                   color: AppColors.secondaryText,
                                 ),
                               ),
+                            ],
                           ],
                         ),
                       ),
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
+                          horizontal: 9,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: isTeacherSection
@@ -379,7 +434,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                               ? (members[i].utama ? 'Guru Utama' : 'Guru')
                               : 'Murid',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isTeacherSection
                                 ? (members[i].utama
@@ -396,8 +451,8 @@ class _AnggotaSectionCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         if (mutatingUserId == members[i].penggunaId)
                           const SizedBox(
-                            width: 24,
-                            height: 24,
+                            width: 28,
+                            height: 28,
                             child: Padding(
                               padding: EdgeInsets.all(4),
                               child: CircularProgressIndicator(strokeWidth: 2),
@@ -405,14 +460,14 @@ class _AnggotaSectionCard extends StatelessWidget {
                           )
                         else
                           SizedBox(
-                            width: 28,
-                            height: 28,
+                            width: 32,
+                            height: 32,
                             child: PopupMenuButton<int>(
                               key: ValueKey(
                                 'demote_menu_${members[i].penggunaId}',
                               ),
                               padding: EdgeInsets.zero,
-                              iconSize: 18,
+                              iconSize: 20,
                               icon: const Icon(
                                 Icons.more_vert,
                                 color: AppColors.text,
@@ -434,12 +489,15 @@ class _AnggotaSectionCard extends StatelessWidget {
                             ),
                           ),
                       ],
-                      if (!isTeacherSection && onPromote != null) ...[
+                      if (!isTeacherSection &&
+                          (onPromote != null ||
+                              (onKick != null &&
+                                  members[i].penggunaId != currentUserId))) ...[
                         const SizedBox(width: 4),
                         if (mutatingUserId == members[i].penggunaId)
                           const SizedBox(
-                            width: 24,
-                            height: 24,
+                            width: 28,
+                            height: 28,
                             child: Padding(
                               padding: EdgeInsets.all(4),
                               child: CircularProgressIndicator(strokeWidth: 2),
@@ -447,11 +505,14 @@ class _AnggotaSectionCard extends StatelessWidget {
                           )
                         else
                           SizedBox(
-                            width: 28,
-                            height: 28,
-                            child: PopupMenuButton<int>(
+                            width: 32,
+                            height: 32,
+                            child: PopupMenuButton<String>(
+                              key: ValueKey(
+                                'murid_menu_${members[i].penggunaId}',
+                              ),
                               padding: EdgeInsets.zero,
-                              iconSize: 18,
+                              iconSize: 20,
                               icon: const Icon(
                                 Icons.more_vert,
                                 color: AppColors.text,
@@ -463,12 +524,44 @@ class _AnggotaSectionCard extends StatelessWidget {
                               surfaceTintColor: Colors.transparent,
                               shape: AppTheme.cardShape(),
                               enabled: mutatingUserId == null,
-                              onSelected: (_) => onPromote!(members[i]),
-                              itemBuilder: (_) => const [
-                                PopupMenuItem<int>(
-                                  value: 0,
-                                  child: Text('Angkat menjadi guru'),
-                                ),
+                              onSelected: (action) {
+                                if (action == 'promote') {
+                                  onPromote?.call(members[i]);
+                                } else if (action == 'kick') {
+                                  onKick?.call(members[i]);
+                                }
+                              },
+                              itemBuilder: (_) => [
+                                if (onPromote != null)
+                                  const PopupMenuItem<String>(
+                                    value: 'promote',
+                                    child: Text('Angkat menjadi guru'),
+                                  ),
+                                if (onKick != null &&
+                                    members[i].penggunaId != currentUserId)
+                                  const PopupMenuItem<String>(
+                                    value: 'kick',
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.person_remove_outlined,
+                                          size: 18,
+                                          color: AppColors.error,
+                                        ),
+                                        SizedBox(width: 8),
+                                        Flexible(
+                                          child: Text(
+                                            'Keluarkan dari kelas',
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: AppColors.error,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
@@ -556,6 +649,12 @@ class _AnggotaKelasScreenState extends State<AnggotaKelasScreen> {
                       : null,
                   onDemoteToMurid: _isGuru || widget.controller.isAdmin
                       ? (member) => widget.controller.demoteToMurid(
+                          widget.kodeKelas,
+                          member.penggunaId,
+                        )
+                      : null,
+                  onKickMurid: _isGuru || widget.controller.isAdmin
+                      ? (member) => widget.controller.kickMurid(
                           widget.kodeKelas,
                           member.penggunaId,
                         )

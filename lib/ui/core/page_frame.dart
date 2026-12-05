@@ -4,18 +4,18 @@ import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/user_avatar.dart';
 import 'package:path_mobile/utils/date_time_helper.dart';
 
-/// Supplies admin profile & logout actions to [PageFrame] headers when rendered
-/// inside the 4-tab admin shell (which has no Profil bottom navigation tab).
+/// Supplies admin profile action to [PageFrame] headers when rendered inside
+/// the admin shell (which has no Profil bottom navigation tab).
 class AdminActionScope extends InheritedWidget {
   final VoidCallback onOpenProfile;
-  final Future<void> Function() onLogout;
+  final Future<void> Function()? onLogout;
   final String? profilePicture;
   final String? baseUrl;
 
   const AdminActionScope({
     super.key,
     required this.onOpenProfile,
-    required this.onLogout,
+    this.onLogout,
     this.profilePicture,
     this.baseUrl,
     required super.child,
@@ -45,19 +45,6 @@ class PageFrame extends StatelessWidget {
     this.actions,
   });
 
-  Future<void> _confirmLogout(
-    BuildContext context,
-    AdminActionScope scope,
-  ) async {
-    final yes = await showConfirmDialog(
-      context,
-      title: 'Keluar',
-      message: 'Apakah Anda yakin ingin keluar dari akun?',
-    );
-    if (!yes || !context.mounted) return;
-    await scope.onLogout();
-  }
-
   @override
   Widget build(BuildContext context) {
     final adminScope = AdminActionScope.maybeOf(context);
@@ -72,7 +59,7 @@ class PageFrame extends StatelessWidget {
                       ? UserAvatar(
                           picturePath: adminScope.profilePicture,
                           baseUrl: adminScope.baseUrl,
-                          radius: 12,
+                          radius: 13,
                           backgroundColor: AppColors.color1,
                           fallback: const Icon(
                             Icons.person_outline,
@@ -82,29 +69,14 @@ class PageFrame extends StatelessWidget {
                         )
                       : const Icon(
                           Icons.person_outline,
-                          size: 20,
+                          size: 22,
                           color: AppColors.text,
                         ),
                   padding: EdgeInsets.zero,
                   visualDensity: VisualDensity.compact,
                   constraints: const BoxConstraints(
-                    minWidth: 36,
-                    minHeight: 36,
-                  ),
-                ),
-                IconButton(
-                  onPressed: () => _confirmLogout(context, adminScope),
-                  tooltip: 'Keluar',
-                  icon: const Icon(
-                    Icons.logout,
-                    size: 20,
-                    color: AppColors.error,
-                  ),
-                  padding: EdgeInsets.zero,
-                  visualDensity: VisualDensity.compact,
-                  constraints: const BoxConstraints(
-                    minWidth: 36,
-                    minHeight: 36,
+                    minWidth: 38,
+                    minHeight: 38,
                   ),
                 ),
               ]
@@ -131,7 +103,7 @@ class PageFrame extends StatelessWidget {
                         const Text(
                           'PATH',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: AppColors.text,
                           ),
@@ -146,7 +118,7 @@ class PageFrame extends StatelessWidget {
                             child: Text(
                               item,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 14.5,
                                 color: AppColors.text,
                               ),
                               maxLines: 1,
@@ -195,8 +167,8 @@ class BackTitleRow extends StatelessWidget {
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
               maxLines: 1,
@@ -257,16 +229,16 @@ Future<bool> showConfirmDialog(
       title: Text(
         title,
         style: const TextStyle(
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.text,
         ),
       ),
       content: Text(
         message,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: AppColors.secondaryText,
-          fontSize: 12,
+          fontSize: 14,
         ),
       ),
       actionsAlignment: MainAxisAlignment.center,
@@ -303,16 +275,16 @@ Future<void> showInfoDialog(
       title: Text(
         title,
         style: const TextStyle(
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.text,
         ),
       ),
       content: Text(
         message,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: AppColors.secondaryText,
-          fontSize: 12,
+          fontSize: 14,
         ),
       ),
       actions: [

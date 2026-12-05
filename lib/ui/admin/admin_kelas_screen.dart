@@ -10,6 +10,7 @@ import 'package:path_mobile/ui/admin/admin_controller.dart';
 import 'package:path_mobile/ui/admin/admin_kelas_detail_screen.dart';
 import 'package:path_mobile/ui/admin/admin_kelas_dialogs.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_banner_widgets.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
@@ -152,6 +153,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         gradeInput: result.tingkat.toString(),
         tahunAjaran: result.tahunAjaran,
         pengampuId: result.pengampuId,
+        banner: result.banner,
       );
       if (err == null && result.pengampuId != null && mounted) {
         AdminKelasModel? created;
@@ -223,8 +225,8 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         title: const Text(
           'Upload CSV Kelas',
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
         ),
@@ -235,13 +237,13 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
             children: [
               const Text(
                 'Unggah file CSV (dapat dibuat dari Excel lalu Save As CSV UTF-8) untuk membuat banyak kelas sekaligus. Guru pengampu diatur manual oleh admin setelah import.',
-                style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 10),
               const Text(
                 'Format kolom CSV:',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -249,7 +251,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
               const SizedBox(height: 4),
               const SelectableText(
                 _kelasCsvTemplate,
-                style: TextStyle(fontSize: 11, color: AppColors.text),
+                style: TextStyle(fontSize: 13, color: AppColors.text),
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -259,10 +261,10 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                   OutlinedButton.icon(
                     key: const Key('admin_csv_download_template_button'),
                     onPressed: _downloadKelasTemplateCsv,
-                    icon: const Icon(Icons.download_outlined, size: 15),
+                    icon: const Icon(Icons.download_outlined, size: 16),
                     label: const Text(
                       'Download Template',
-                      style: TextStyle(fontSize: 11),
+                      style: TextStyle(fontSize: 13),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -283,10 +285,10 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                         _showSnack('Template CSV disalin ke clipboard');
                       }
                     },
-                    icon: const Icon(Icons.copy_outlined, size: 15),
+                    icon: const Icon(Icons.copy_outlined, size: 16),
                     label: const Text(
                       'Salin Template',
-                      style: TextStyle(fontSize: 11),
+                      style: TextStyle(fontSize: 13),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -379,6 +381,46 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
     }
   }
 
+  Future<AdminKelasModel?> _openChangeBannerDialog(
+    AdminKelasModel kelas,
+  ) async {
+    if (_isMutating) return null;
+    final selectedBanner = await showClassBannerPickerDialog(
+      context,
+      classTitle: kelas.nama,
+      kodeKelas: kelas.kodeKelas,
+      currentBanner: kelas.banner.isNotEmpty ? kelas.banner : null,
+      baseUrl: widget.kelasRepository?.baseUrl,
+      onUploadImage: widget.kelasRepository?.uploadPostinganFiles,
+    );
+    if (selectedBanner == null || !mounted) return null;
+
+    setState(() => _isMutating = true);
+    try {
+      final err = await widget.controller.updateBannerKelas(
+        kelas.kodeKelas,
+        selectedBanner,
+        nama: kelas.nama,
+        deskripsi: kelas.deskripsi,
+      );
+      if (!mounted) return null;
+
+      _showSnack(err ?? 'Banner kelas berhasil diperbarui');
+      if (err != null) return null;
+
+      final idx = widget.controller.allKelas.indexWhere(
+        (k) => k.kodeKelas == kelas.kodeKelas,
+      );
+      return idx != -1
+          ? widget.controller.allKelas[idx]
+          : kelas.copyWith(banner: selectedBanner);
+    } finally {
+      if (mounted) {
+        setState(() => _isMutating = false);
+      }
+    }
+  }
+
   void _openClassDetail(AdminKelasModel kelas) {
     final trail = ['Admin', 'Kelas', kelas.nama];
     openPage(
@@ -388,6 +430,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         kelas: kelas,
         kelasRepository: widget.kelasRepository,
         onChangePengampu: _openChangePengampuDialog,
+        onChangeBanner: _openChangeBannerDialog,
       ),
       routeName: 'admin-kelas-detail',
     );
@@ -439,7 +482,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
               final width = constraints.maxWidth;
               final hPad = responsiveHorizontalInset(
                 width,
-                maxWidth: ResponsiveBreakpoints.wide,
+                maxWidth: 960,
               );
 
               return Column(
@@ -460,8 +503,8 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                               const Text(
                                 'Daftar Kelas Sekolah',
                                 style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.text,
                                 ),
                               ),
@@ -640,7 +683,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                             Text(
                               'Menampilkan ${filtered.length} dari ${allKelas.length} kelas',
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13.5,
                                 color: AppColors.secondaryText,
                               ),
                             ),
@@ -691,30 +734,33 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                                     ),
                                   ),
                             )
-                          : GridView.builder(
+                          : ListView.separated(
                               physics: const AlwaysScrollableScrollPhysics(),
                               padding: responsiveListPadding(
                                 width,
-                                maxWidth: ResponsiveBreakpoints.wide,
+                                maxWidth: 960,
                                 top: 4,
-                                bottom: 16,
-                              ),
-                              gridDelegate: responsiveClassGridDelegate(
-                                context,
-                                width,
-                                maxContentWidth: ResponsiveBreakpoints.wide,
+                                bottom: 20,
                               ),
                               itemCount: filtered.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: 12),
                               itemBuilder: (context, i) {
                                 final item = filtered[i];
                                 return ClassCard(
                                   data: item.toClassItem(),
+                                  baseUrl: widget.kelasRepository?.baseUrl,
                                   onTap: () => _openClassDetail(item),
                                   menuItems: [
                                     (
                                       label: 'Ubah pengampu',
                                       onSelected: () =>
                                           _openChangePengampuDialog(item),
+                                    ),
+                                    (
+                                      label: 'Ubah banner kelas',
+                                      onSelected: () =>
+                                          _openChangeBannerDialog(item),
                                     ),
                                   ],
                                 );

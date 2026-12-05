@@ -651,9 +651,18 @@ void main() {
         expect(find.textContaining('Terbaru: Aji Siswa'), findsOneWidget);
 
         // Tapping submission card opens PengumpulanPenilaianScreen directly
+        await tester.ensureVisible(
+          find.byKey(const Key('guru_submission_FIS11_202')),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('guru_submission_FIS11_202')));
         await tester.pumpAndSettle();
         expect(find.byType(PengumpulanPenilaianScreen), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Aji Siswa'),
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text('Aji Siswa'), findsOneWidget);
 
         // Back and open Kelas tab -> Guru defaults directly to Mengajar tab

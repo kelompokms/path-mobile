@@ -446,6 +446,11 @@ void main() {
         );
         await tester.tap(find.text('Coba lagi'));
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Budi Santoso'),
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text('Budi Santoso'), findsOneWidget);
 
         // Non-guru cannot see unified Pengumpulan & Penilaian button

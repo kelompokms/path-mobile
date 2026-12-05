@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_mobile/data/pengajar/pengajar_model.dart';
+import 'package:path_mobile/ui/core/class_banner_widgets.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 import 'package:path_mobile/utils/lampiran_helper.dart';
 
 void copyPengajarText(BuildContext context, String text, String message) {
@@ -54,6 +56,65 @@ Future<ClassItem?> editKelasWithDialog(
     title: result.nama,
     description: result.deskripsi,
   );
+}
+
+Future<ClassItem?> changeKelasBannerWithDialog(
+  BuildContext context,
+  ClassItem classData,
+  PengajarController? controller,
+) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final selectedBanner = await showClassBannerPickerDialog(
+    context,
+    classTitle: classData.title,
+    kodeKelas: classData.code,
+    currentBanner: classData.banner,
+    baseUrl: controller?.baseUrl,
+    onUploadImage: controller?.uploadPostinganFiles,
+  );
+  if (selectedBanner == null) return null;
+
+  if (controller != null) {
+    final err = await controller.updateBannerKelas(
+      classData.code,
+      selectedBanner,
+      nama: classData.title,
+      deskripsi: classData.description,
+    );
+    if (err != null) {
+      messenger
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(err)));
+      return null;
+    }
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Banner kelas berhasil diperbarui')),
+      );
+    final idx = controller.listKelas.indexWhere(
+      (k) => k.kodeKelas == classData.code,
+    );
+    if (idx != -1) {
+      return controller.listKelas[idx].toClassItem(
+        teacher: classData.teacher,
+        coverIndex: classData.coverIndex,
+        banner: selectedBanner,
+      );
+    }
+  } else {
+    await ClassBannerManager.instance.saveBannerForClass(
+      classData.code,
+      selectedBanner,
+    );
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Banner kelas berhasil diperbarui')),
+      );
+  }
+
+  return classData.copyWith(banner: selectedBanner);
 }
 
 class MateriPengajar {

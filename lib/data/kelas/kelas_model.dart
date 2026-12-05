@@ -16,6 +16,7 @@ class KelasModel {
   final String namaPengampu;
   final String dibuat;
   final bool guru;
+  final String banner;
 
   KelasModel({
     required this.id,
@@ -29,9 +30,38 @@ class KelasModel {
     this.namaPengampu = '',
     required this.dibuat,
     this.guru = false,
+    this.banner = '',
   }) : pengampu = pengampu ?? pembuat ?? 0;
 
   int get pembuat => pengampu;
+
+  KelasModel copyWith({
+    int? id,
+    String? nama,
+    String? deskripsi,
+    int? tingkat,
+    String? tahunAjaran,
+    String? kodeKelas,
+    int? pengampu,
+    String? namaPengampu,
+    String? dibuat,
+    bool? guru,
+    String? banner,
+  }) {
+    return KelasModel(
+      id: id ?? this.id,
+      nama: nama ?? this.nama,
+      deskripsi: deskripsi ?? this.deskripsi,
+      tingkat: tingkat ?? this.tingkat,
+      tahunAjaran: tahunAjaran ?? this.tahunAjaran,
+      kodeKelas: kodeKelas ?? this.kodeKelas,
+      pengampu: pengampu ?? this.pengampu,
+      namaPengampu: namaPengampu ?? this.namaPengampu,
+      dibuat: dibuat ?? this.dibuat,
+      guru: guru ?? this.guru,
+      banner: banner ?? this.banner,
+    );
+  }
 
   String get gradeLabel {
     switch (tingkat) {
@@ -46,22 +76,28 @@ class KelasModel {
     }
   }
 
-  ClassItem toClassItem({String? teacher, int? coverIndex}) {
+  ClassItem toClassItem({String? teacher, int? coverIndex, String? banner}) {
     final resolvedTeacher = (teacher != null && teacher.trim().isNotEmpty)
         ? teacher
         : (namaPengampu.trim().isNotEmpty ? namaPengampu.trim() : null);
+    final resolvedBanner = (banner != null && banner.trim().isNotEmpty)
+        ? banner.trim()
+        : (this.banner.trim().isNotEmpty ? this.banner.trim() : null);
     return ClassItem(
       title: nama,
       description: deskripsi,
       grade: gradeLabel,
       teacher: resolvedTeacher,
       coverIndex: coverIndex ?? id,
+      banner: resolvedBanner,
       code: kodeKelas,
       isGuru: guru,
     );
   }
 
   factory KelasModel.fromJson(Map<String, dynamic> json) {
+    final rawBanner =
+        (json['banner'] ?? json['banner_url'])?.toString().trim() ?? '';
     return KelasModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
       nama: json['nama'] as String? ?? '',
@@ -74,6 +110,7 @@ class KelasModel {
       namaPengampu: json['nama_pengampu'] as String? ?? '',
       dibuat: json['dibuat']?.toString() ?? '',
       guru: json['guru'] as bool? ?? false,
+      banner: rawBanner,
     );
   }
 
@@ -88,6 +125,7 @@ class KelasModel {
     if (namaPengampu.isNotEmpty) 'nama_pengampu': namaPengampu,
     'dibuat': dibuat,
     'guru': guru,
+    if (banner.isNotEmpty) 'banner': banner,
   };
 }
 
@@ -149,12 +187,14 @@ class CreateKelasRequest {
   final String deskripsi;
   final int tingkat;
   final String tahunAjaran;
+  final String? banner;
 
   const CreateKelasRequest({
     required this.nama,
     this.deskripsi = '',
     required this.tingkat,
     required this.tahunAjaran,
+    this.banner,
   });
 
   Map<String, dynamic> toJson() => {
@@ -162,21 +202,25 @@ class CreateKelasRequest {
     if (deskripsi.isNotEmpty) 'deskripsi': deskripsi,
     'tingkat': tingkat,
     'tahun_ajaran': tahunAjaran,
+    if (banner != null && banner!.trim().isNotEmpty) 'banner': banner!.trim(),
   };
 }
 
 class UpdateKelasRequest {
   final String nama;
   final String deskripsi;
+  final String? banner;
 
   const UpdateKelasRequest({
     required this.nama,
     required this.deskripsi,
+    this.banner,
   });
 
   Map<String, dynamic> toJson() => {
     'nama': nama,
     'deskripsi': deskripsi,
+    if (banner != null && banner!.trim().isNotEmpty) 'banner': banner!.trim(),
   };
 }
 

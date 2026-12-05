@@ -42,7 +42,7 @@ class OAuthButtons extends StatelessWidget {
                   dividerText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13.5,
                     color: AppColors.secondaryText,
                   ),
                 ),

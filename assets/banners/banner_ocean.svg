@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+  <defs>
+    <linearGradient id="oceanBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E88E5"/>
+      <stop offset="55%" stop-color="#1565C0"/>
+      <stop offset="100%" stop-color="#0D47A1"/>
+    </linearGradient>
+    <linearGradient id="oceanWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64B5F6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#BBDEFB" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="240" fill="url(#oceanBg)"/>
+  <circle cx="690" cy="40" r="110" fill="#FFFFFF" fill-opacity="0.09"/>
+  <circle cx="740" cy="175" r="85" fill="#90CAF9" fill-opacity="0.18"/>
+  <circle cx="120" cy="210" r="95" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M0 165 Q 200 110 420 155 T 800 130 L 800 240 L 0 240 Z" fill="url(#oceanWave)"/>
+  <path d="M0 198 Q 240 150 480 192 T 800 175 L 800 240 L 0 240 Z" fill="#FFFFFF" fill-opacity="0.08"/>
+</svg>

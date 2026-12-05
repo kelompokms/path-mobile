@@ -126,7 +126,7 @@ class _KelasScreenState extends State<KelasScreen> {
                   builder: (context, constraints) {
                     final h = responsiveHorizontalInset(
                       constraints.maxWidth,
-                      maxWidth: ResponsiveBreakpoints.wide,
+                      maxWidth: 960,
                     );
                     return Container(
                       width: double.infinity,
@@ -406,7 +406,7 @@ class _RegisteredClassesSectionState extends State<RegisteredClassesSection> {
         final width = constraints.maxWidth;
         final h = responsiveHorizontalInset(
           width,
-          maxWidth: ResponsiveBreakpoints.wide,
+          maxWidth: 960,
         );
 
         return Column(
@@ -424,8 +424,8 @@ class _RegisteredClassesSectionState extends State<RegisteredClassesSection> {
                       children: [
                         Text(
                           'Kelas Terdaftar',
-                          style: textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
+                          style: textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
                             color: AppColors.text,
                           ),
                         ),
@@ -442,22 +442,19 @@ class _RegisteredClassesSectionState extends State<RegisteredClassesSection> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async => widget.controller?.getListKelas(),
-                child: GridView.builder(
+                child: ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: responsiveListPadding(
                     width,
-                    maxWidth: ResponsiveBreakpoints.wide,
+                    maxWidth: 960,
                     top: 0,
-                    bottom: 16,
-                  ),
-                  gridDelegate: responsiveClassGridDelegate(
-                    context,
-                    width,
-                    maxContentWidth: ResponsiveBreakpoints.wide,
+                    bottom: 20,
                   ),
                   itemCount: classes.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) => ClassCard(
                     data: classes[index],
+                    baseUrl: widget.controller?.baseUrl,
                     onTap: () => _openClass(classes[index]),
                     menuLabel: 'Batalkan Pendaftaran',
                     onMenuSelected: () => _confirmLeave(classes[index]),

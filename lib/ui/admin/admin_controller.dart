@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_mobile/data/admin/admin_model.dart';
 import 'package:path_mobile/data/admin/admin_repository.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 
 /// State controller for admin school management views (users and classes).
 class AdminController extends ChangeNotifier {
@@ -270,8 +271,13 @@ class AdminController extends ChangeNotifier {
     required String gradeInput,
     String? tahunAjaran,
     int? pengampuId,
+    String? banner,
   }) async {
+    final existingCodes = _allKelas.map((k) => k.kodeKelas).toSet();
     final normalizedYear = (tahunAjaran ?? '').trim();
+    final resolvedBanner = (banner != null && banner.trim().isNotEmpty)
+        ? ClassBannerManager.normalizeBannerValue(banner)
+        : ClassBannerManager.instance.pickRandomDefaultBanner();
     final err = await _repo.createKelas(
       nama: nama.trim(),
       deskripsi: deskripsi.trim(),
@@ -280,17 +286,64 @@ class AdminController extends ChangeNotifier {
           ? defaultTahunAjaran()
           : normalizedYear,
       pengampuId: pengampuId,
+      banner: resolvedBanner,
     );
     if (err != null) return err;
     await loadAllKelas();
+    for (final k in _allKelas) {
+      if (!existingCodes.contains(k.kodeKelas) && k.kodeKelas.isNotEmpty) {
+        final effectiveBanner = k.banner.isNotEmpty ? k.banner : resolvedBanner;
+        await ClassBannerManager.instance.saveBannerForClass(
+          k.kodeKelas,
+          effectiveBanner,
+        );
+      }
+    }
     return null;
   }
 
   Future<(String?, String?)> uploadKelasCsv(http.MultipartFile fileCsv) async {
+    final existingCodes = _allKelas.map((k) => k.kodeKelas).toSet();
     final (message, err) = await _repo.uploadKelasCsv(fileCsv);
     if (err != null) return (null, err);
     await loadAllKelas();
+    for (final k in _allKelas) {
+      if (!existingCodes.contains(k.kodeKelas) && k.kodeKelas.isNotEmpty) {
+        final effectiveBanner = k.banner.isNotEmpty
+            ? k.banner
+            : ClassBannerManager.instance.pickRandomDefaultBanner();
+        await ClassBannerManager.instance.saveBannerForClass(
+          k.kodeKelas,
+          effectiveBanner,
+        );
+      }
+    }
     return (message, null);
+  }
+
+  Future<String?> updateBannerKelas(
+    String kodeKelas,
+    String banner, {
+    String? nama,
+    String? deskripsi,
+  }) async {
+    final normalized = ClassBannerManager.normalizeBannerValue(banner);
+    final idx = _allKelas.indexWhere((k) => k.kodeKelas == kodeKelas);
+    final existing = idx != -1 ? _allKelas[idx] : null;
+    final err = await _repo.updateBannerKelas(
+      kodeKelas,
+      normalized,
+      nama: nama ?? existing?.nama,
+      deskripsi: deskripsi ?? existing?.deskripsi,
+    );
+    if (err != null) return err;
+
+    if (!_disposed && idx != -1) {
+      _allKelas[idx] = _allKelas[idx].copyWith(banner: normalized);
+      _safeNotify();
+    }
+    await ClassBannerManager.instance.saveBannerForClass(kodeKelas, normalized);
+    return null;
   }
 
   Future<String?> updatePengampuKelas(String kodeKelas, int? pengampuId) async {

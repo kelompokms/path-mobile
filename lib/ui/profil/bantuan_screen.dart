@@ -147,14 +147,14 @@ class _BantuanScreenState extends State<BantuanScreen> {
                       collapsedShape: const Border(),
                       leading: const Icon(
                         Icons.help_outline,
-                        size: 18,
+                        size: 20,
                         color: AppColors.text,
                       ),
                       title: Text(
                         item.judul,
                         style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),
                       ),
@@ -164,14 +164,14 @@ class _BantuanScreenState extends State<BantuanScreen> {
                           child: Text(
                             item.isi,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 14.5,
                               color: AppColors.secondaryText,
-                              height: 1.5,
+                              height: 1.55,
                             ),
                           ),
                         ),
                         if (_isAdmin && item.editable) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           Align(
                             alignment: Alignment.centerRight,
                             child: OutlinedButton.icon(
@@ -179,10 +179,10 @@ class _BantuanScreenState extends State<BantuanScreen> {
                               onPressed: _saving
                                   ? null
                                   : () => _editSection(item),
-                              icon: const Icon(Icons.edit_outlined, size: 15),
+                              icon: const Icon(Icons.edit_outlined, size: 16),
                               label: Text(
                                 'Edit ${item.judul}',
-                                style: const TextStyle(fontSize: 11),
+                                style: const TextStyle(fontSize: 13),
                               ),
                               style: OutlinedButton.styleFrom(
                                 visualDensity: VisualDensity.compact,
@@ -249,8 +249,8 @@ class _EditBantuanDialogState extends State<_EditBantuanDialog> {
       title: Text(
         'Edit ${item.judul}',
         style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
           color: AppColors.text,
         ),
       ),
