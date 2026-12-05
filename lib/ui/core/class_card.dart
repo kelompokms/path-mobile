@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_banner_widgets.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 
 class ClassItem {
   final String title;
@@ -444,7 +445,8 @@ class _JoinClassFormState extends State<JoinClassForm> {
       showInfoDialog(
         context,
         title: 'Terjadi error',
-        message: 'Tidak dapat bergabung ke kelas ini. Periksa kode dan akun, lalu coba lagi.',
+        message:
+            'Tidak dapat bergabung ke kelas ini. Periksa kode dan akun, lalu coba lagi.',
       );
       return;
     }
@@ -585,22 +587,24 @@ class _JoinClassFormState extends State<JoinClassForm> {
               ),
             ],
           ),
-        );
+        ),
       },
     );
   }
 }
 
-Future<({String nama, String deskripsi})?> showEditKelasDialog(
+Future<({String nama, String deskripsi, String? banner})?> showEditKelasDialog(
   BuildContext context, {
   required String initialNama,
   required String initialDeskripsi,
+  String? initialBanner,
 }) {
-  return showDialog<({String nama, String deskripsi})>(
+  return showDialog<({String nama, String deskripsi, String? banner})>(
     context: context,
     builder: (_) => _EditKelasDialog(
       initialNama: initialNama,
       initialDeskripsi: initialDeskripsi,
+      initialBanner: initialBanner,
     ),
   );
 }
@@ -608,10 +612,12 @@ Future<({String nama, String deskripsi})?> showEditKelasDialog(
 class _EditKelasDialog extends StatefulWidget {
   final String initialNama;
   final String initialDeskripsi;
+  final String? initialBanner;
 
   const _EditKelasDialog({
     required this.initialNama,
     required this.initialDeskripsi,
+    this.initialBanner,
   });
 
   @override
@@ -621,6 +627,7 @@ class _EditKelasDialog extends StatefulWidget {
 class _EditKelasDialogState extends State<_EditKelasDialog> {
   late final TextEditingController _nameController;
   late final TextEditingController _descController;
+  String? _banner;
 
   bool get _canSave => _nameController.text.trim().isNotEmpty;
 
@@ -629,6 +636,7 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
     super.initState();
     _nameController = TextEditingController(text: widget.initialNama);
     _descController = TextEditingController(text: widget.initialDeskripsi);
+    _banner = widget.initialBanner;
   }
 
   @override
@@ -643,6 +651,7 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
     Navigator.pop(context, (
       nama: _nameController.text.trim(),
       deskripsi: _descController.text.trim(),
+      banner: _banner,
     ));
   }
 
@@ -716,6 +725,87 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
                 ),
               ),
               const Divider(color: AppColors.text, height: 1),
+              if (_banner != null) ...[
+                const SizedBox(height: 10),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    const Text(
+                      'Banner Kelas',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.secondaryText,
+                      ),
+                    ),
+                    TextButton.icon(
+                      key: const Key('edit_kelas_random_banner_button'),
+                      onPressed: () {
+                        setState(() {
+                          _banner = ClassBannerManager.instance
+                              .pickRandomDefaultBanner(excludeBanner: _banner);
+                        });
+                      },
+                      icon: const Icon(Icons.shuffle_rounded, size: 15),
+                      label: const Text('Acak', style: TextStyle(fontSize: 12)),
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < classBannerPresets.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 6),
+                        InkWell(
+                          key: Key(
+                            'edit_kelas_banner_option_${classBannerPresets[i].id}',
+                          ),
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () => setState(
+                            () => _banner = classBannerPresets[i].assetPath,
+                          ),
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  classBannerPresets[i].primaryColor,
+                                  classBannerPresets[i].secondaryColor,
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: _banner == classBannerPresets[i].assetPath
+                                    ? AppColors.text
+                                    : Colors.transparent,
+                                width: _banner == classBannerPresets[i].assetPath
+                                    ? 2.2
+                                    : 1,
+                              ),
+                            ),
+                            child: Icon(
+                              classBannerPresets[i].icon,
+                              size: 18,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 6),
+              ],
               SizedBox(
                 width: double.infinity,
                 child: Wrap(

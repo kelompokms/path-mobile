@@ -188,7 +188,7 @@ class DashboardController extends ChangeNotifier {
           classBatches[i][0] as (List<pm.PostinganModel>?, String?);
       final (anggotaList, _) =
           classBatches[i][1] as (List<pm.AnggotaKelasModel>?, String?);
-      final item = scoped[i].toClassItem(coverIndex: i);
+      final item = scoped[i].toClassItem();
       final code = item.code;
       classItemByCode[code] = item;
 
@@ -370,7 +370,7 @@ class DashboardController extends ChangeNotifier {
     for (var i = 0; i < scoped.length; i++) {
       final (tugasList, _) = tugasBatches[i];
       if (tugasList == null) continue;
-      final item = scoped[i].toClassItem(coverIndex: i);
+      final item = scoped[i].toClassItem();
       for (final t in tugasList) {
         allTasks.add((item: item, post: t));
       }
@@ -417,8 +417,7 @@ class DashboardController extends ChangeNotifier {
 
   List<ClassItem> _mapItems(List<km.KelasModel> models) {
     return [
-      for (var i = 0; i < models.length; i++)
-        models[i].toClassItem(coverIndex: i),
+      for (final model in models) model.toClassItem(),
     ];
   }
 

@@ -462,6 +462,12 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.end,
                                               children: [
+                                                Icon(
+                                                  preset.icon,
+                                                  size: 16,
+                                                  color: Colors.white,
+                                                ),
+                                                const SizedBox(width: 6),
                                                 Expanded(
                                                   child: Text(
                                                     preset.label,

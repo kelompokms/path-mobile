@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +10,7 @@ import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 import 'package:path_mobile/utils/date_time_helper.dart';
 import 'package:path_mobile/utils/http_client.dart';
 import 'package:path_mobile/utils/lampiran_helper.dart';
@@ -284,6 +287,50 @@ void main() {
       expect(updated.description, 'Genetika');
       expect(updated.code, 'BIO10');
       expect(updated.isGuru, isTrue);
+    });
+
+    test('ClassBannerManager assigns random defaults, shuffles distinct presets, and persists custom banners', () async {
+      final storage = MemoryClassBannerStore();
+      final manager = ClassBannerManager(
+        store: storage,
+        random: math.Random(42),
+      );
+      await manager.initialize();
+
+      // Default banner is randomized and stays stable per class code in session
+      final firstDefault = manager.resolveBannerForClass('MAT10A');
+      expect(ClassBannerManager.findPreset(firstDefault), isNotNull);
+      expect(manager.resolveBannerForClass('mat10a'), firstDefault);
+
+      // Explicit backend banner is respected and synced
+      final explicitAsset = classBannerPresets[6].assetPath;
+      expect(
+        manager.resolveBannerForClass(
+          'FIS11B',
+          backendBanner: explicitAsset,
+        ),
+        explicitAsset,
+      );
+
+      // Saving a custom banner overrides previous value and persists to storage
+      final chosenAsset = classBannerPresets[2].assetPath;
+      await manager.saveBannerForClass('FIS11B', chosenAsset);
+      await manager.flushPersistence();
+      expect(manager.resolveBannerForClass('FIS11B'), chosenAsset);
+
+      // Randomize guarantees a different preset from excludeBanner
+      final nextRandom = manager.pickRandomDefaultBanner(
+        excludeBanner: chosenAsset,
+      );
+      await manager.saveBannerForClass('FIS11B', nextRandom);
+      await manager.flushPersistence();
+      expect(nextRandom, isNot(chosenAsset));
+      expect(manager.getSavedBanner('FIS11B'), nextRandom);
+
+      // Restoring a fresh manager instance reloads persisted custom banners
+      final restoredManager = ClassBannerManager(store: storage);
+      await restoredManager.initialize();
+      expect(restoredManager.getSavedBanner('FIS11B'), nextRandom);
     });
 
     testWidgets(

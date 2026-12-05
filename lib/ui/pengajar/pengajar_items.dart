@@ -19,18 +19,30 @@ Future<ClassItem?> editKelasWithDialog(
   ClassItem classData,
   PengajarController? controller,
 ) async {
+  final currentBanner = ClassBannerManager.instance.resolveBannerForClass(
+    classData.code,
+    backendBanner: classData.banner,
+    fallbackIndex: classData.coverIndex,
+  );
   final result = await showEditKelasDialog(
     context,
     initialNama: classData.title,
     initialDeskripsi: classData.description,
+    initialBanner: currentBanner,
   );
   if (result == null || !context.mounted) return null;
+
+  final changedBanner =
+      (result.banner != null && result.banner != currentBanner)
+      ? result.banner
+      : null;
 
   if (controller != null) {
     final (updated, err) = await controller.editKelas(
       classData.code,
       nama: result.nama,
       deskripsi: result.deskripsi,
+      banner: changedBanner,
     );
     if (!context.mounted) return null;
     if (err != null) {
@@ -48,13 +60,20 @@ Future<ClassItem?> editKelasWithDialog(
       return updated.toClassItem(
         teacher: classData.teacher,
         coverIndex: classData.coverIndex,
+        banner: changedBanner ?? classData.banner,
       );
     }
+  } else if (changedBanner != null) {
+    await ClassBannerManager.instance.saveBannerForClass(
+      classData.code,
+      changedBanner,
+    );
   }
 
   return classData.copyWith(
     title: result.nama,
     description: result.deskripsi,
+    banner: changedBanner ?? classData.banner,
   );
 }
 
@@ -70,7 +89,6 @@ Future<ClassItem?> changeKelasBannerWithDialog(
     kodeKelas: classData.code,
     currentBanner: classData.banner,
     baseUrl: controller?.baseUrl,
-    onUploadImage: controller?.uploadPostinganFiles,
   );
   if (selectedBanner == null) return null;
 

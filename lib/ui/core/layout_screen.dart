@@ -3,9 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
-import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
-import 'package:path_mobile/ui/profil/profil_controller.dart';
 
 class LayoutScreen extends StatefulWidget {
   const LayoutScreen({
@@ -13,17 +11,11 @@ class LayoutScreen extends StatefulWidget {
     required this.child,
     this.isAdmin = false,
     this.userRole,
-    this.onOpenProfile,
-    this.onLogout,
-    this.profilController,
   });
 
   final Widget child;
   final bool isAdmin;
   final String? userRole;
-  final VoidCallback? onOpenProfile;
-  final Future<void> Function()? onLogout;
-  final ProfilController? profilController;
 
   static const List<({String route, String label, IconData icon})>
   _muridDestinations = [
@@ -47,6 +39,7 @@ class LayoutScreen extends StatefulWidget {
     (route: '/admin/pengguna', label: 'Guru & Murid', icon: Icons.groups),
     (route: '/kelas', label: 'Kelas', icon: Icons.book),
     (route: '/kalender', label: 'Kalender', icon: Icons.calendar_month),
+    (route: '/profil', label: 'Profil', icon: Icons.person),
   ];
 
   @override
@@ -93,23 +86,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _ensureAdminProfilLoaded();
-  }
-
-  void _ensureAdminProfilLoaded() {
-    final ctrl = widget.profilController;
-    if (widget.isAdmin && ctrl != null && ctrl.profil == null && !ctrl.isLoading) {
-      Future<void>.microtask(() {
-        if (mounted && ctrl.profil == null && !ctrl.isLoading) {
-          ctrl.loadProfil();
-        }
-      });
-    }
-  }
-
-  @override
   void didUpdateWidget(covariant LayoutScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isAdmin != widget.isAdmin ||
@@ -117,10 +93,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
       _tabHistory.clear();
       _currentTabRoute = null;
       _isNavigatingBack = false;
-    }
-    if (oldWidget.isAdmin != widget.isAdmin ||
-        oldWidget.profilController != widget.profilController) {
-      _ensureAdminProfilLoaded();
     }
   }
 
@@ -181,50 +153,11 @@ class _LayoutScreenState extends State<LayoutScreen> {
     }
   }
 
-  Future<void> _confirmLogout(BuildContext context) async {
-    final yes = await showConfirmDialog(
-      context,
-      title: 'Keluar',
-      message: 'Apakah Anda yakin ingin keluar dari akun?',
-    );
-    if (!yes || !context.mounted) return;
-    final onLogout = widget.onLogout;
-    if (onLogout != null) {
-      await onLogout();
-    } else {
-      GoRouter.maybeOf(context)?.go('/login');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
     final selectedIndex = _calculateSelectedIndex(location);
-    final isOnProfil = location.startsWith('/profil');
-    final profilCtrl = widget.profilController;
-    Widget scopedChild = widget.child;
-    if (widget.isAdmin && !isOnProfil) {
-      Widget buildScope(String? picture, String? baseUrl) => AdminActionScope(
-        onOpenProfile:
-            widget.onOpenProfile ??
-            () => GoRouter.maybeOf(context)?.push('/profil'),
-        onLogout:
-            widget.onLogout ??
-            () async => GoRouter.maybeOf(context)?.go('/login'),
-        profilePicture: picture,
-        baseUrl: baseUrl,
-        child: widget.child,
-      );
-      scopedChild = profilCtrl != null
-          ? ListenableBuilder(
-              listenable: profilCtrl,
-              builder: (_, _) => buildScope(
-                profilCtrl.profil?.profilePicture,
-                profilCtrl.baseUrl,
-              ),
-            )
-          : buildScope(null, null);
-    }
+    final hasFiveTabs = _destinations.length >= 5;
 
     return PopScope(
       canPop: _canSystemPop(location),
@@ -238,39 +171,27 @@ class _LayoutScreenState extends State<LayoutScreen> {
           if (width < ResponsiveBreakpoints.compact) {
             final isNarrow = width < ResponsiveBreakpoints.narrow;
             return Scaffold(
-              body: scopedChild,
+              body: widget.child,
               bottomNavigationBar: MediaQuery.withClampedTextScaling(
-                maxScaleFactor: 1.25,
+                maxScaleFactor: hasFiveTabs ? 1.15 : 1.25,
                 child: BottomNavigationBar(
                   type: BottomNavigationBarType.fixed,
                   currentIndex: selectedIndex,
-                  onTap: (index) {
-                    if (widget.isAdmin && index == _destinations.length) {
-                      _confirmLogout(context);
-                      return;
-                    }
-                    context.go(_destinations[index].route);
-                  },
+                  onTap: (index) => context.go(_destinations[index].route),
                   selectedItemColor: AppColors.color1,
                   unselectedItemColor: AppColors.secondaryText,
-                  selectedFontSize: isNarrow ? 11.5 : 12.5,
-                  unselectedFontSize: isNarrow ? 11 : 12,
-                  iconSize: isNarrow ? 22 : 24,
+                  selectedFontSize: isNarrow
+                      ? (hasFiveTabs ? 10.5 : 11.5)
+                      : (hasFiveTabs ? 11.5 : 12.5),
+                  unselectedFontSize: isNarrow
+                      ? (hasFiveTabs ? 10 : 11)
+                      : (hasFiveTabs ? 11 : 12),
+                  iconSize: isNarrow ? (hasFiveTabs ? 20 : 22) : 24,
                   items: [
                     for (final dest in _destinations)
                       BottomNavigationBarItem(
                         label: dest.label,
                         icon: Icon(dest.icon),
-                      ),
-                    if (widget.isAdmin)
-                      const BottomNavigationBarItem(
-                        label: 'Keluar',
-                        tooltip: 'Keluar',
-                        icon: Icon(
-                          Icons.logout,
-                          key: Key('admin_navbar_logout_button'),
-                          color: AppColors.error,
-                        ),
                       ),
                   ],
                 ),
@@ -279,7 +200,10 @@ class _LayoutScreenState extends State<LayoutScreen> {
           }
 
           final extended = width >= ResponsiveBreakpoints.expanded;
-          final minRailHeight = extended ? 360.0 : 440.0;
+          final minRailHeight = math.max(
+            extended ? 360.0 : 440.0,
+            _destinations.length * (extended ? 68.0 : 88.0),
+          );
 
           return Scaffold(
             body: Row(
@@ -325,55 +249,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
                                   label: Text(dest.label),
                                 ),
                             ],
-                            trailing: widget.isAdmin
-                                ? Expanded(
-                                    child: Align(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 16,
-                                        ),
-                                        child: extended
-                                            ? Tooltip(
-                                                message: 'Keluar',
-                                                child: TextButton.icon(
-                                                  key: const Key(
-                                                    'admin_navbar_logout_button',
-                                                  ),
-                                                  onPressed: () =>
-                                                      _confirmLogout(context),
-                                                  icon: const Icon(
-                                                    Icons.logout,
-                                                    size: 20,
-                                                    color: AppColors.error,
-                                                  ),
-                                                  label: const Text(
-                                                    'Keluar',
-                                                    style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: AppColors.error,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
-                                                  ),
-                                                ),
-                                              )
-                                            : IconButton(
-                                                key: const Key(
-                                                  'admin_navbar_logout_button',
-                                                ),
-                                                onPressed: () =>
-                                                    _confirmLogout(context),
-                                                tooltip: 'Keluar',
-                                                icon: const Icon(
-                                                  Icons.logout,
-                                                  color: AppColors.error,
-                                                ),
-                                              ),
-                                      ),
-                                    ),
-                                  )
-                                : null,
                           ),
                         ),
                       );
@@ -385,7 +260,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
                   thickness: 1,
                   color: Colors.black12,
                 ),
-                Expanded(child: scopedChild),
+                Expanded(child: widget.child),
               ],
             ),
           );

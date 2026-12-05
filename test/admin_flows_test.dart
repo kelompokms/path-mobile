@@ -397,8 +397,8 @@ Future<void> _pumpRouter(WidgetTester tester, GoRouter router) async {
 }
 
 void main() {
-  group('Admin shell, navbar navigation & logout, and role isolation', () {
-    testWidgets('admin navbar includes logout on mobile & desktop, with header profile icon only', (
+  group('Admin shell, 5-tab navigation with Profil, and role isolation', () {
+    testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop and hides logout buttons', (
       tester,
     ) async {
       final today = DateTime.now();
@@ -418,21 +418,22 @@ void main() {
       expect(bottomNav.items, hasLength(5));
       expect(
         bottomNav.items.map((item) => item.label).toList(),
-        ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender', 'Keluar'],
-      );
-      // Logout is placed in the bottom navbar, not in the PageFrame header
-      expect(
-        find.descendant(
-          of: find.byType(BottomNavigationBar),
-          matching: find.byKey(const Key('admin_navbar_logout_button')),
-        ),
-        findsOneWidget,
+        ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender', 'Profil'],
       );
       expect(find.byType(AdminDashboardScreen), findsOneWidget);
       expect(find.text('Rangkuman Statistik Sekolah'), findsOneWidget);
       expect(find.text('Ringkasan Penggunaan AI'), findsOneWidget);
 
-      // Navigate via all 4 destination tabs
+      // Header profile and logout icons/tabs are removed for Admin
+      expect(find.byTooltip('Profil'), findsNothing);
+      expect(find.byTooltip('Keluar'), findsNothing);
+      expect(find.byIcon(Icons.logout), findsNothing);
+      expect(
+        find.byKey(const Key('admin_navbar_logout_button')),
+        findsNothing,
+      );
+
+      // Navigate via all 5 bottom nav tabs
       await tester.tap(find.text('Guru & Murid'));
       await tester.pumpAndSettle();
       expect(find.byType(AdminUsersScreen), findsOneWidget);
@@ -448,23 +449,21 @@ void main() {
       expect(find.byType(KalenderScreen), findsOneWidget);
       expect(find.byKey(const Key('admin_add_agenda_button')), findsOneWidget);
 
-      // Top-right header icon opens Profil with back button
-      await tester.tap(find.byTooltip('Profil'));
+      // Bottom navbar Profil tab opens ProfilScreen without logout button for Admin
+      await tester.tap(find.text('Profil').last);
       await tester.pumpAndSettle();
       expect(find.byType(ProfilScreen), findsOneWidget);
       expect(find.text('admin@example.com'), findsOneWidget);
+      expect(find.text('Keluar'), findsNothing);
 
-      // Desktop layout switches to 4-destination NavigationRail with trailing logout
+      // Desktop layout switches to 5-destination NavigationRail without logout button
       tester.view.physicalSize = const Size(1200, 800);
       await tester.pumpAndSettle();
       final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
-      expect(rail.destinations, hasLength(4));
+      expect(rail.destinations, hasLength(5));
       expect(
-        find.descendant(
-          of: find.byType(NavigationRail),
-          matching: find.byKey(const Key('admin_navbar_logout_button')),
-        ),
-        findsOneWidget,
+        find.byKey(const Key('admin_navbar_logout_button')),
+        findsNothing,
       );
     });
 
@@ -516,24 +515,6 @@ void main() {
         userBottomNav.items.map((item) => item.label).toList(),
         ['Beranda', 'Kelas', 'Kalender', 'Profil'],
       );
-    });
-
-    testWidgets('admin navbar logout prompts confirmation and clears auth state', (
-      tester,
-    ) async {
-      final client = _createAdminMockClient(today: DateTime.now());
-      final router = createRouter(httpClient: client);
-      addTearDown(router.dispose);
-
-      await _pumpRouter(tester, router);
-      await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
-      await tester.pumpAndSettle();
-
-      expect(client.isAuthenticated, isFalse);
-      expect(client.isAdmin, isFalse);
-      expect(router.routeInformationProvider.value.uri.path, '/login');
     });
   });
 

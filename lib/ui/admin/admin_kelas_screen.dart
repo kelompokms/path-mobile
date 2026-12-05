@@ -391,7 +391,6 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
       kodeKelas: kelas.kodeKelas,
       currentBanner: kelas.banner.isNotEmpty ? kelas.banner : null,
       baseUrl: widget.kelasRepository?.baseUrl,
-      onUploadImage: widget.kelasRepository?.uploadPostinganFiles,
     );
     if (selectedBanner == null || !mounted) return null;
 

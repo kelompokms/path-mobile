@@ -242,15 +242,6 @@ GoRouter createRouter({
         builder: (context, state, child) => LayoutScreen(
           isAdmin: client.isAdmin,
           userRole: client.role,
-          profilController: client.isAdmin ? controllers.profilController : null,
-          onOpenProfile: () => GoRouter.of(context).push('/profil'),
-          onLogout: () async {
-            profilRepo.logout();
-            await client.flushPersistence();
-            if (context.mounted) {
-              context.go('/login');
-            }
-          },
           child: child,
         ),
         routes: [

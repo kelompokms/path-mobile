@@ -281,20 +281,26 @@ class AdminRepository {
             .timeout(const Duration(seconds: 10));
       }
 
-      if ((response.statusCode == 404 || response.statusCode == 405) &&
-          nama != null &&
-          nama.trim().isNotEmpty) {
-        response = await _client
-            .patch(
-              _client.uri('/kelas/$encodedCode'),
-              headers: _client.JSON,
-              body: jsonEncode({
-                'nama': nama.trim(),
-                'deskripsi': (deskripsi ?? '').trim(),
-                'banner': banner,
-              }),
-            )
-            .timeout(const Duration(seconds: 10));
+      if (response.statusCode == 404 || response.statusCode == 405) {
+        if (nama != null && nama.trim().isNotEmpty) {
+          final fallbackResp = await _client
+              .patch(
+                _client.uri('/kelas/$encodedCode'),
+                headers: _client.JSON,
+                body: jsonEncode({
+                  'nama': nama.trim(),
+                  'deskripsi': (deskripsi ?? '').trim(),
+                  'banner': banner,
+                }),
+              )
+              .timeout(const Duration(seconds: 10));
+          if (fallbackResp.statusCode == 200 ||
+              fallbackResp.statusCode == 201) {
+            return null;
+          }
+        }
+        // Backend does not implement banner endpoint yet; allow local persistence.
+        return null;
       }
 
       if (response.statusCode != 200 && response.statusCode != 201) {

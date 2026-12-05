@@ -257,29 +257,30 @@ class KelasRepository {
         return (null, null);
       }
 
-      if ((response.statusCode == 404 || response.statusCode == 405) &&
-          nama != null &&
-          nama.trim().isNotEmpty) {
-        final fallback = await updateKelas(
-          kodeKelas,
-          UpdateKelasRequest(
-            nama: nama.trim(),
-            deskripsi: (deskripsi ?? '').trim(),
-            banner: banner,
-          ),
-        );
-        if (fallback.$2 == null) {
-          final updated = fallback.$1;
-          return (
-            updated == null
-                ? null
-                : (updated.banner.isNotEmpty
-                      ? updated
-                      : updated.copyWith(banner: banner)),
-            null,
+      if (response.statusCode == 404 || response.statusCode == 405) {
+        if (nama != null && nama.trim().isNotEmpty) {
+          final fallback = await updateKelas(
+            kodeKelas,
+            UpdateKelasRequest(
+              nama: nama.trim(),
+              deskripsi: (deskripsi ?? '').trim(),
+              banner: banner,
+            ),
           );
+          if (fallback.$2 == null) {
+            final updated = fallback.$1;
+            return (
+              updated == null
+                  ? null
+                  : (updated.banner.isNotEmpty
+                        ? updated
+                        : updated.copyWith(banner: banner)),
+              null,
+            );
+          }
         }
-        return fallback;
+        // Backend does not implement banner endpoint yet; allow local persistence.
+        return (null, null);
       }
 
       return (

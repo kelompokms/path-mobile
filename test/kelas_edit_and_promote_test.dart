@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:path_mobile/ui/kelas/kelas_controller.dart';
 import 'package:path_mobile/ui/kelas/kelas_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_screen.dart';
+import 'package:path_mobile/utils/class_banner_helper.dart';
 import 'package:path_mobile/utils/http_client.dart';
 
 void main() {
@@ -206,6 +208,108 @@ void main() {
           findsOneWidget,
         );
         expect(find.byTooltip('Edit kelas'), findsNothing);
+        expect(find.byKey(const Key('class_header_change_banner')), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'changes class banner from built-in icons or random via Ubah banner dialog',
+      (tester) async {
+        final memoryStore = MemoryClassBannerStore();
+        final testManager = ClassBannerManager(
+          store: memoryStore,
+          random: math.Random(7),
+        );
+        await testManager.initialize();
+        ClassBannerManager.setInstanceForTest(testManager);
+        addTearDown(ClassBannerManager.resetInstance);
+
+        final isoNow = DateTime(2026, 11, 16, 10, 0).toIso8601String();
+        final client = HttpClient(
+          token: 'jwt.token',
+          client: MockClient((request) async {
+            final path = request.url.path;
+            if (path == '/kelas') {
+              return http.Response(
+                jsonEncode([
+                  {
+                    'id': 1,
+                    'nama': 'Sains Terpadu',
+                    'deskripsi': 'Eksperimen IPA',
+                    'tingkat': 10,
+                    'tahun_ajaran': '2026/2027',
+                    'kode_kelas': 'IPA101',
+                    'pengampu': 1,
+                    'guru': true,
+                    'dibuat': isoNow,
+                  },
+                ]),
+                200,
+              );
+            }
+            if (path == '/kelas/IPA101/posts') {
+              return http.Response(jsonEncode([]), 200);
+            }
+            if (path == '/kelas/IPA101/anggota') {
+              return http.Response(jsonEncode([]), 200);
+            }
+            return http.Response(jsonEncode({'message': 'Not found'}), 404);
+          }),
+        );
+
+        final ctrl = PengajarController(PengajarRepository(client));
+        addTearDown(ctrl.dispose);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: Scaffold(body: PengajarScreen(controller: ctrl)),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // 1. Open Ubah banner dialog from ClassCard menu and select Toska Sains (index 4)
+        final card = find.ancestor(
+          of: find.text('Sains Terpadu'),
+          matching: find.byType(ClassCard),
+        );
+        await tester.tap(
+          find.descendant(of: card, matching: find.byIcon(Icons.more_vert)),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ubah banner kelas'));
+        await tester.pumpAndSettle();
+
+        final targetPreset = classBannerPresets[4];
+        expect(find.text('Ubah Banner Kelas'), findsOneWidget);
+        await tester.tap(
+          find.byKey(ValueKey('banner_option_${targetPreset.id}')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('banner_picker_save_button')));
+        await tester.pumpAndSettle();
+
+        expect(
+          ClassBannerManager.instance.getSavedBanner('IPA101'),
+          targetPreset.assetPath,
+        );
+        expect(find.text('Banner kelas berhasil diperbarui'), findsOneWidget);
+
+        // 2. Open detail screen and shuffle banner randomly via Ubah Banner button
+        await tester.tap(find.text('Sains Terpadu'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('class_header_change_banner')));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('banner_picker_random_button')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('banner_picker_save_button')));
+        await tester.pumpAndSettle();
+
+        final randomized = ClassBannerManager.instance.getSavedBanner('IPA101');
+        expect(randomized, isNotNull);
+        expect(randomized, isNot(targetPreset.assetPath));
       },
     );
   });

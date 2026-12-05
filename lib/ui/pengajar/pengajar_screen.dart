@@ -88,8 +88,7 @@ class _TeachingClassesSectionState extends State<TeachingClassesSection> {
   List<ClassItem> get _classes {
     final teaching = widget.controller.listKelas.where((k) => k.guru).toList();
     return [
-      for (var i = 0; i < teaching.length; i++)
-        teaching[i].toClassItem(coverIndex: i),
+      for (final kelas in teaching) kelas.toClassItem(),
     ];
   }
 

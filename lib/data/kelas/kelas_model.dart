@@ -88,7 +88,7 @@ class KelasModel {
       description: deskripsi,
       grade: gradeLabel,
       teacher: resolvedTeacher,
-      coverIndex: coverIndex ?? id,
+      coverIndex: coverIndex,
       banner: resolvedBanner,
       code: kodeKelas,
       isGuru: guru,

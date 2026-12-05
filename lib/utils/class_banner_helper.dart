@@ -336,8 +336,13 @@ class ClassBannerManager extends ChangeNotifier {
       return assigned;
     }
 
-    final idx = (fallbackIndex ?? 0).abs() % classBannerPresets.length;
-    return classBannerPresets[idx].assetPath;
+    if (fallbackIndex != null) {
+      final idx = fallbackIndex.abs() % classBannerPresets.length;
+      return classBannerPresets[idx].assetPath;
+    }
+    final assigned = pickRandomDefaultBanner();
+    _banners['__EMPTY__'] = assigned;
+    return assigned;
   }
 
   /// Saves a chosen banner strictly for [kodeKelas] and notifies listeners.
