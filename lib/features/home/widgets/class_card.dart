@@ -4,13 +4,15 @@ import '../models/class_model.dart';
 class ClassCard extends StatelessWidget {
   final ClassModel data;
   final VoidCallback? onTap;
-  final VoidCallback? onMenuTap;
+  final String? menuLabel; // tulisan pilihan di menu titik tiga
+  final VoidCallback? onMenuSelected; // aksi saat pilihan itu ditekan
 
   const ClassCard({
     super.key,
     required this.data,
     this.onTap,
-    this.onMenuTap,
+    this.menuLabel,
+    this.onMenuSelected,
   });
 
   @override
@@ -19,22 +21,18 @@ class ClassCard extends StatelessWidget {
 
     return Card(
       elevation: 3,
-      clipBehavior: Clip.antiAlias,
+      color: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias, // supaya gambar ikut terpotong sudut bulat
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // Bagian gambar sampul
-            SizedBox(
-              height: 70,
-              width: double.infinity,
-              child: _buildImage(),
-            ),
-            
-            // Bagian teks + ikon titik tiga
+            SizedBox(height: 70, width: double.infinity, child: _buildImage()),
+            // Bagian teks + titik tiga
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
               child: Row(
@@ -46,8 +44,9 @@ class ClassCard extends StatelessWidget {
                       children: [
                         Text(
                           data.title,
-                          style: textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -61,15 +60,37 @@ class ClassCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    onTap: onMenuTap,
-                    child: const Icon(Icons.more_vert, size: 20),
-                  ),
+                  _buildMenu(),
                 ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildMenu() {
+    // Tidak ada aksi = cuma ikon biasa (belum bisa ditekan)
+    if (onMenuSelected == null) {
+      return const Icon(Icons.more_vert, size: 20);
+    }
+
+    return SizedBox(
+      width: 28,
+      height: 28,
+      child: PopupMenuButton<int>(
+        padding: EdgeInsets.zero,
+        iconSize: 20,
+        icon: const Icon(Icons.more_vert),
+        tooltip: 'Opsi kelas',
+        color: const Color(0xFFEEEEEE),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        onSelected: (_) => onMenuSelected!(),
+        itemBuilder: (context) => [
+          PopupMenuItem<int>(value: 0, child: Text(menuLabel ?? '')),
+        ],
       ),
     );
   }
@@ -80,7 +101,7 @@ class ClassCard extends StatelessWidget {
     return Image.asset(
       path,
       fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => _placeholder(), // kalau path salah
+      errorBuilder: (_, __, ___) => _placeholder(), // kalau path salah
     );
   }
 

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import 'package:flutter/services.dart';
+import '../../../core/data/class_store.dart';
+import '../../../core/theme/app_button_styles.dart';
 
 class JoinClassView extends StatefulWidget {
   final VoidCallback onCancel;
@@ -18,9 +21,6 @@ class JoinClassView extends StatefulWidget {
 class _JoinClassViewState extends State<JoinClassView> {
   final _controller = TextEditingController();
 
-  // KODE SEMENTARA untuk uji coba. Nanti diganti pengecekan ke backend.
-  static const _dummyValidCode = '32hc3s';
-
   @override
   void dispose() {
     _controller.dispose();
@@ -30,9 +30,10 @@ class _JoinClassViewState extends State<JoinClassView> {
   void _submit() {
     final code = _controller.text.trim();
     final isFormatOk = RegExp(r'^[a-zA-Z0-9]{5,8}$').hasMatch(code);
-    final isCorrect = code.toLowerCase() == _dummyValidCode;
 
-    if (isFormatOk && isCorrect) {
+    // joinByCode: cari kodenya, tambahkan kelasnya kalau ada.
+    // Hasilnya true kalau berhasil.
+    if (isFormatOk && ClassStore.instance.joinByCode(code)) {
       widget.onJoined();
     } else {
       _showError();
@@ -40,20 +41,11 @@ class _JoinClassViewState extends State<JoinClassView> {
   }
 
   void _showError() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Terjadi error'),
-        content: const Text(
+    showInfoDialog(
+      context,
+      title: 'Terjadi error',
+      message:
           'Tidak dapat bergabung ke kelas ini. Periksa kode dan akun, lalu coba lagi.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Oke'),
-          ),
-        ],
-      ),
     );
   }
 
@@ -69,13 +61,16 @@ class _JoinClassViewState extends State<JoinClassView> {
           Center(
             child: Text(
               'Gabung ke kelas',
-              style: textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           const SizedBox(height: 24),
           Card(
             elevation: 3,
+            color: Colors.white,
+            surfaceTintColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),

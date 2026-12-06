@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_assets.dart';
-import '../models/class_model.dart';
-import '../widgets/class_card.dart';
-import '../widgets/empty_class_view.dart';
+import '../../kelas/widgets/registered_classes_view.dart';
 
 class BerandaPage extends StatefulWidget {
   const BerandaPage({super.key});
@@ -12,84 +9,72 @@ class BerandaPage extends StatefulWidget {
 }
 
 class _BerandaPageState extends State<BerandaPage> {
-  int _selectedTab = 0;
+  int _selectedTab = 0; // 0 = Terdaftar, 1 = Pengajar
 
-  final List<ClassModel> _registeredClasses = [];
-  final List<ClassModel> _teachingClasses = [];
-
-  // // DATA SEMENTARA. Nanti diganti data dari backend.
-  // final List<ClassModel> _registeredClasses = List.generate(
-  //   8,
-  //   (i) => ClassModel(
-  //     title: 'Mapel ${i + 1}',
-  //     grade: 'Kelas X',
-  //     teacher: 'Guru ${i + 1}',
-  //     imagePath: AppAssets.covers[i % AppAssets.covers.length], 
-  //   ),
-  // );
-
-  // final List<ClassModel> _teachingClasses = List.generate(
-  //   6,
-  //   (i) => ClassModel(
-  //     title: 'Mapel ${i + 1}',
-  //     grade: 'Kelas X',
-  //     imagePath: AppAssets.covers[i % AppAssets.covers.length], 
-  //   ),
-  // );
-
-    @override
+  @override
   Widget build(BuildContext context) {
-    final hasNoClass = _registeredClasses.isEmpty && _teachingClasses.isEmpty;
-    final classes = _selectedTab == 0 ? _registeredClasses : _teachingClasses;
-
-    if (hasNoClass) {
-      return EmptyClassView(
-        message: 'Anda belum memiliki kelas atau bergabung ke kelas manapun',
-        hint: 'Gabung Kelas atau Tambah Kelas',
-        onJoinClass: () {}, // TODO: pindah ke form gabung kelas
-        onAddClass: () {}, // TODO: tunggu desain Tambah Kelas
+    // Tab Pengajar: tampilan sementara sampai desain pengajar tersedia
+    if (_selectedTab == 1) {
+      return Column(
+        children: [
+          _buildHeader(),
+          const Expanded(
+            child: Center(child: Text('Belum ada kelas yang Anda ajar')),
+          ),
+        ],
       );
     }
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
+    // Tab Terdaftar: daftar kelas yang sama dengan halaman Kelas,
+    // tapi kepalanya diganti: judul + dua tombol tab (tanpa tombol Gabung Kelas)
+    return RegisteredClassesView(
+      breadcrumbRoot: 'Beranda',
+      emptyMessage: 'Anda belum memiliki kelas atau bergabung ke kelas manapun',
+      emptyHint: 'Gabung Kelas atau Tambah Kelas',
+      onAddClass: () {}, // TODO: tunggu desain Tambah Kelas (pengajar)
+      listTopBar: _buildHeader(),
+    );
+  }
+
+  // Kepala Beranda: judul (berganti sesuai tab) + dua tombol tab
+  Widget _buildHeader() {
+    final textTheme = Theme.of(context).textTheme;
+    final title = _selectedTab == 0 ? 'Kelas Terdaftar' : 'Pengajar';
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          Row(
             children: [
               _buildTabButton('Terdaftar', 0),
               const SizedBox(width: 12),
               _buildTabButton('Pengajar', 1),
             ],
           ),
-        ),
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisExtent: 150,
-            ),
-            itemCount: classes.length,
-            itemBuilder: (context, index) => ClassCard(
-              data: classes[index],
-              onTap: () {}, // TODO: buka detail kelas
-            ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
+  // Sesuai desain: tab yang SEDANG dibuka berwarna putih (Outlined),
+  // tab tujuan berwarna biru (Filled). Kalau ternyata terbalik,
+  // tukar OutlinedButton dan FilledButton di bawah ini.
   Widget _buildTabButton(String label, int index) {
-    final isSelected = _selectedTab == index;
+    final isCurrent = _selectedTab == index;
     void onPressed() => setState(() => _selectedTab = index);
 
     return SizedBox(
       width: 110,
-      child: isSelected
-          ? FilledButton(onPressed: onPressed, child: Text(label))
-          : OutlinedButton(onPressed: onPressed, child: Text(label)),
+      child: isCurrent
+          ? OutlinedButton(onPressed: onPressed, child: Text(label))
+          : FilledButton(onPressed: onPressed, child: Text(label)),
     );
   }
 }
