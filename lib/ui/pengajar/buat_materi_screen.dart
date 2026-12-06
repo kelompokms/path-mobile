@@ -112,13 +112,13 @@ class _BuatMateriScreenState extends State<BuatMateriScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 17,
+                        fontSize: 19,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ketikkan judul materi',
                         hintStyle: TextStyle(
-                          fontSize: 17,
+                          fontSize: 19,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -131,7 +131,7 @@ class _BuatMateriScreenState extends State<BuatMateriScreen> {
                         child: Text(
                           'Isian wajib diisi',
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 14,
                             color: AppColors.secondaryText,
                           ),
                         ),
@@ -145,13 +145,13 @@ class _BuatMateriScreenState extends State<BuatMateriScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Deskripsi materi (opsional)',
                         hintStyle: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -197,7 +197,7 @@ class _BuatMateriScreenState extends State<BuatMateriScreen> {
                     const Text(
                       'Atau buat otomatis menggunakan AI',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -233,7 +233,7 @@ class _BuatMateriScreenState extends State<BuatMateriScreen> {
                           Flexible(
                             child: Text(
                               'Buat materi dengan AI',
-                              style: TextStyle(fontSize: 14),
+                              style: TextStyle(fontSize: 15.5),
                             ),
                           ),
                           SizedBox(width: 6),
@@ -422,13 +422,13 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _generate(),
                       style: const TextStyle(
-                        fontSize: 17,
+                        fontSize: 19,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ketikkan judul materi',
                         hintStyle: TextStyle(
-                          fontSize: 17,
+                          fontSize: 19,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -445,13 +445,13 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _generate(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Apa materi yang ingin anda buat?',
                         hintStyle: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -462,7 +462,7 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                     const Text(
                       'Tambahkan elemen pendukung',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -494,7 +494,7 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                                 horizontal: 16,
                               ),
                               minimumSize: const Size(0, 36),
-                              textStyle: const TextStyle(fontSize: 13.5),
+                              textStyle: const TextStyle(fontSize: 14.5),
                             ),
                             child: Text(label),
                           ),
@@ -504,7 +504,7 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                     const Text(
                       'Format keluaran dokumen',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -541,7 +541,7 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                                 horizontal: 16,
                               ),
                               minimumSize: const Size(0, 36),
-                              textStyle: const TextStyle(fontSize: 13.5),
+                              textStyle: const TextStyle(fontSize: 14.5),
                             ),
                             child: Text(fmt.label),
                           ),
@@ -564,7 +564,7 @@ class _BuatMateriAiScreenState extends State<BuatMateriAiScreen> {
                                 ? 'Model AI gratis (nonaktif untuk Ilustrasi/Kombinasi)'
                                 : 'Gunakan model AI gratis',
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 14.5,
                               color: _usesImageMode
                                   ? AppColors.secondaryText
                                   : AppColors.text,
@@ -686,7 +686,7 @@ class _KonfirmasiMateriAiScreenState extends State<KonfirmasiMateriAiScreen> {
                     Text(
                       meta,
                       style: const TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -694,7 +694,7 @@ class _KonfirmasiMateriAiScreenState extends State<KonfirmasiMateriAiScreen> {
                     Text(
                       materi.description,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         height: 1.5,
                         color: AppColors.text,
                       ),
@@ -711,7 +711,7 @@ class _KonfirmasiMateriAiScreenState extends State<KonfirmasiMateriAiScreen> {
                     const Text(
                       'Apakah anda ingin menggunakan materi ini ?',
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                       ),
                     ),

@@ -37,7 +37,7 @@ class ClassCodeCard extends StatelessWidget {
                     const Text(
                       'Kode kelas',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 17.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -68,7 +68,7 @@ class ClassCodeCard extends StatelessWidget {
                 Text(
                   classData.title,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 15.5,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -120,7 +120,7 @@ class ClassCodeCard extends StatelessWidget {
                     const Text(
                       'Kode kelas',
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.secondaryText,
                       ),
@@ -136,7 +136,7 @@ class ClassCodeCard extends StatelessWidget {
                             child: Text(
                               classData.code,
                               style: const TextStyle(
-                                fontSize: 22,
+                                fontSize: 24,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 1.5,
                                 color: AppColors.color3,
@@ -314,7 +314,7 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
               Text(
                 widget.headerTitle,
                 style: const TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -322,14 +322,14 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
               const SizedBox(height: 10),
               const Text(
                 'Edit Judul',
-                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 14.5, color: AppColors.secondaryText),
               ),
               TextField(
                 controller: _titleCtrl,
                 onChanged: (_) => setState(() {}),
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                style: const TextStyle(fontSize: 17, color: AppColors.text),
+                style: const TextStyle(fontSize: 19, color: AppColors.text),
                 decoration: InputDecoration(
                   hintText: widget.titleHint,
                   errorText: _hasTitle ? null : 'Judul wajib diisi',
@@ -340,7 +340,7 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
               const SizedBox(height: 14),
               const Text(
                 'Edit Deskripsi',
-                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 14.5, color: AppColors.secondaryText),
               ),
               TextField(
                 controller: _descCtrl,
@@ -349,7 +349,7 @@ class _EditPostinganDialogState extends State<EditPostinganDialog> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+                style: const TextStyle(fontSize: 15.5, color: AppColors.text),
                 decoration: InputDecoration(
                   hintText: widget.descHint,
                   isDense: true,

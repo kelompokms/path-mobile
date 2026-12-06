@@ -70,7 +70,7 @@ class PostCard extends StatelessWidget {
                                 Text(
                                   label,
                                   style: const TextStyle(
-                                    fontSize: 13.5,
+                                    fontSize: 14.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.color1,
                                   ),
@@ -78,7 +78,7 @@ class PostCard extends StatelessWidget {
                                 Text(
                                   formatTanggal(date),
                                   style: const TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 14,
                                     color: AppColors.secondaryText,
                                   ),
                                 ),
@@ -121,7 +121,7 @@ class PostCard extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 15.5,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -244,7 +244,7 @@ class FileCard extends StatelessWidget {
                       Text(
                         fileName,
                         style: const TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
                           color: AppColors.text,
@@ -256,7 +256,7 @@ class FileCard extends StatelessWidget {
                       Text(
                         fileType,
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 14,
                           color: AppColors.secondaryText,
                         ),
                       ),
@@ -317,7 +317,7 @@ class LampiranPickerButtons extends StatelessWidget {
             isUploading ? 'Mengunggah...' : 'File',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 15.5),
           ),
         );
         final linkButton = ElevatedButton.icon(
@@ -328,7 +328,7 @@ class LampiranPickerButtons extends StatelessWidget {
             'Link',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 14),
+            style: TextStyle(fontSize: 15.5),
           ),
         );
         if (constraints.maxWidth < stackBreakpoint) {
@@ -463,7 +463,7 @@ class _LampiranEditorState extends State<LampiranEditor> {
             const Text(
               'Lampiran',
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 14.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.text,
               ),
@@ -563,7 +563,7 @@ class _AddLinkDialogState extends State<_AddLinkDialog> {
       title: Text(
         widget.title,
         style: const TextStyle(
-          fontSize: 18,
+          fontSize: 19.5,
           fontWeight: FontWeight.w600,
           color: AppColors.text,
         ),
@@ -579,7 +579,7 @@ class _AddLinkDialogState extends State<_AddLinkDialog> {
             Navigator.pop(context, normalized);
           }
         },
-        style: const TextStyle(fontSize: 15, color: AppColors.text),
+        style: const TextStyle(fontSize: 16, color: AppColors.text),
         decoration: InputDecoration(
           labelText: '${widget.label}*',
           hintText: widget.validateUrl ? 'https://contoh.com' : widget.label,

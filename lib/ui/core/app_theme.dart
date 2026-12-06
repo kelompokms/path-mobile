@@ -164,56 +164,56 @@ abstract final class AppTheme {
 
     final scaledTextTheme = baseTextTheme.copyWith(
       headlineSmall: baseTextTheme.headlineSmall?.copyWith(
-        fontSize: 22,
+        fontSize: 24,
         fontWeight: FontWeight.w700,
         color: AppColors.text,
         height: 1.3,
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
-        fontSize: 20,
+        fontSize: 22,
         fontWeight: FontWeight.w700,
         color: AppColors.text,
         height: 1.3,
       ),
       titleMedium: baseTextTheme.titleMedium?.copyWith(
-        fontSize: 17,
+        fontSize: 19,
         fontWeight: FontWeight.w600,
         color: AppColors.text,
         height: 1.35,
       ),
       titleSmall: baseTextTheme.titleSmall?.copyWith(
-        fontSize: 15.5,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.text,
         height: 1.35,
       ),
       bodyLarge: baseTextTheme.bodyLarge?.copyWith(
-        fontSize: 15,
+        fontSize: 16.5,
         color: AppColors.text,
         height: 1.45,
       ),
       bodyMedium: baseTextTheme.bodyMedium?.copyWith(
-        fontSize: 14,
+        fontSize: 15.5,
         color: AppColors.text,
         height: 1.45,
       ),
       bodySmall: baseTextTheme.bodySmall?.copyWith(
-        fontSize: 13,
+        fontSize: 14.5,
         color: AppColors.secondaryText,
         height: 1.4,
       ),
       labelLarge: baseTextTheme.labelLarge?.copyWith(
-        fontSize: 14,
+        fontSize: 15.5,
         fontWeight: FontWeight.w600,
         color: AppColors.text,
       ),
       labelMedium: baseTextTheme.labelMedium?.copyWith(
-        fontSize: 12.5,
+        fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.secondaryText,
       ),
       labelSmall: baseTextTheme.labelSmall?.copyWith(
-        fontSize: 12,
+        fontSize: 13.5,
         fontWeight: FontWeight.w500,
         color: AppColors.secondaryText,
       ),
@@ -238,12 +238,12 @@ abstract final class AppTheme {
         shadowColor: shadowColor,
         shape: cardShape(radius: dialogRadius),
         titleTextStyle: const TextStyle(
-          fontSize: 18,
+          fontSize: 20,
           fontWeight: FontWeight.w600,
           color: AppColors.text,
         ),
         contentTextStyle: const TextStyle(
-          fontSize: 14,
+          fontSize: 15.5,
           color: AppColors.secondaryText,
           height: 1.45,
         ),
@@ -254,7 +254,7 @@ abstract final class AppTheme {
         elevation: cardElevation,
         shadowColor: shadowColor,
         shape: cardShape(),
-        textStyle: const TextStyle(fontSize: 14, color: AppColors.text),
+        textStyle: const TextStyle(fontSize: 15.5, color: AppColors.text),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.card,
@@ -262,7 +262,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         titleTextStyle: TextStyle(
-          fontSize: 20,
+          fontSize: 22,
           fontWeight: FontWeight.w600,
           color: AppColors.text,
         ),
@@ -272,20 +272,20 @@ abstract final class AppTheme {
         selectedItemColor: AppColors.color1,
         unselectedItemColor: AppColors.secondaryText,
         selectedLabelStyle: TextStyle(
-          fontSize: 12.5,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: TextStyle(fontSize: 12),
+        unselectedLabelStyle: TextStyle(fontSize: 13.5),
       ),
       inputDecorationTheme: const InputDecorationTheme(
-        labelStyle: TextStyle(fontSize: 14, color: AppColors.secondaryText),
-        hintStyle: TextStyle(fontSize: 14, color: AppColors.secondaryText),
-        helperStyle: TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
-        errorStyle: TextStyle(fontSize: 12.5, color: AppColors.error),
+        labelStyle: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+        hintStyle: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+        helperStyle: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+        errorStyle: TextStyle(fontSize: 14, color: AppColors.error),
       ),
       chipTheme: ChipThemeData(
         labelStyle: const TextStyle(
-          fontSize: 13.5,
+          fontSize: 14.5,
           fontWeight: FontWeight.w500,
           color: AppColors.text,
         ),
@@ -302,7 +302,7 @@ abstract final class AppTheme {
           shadowColor: shadowColor,
           side: thinBorderSide,
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -317,7 +317,7 @@ abstract final class AppTheme {
           disabledBackgroundColor: AppColors.color2.withValues(alpha: 0.6),
           disabledForegroundColor: Colors.white,
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -329,7 +329,7 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.color1,
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w600,
           ),
           side: BorderSide(
@@ -343,7 +343,7 @@ abstract final class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -362,7 +362,7 @@ abstract final class AppTheme {
     elevation: cardElevation,
     shadowColor: shadowColor,
     side: thinBorderSide,
-    textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+    textStyle: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(cardRadius),
     ),
@@ -377,7 +377,7 @@ abstract final class AppTheme {
     elevation: cardElevation,
     shadowColor: shadowColor,
     side: thinBorderSide,
-    textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+    textStyle: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(cardRadius),
     ),

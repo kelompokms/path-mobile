@@ -156,7 +156,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                         child: Text(
                                           'Foto profil',
                                           style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 15.5,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.text,
                                           ),
@@ -217,7 +217,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                           ),
                                         ),
                                         textStyle: const TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 15.5,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -251,7 +251,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                             ),
                                           ),
                                           textStyle: const TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 15.5,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),

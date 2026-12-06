@@ -116,7 +116,7 @@ class _OAuthCallbackScreenState extends State<OAuthCallbackScreen> {
                           _errorMessage!,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             color: AppColors.text,
                           ),
                         ),

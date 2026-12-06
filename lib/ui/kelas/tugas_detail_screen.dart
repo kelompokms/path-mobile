@@ -370,7 +370,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
             const Text(
               'Nilai',
               style: TextStyle(
-                fontSize: 14.5,
+                fontSize: 15.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.text,
               ),
@@ -379,7 +379,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
               '${_tugas.score ?? '...'}/${_tugas.points}',
               key: const Key('murid_nilai_text'),
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 fontWeight: _tugas.score != null
                     ? FontWeight.w700
                     : FontWeight.w500,
@@ -392,7 +392,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
         Text(
           _tugas.description,
           style: const TextStyle(
-            fontSize: 15,
+            fontSize: 16,
             height: 1.55,
             color: AppColors.text,
           ),
@@ -451,7 +451,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                   child: Text(
                     'Tugas',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 19.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
@@ -460,7 +460,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 Text(
                   submissionsClosed ? 'Ditutup' : _tugas.status,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                     color: submissionsClosed
                         ? AppColors.error
@@ -481,7 +481,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 child: const Text(
                   'Pengumpulan tugas sedang ditutup oleh pengajar.',
                   key: Key('submissions_closed_notice'),
-                  style: TextStyle(fontSize: 13.5, color: AppColors.error),
+                  style: TextStyle(fontSize: 14.5, color: AppColors.error),
                 ),
               ),
             ],
@@ -515,7 +515,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tarik Pengumpulan',
-                          style: TextStyle(fontSize: 14),
+                          style: TextStyle(fontSize: 15.5),
                         ),
                 ),
               ),
@@ -565,7 +565,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                           )
                         : const Text(
                             'Serahkan',
-                            style: TextStyle(fontSize: 14),
+                            style: TextStyle(fontSize: 15.5),
                           ),
                   ),
                 )
@@ -579,7 +579,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                     style: _primarySubmissionButtonStyle,
                     child: const Text(
                       'Tandai Sebagai Selesai',
-                      style: TextStyle(fontSize: 14),
+                      style: TextStyle(fontSize: 15.5),
                     ),
                   ),
                 ),
@@ -591,7 +591,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                       ? null
                       : () => setState(() => _composing = true),
                   icon: const Icon(Icons.add_box_outlined, size: 18),
-                  label: const Text('Tambah', style: TextStyle(fontSize: 14)),
+                  label: const Text('Tambah', style: TextStyle(fontSize: 15.5)),
                   style: AppTheme.softCompactButton,
                 ),
               ),
@@ -614,7 +614,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tandai Sebagai Selesai',
-                          style: TextStyle(fontSize: 14),
+                          style: TextStyle(fontSize: 15.5),
                         ),
                 ),
               ),

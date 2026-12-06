@@ -29,7 +29,7 @@ class RoleHeader extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontSize: 21,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
@@ -40,7 +40,7 @@ class RoleHeader extends StatelessWidget {
         Text(
           subtitle,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             color: AppColors.secondaryText,
           ),
         ),
@@ -138,7 +138,7 @@ class DashboardStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.secondaryText,
                   ),
@@ -150,7 +150,7 @@ class DashboardStatCard extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: FontWeight.w700,
               color: accentColor,
             ),
@@ -161,7 +161,7 @@ class DashboardStatCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12.5,
+              fontSize: 14,
               color: AppColors.secondaryText,
             ),
           ),
@@ -196,7 +196,7 @@ class SectionHeaderRow extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              fontSize: 17,
+              fontSize: 19,
               fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
@@ -271,7 +271,7 @@ class SummaryListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -282,7 +282,7 @@ class SummaryListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -341,7 +341,7 @@ class SummaryListCard extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 12.5,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
           color: badgeColor,
         ),
@@ -413,7 +413,7 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: AppColors.text,
                             ),
@@ -429,7 +429,7 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 13,
+                              fontSize: 14.5,
                               color: AppColors.secondaryText,
                             ),
                           ),
@@ -487,7 +487,7 @@ class EmptyNoticeBox extends StatelessWidget {
       decoration: AppTheme.cardDecoration(),
       child: Text(
         message,
-        style: const TextStyle(fontSize: 14, color: AppColors.secondaryText),
+        style: const TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
       ),
     );
   }

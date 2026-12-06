@@ -452,7 +452,7 @@ class _PengumpulanPenilaianScreenState
                 _error!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -585,7 +585,7 @@ class _PengumpulanPenilaianScreenState
                 Text(
                   _tugasTitle,
                   style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 19,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
                   ),
@@ -594,7 +594,7 @@ class _PengumpulanPenilaianScreenState
                 Text(
                   widget.classData.title,
                   style: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14.5,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -609,7 +609,7 @@ class _PengumpulanPenilaianScreenState
               child: Text(
                 '$_submittedCount Murid Mengumpulkan',
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                   color: AppColors.color1,
                 ),
@@ -655,7 +655,7 @@ class _PengumpulanPenilaianScreenState
         shape: AppTheme.cardShape(),
         title: Text(
           title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 19.5, fontWeight: FontWeight.w700),
         ),
         content: Row(
           children: [
@@ -671,7 +671,7 @@ class _PengumpulanPenilaianScreenState
                     ? 'AI sedang memeriksa kemiripan jawaban siswa...'
                     : 'AI sedang memeriksa indikasi penggunaan AI...',
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 15.5,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -717,7 +717,7 @@ class _PengumpulanPenilaianScreenState
         shape: AppTheme.cardShape(),
         title: Text(
           title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 19.5, fontWeight: FontWeight.w700),
         ),
         content: SingleChildScrollView(
           child: Column(
@@ -732,7 +732,7 @@ class _PengumpulanPenilaianScreenState
                 const Text(
                   'Ringkasan Analisa',
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
                   ),
@@ -744,7 +744,7 @@ class _PengumpulanPenilaianScreenState
                     child: Text(
                       '• $line',
                       style: const TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 14.5,
                         color: AppColors.text,
                         height: 1.45,
                       ),
@@ -756,7 +756,7 @@ class _PengumpulanPenilaianScreenState
                 const Text(
                   'Detail Pemeriksaan',
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
                   ),
@@ -768,7 +768,7 @@ class _PengumpulanPenilaianScreenState
                     child: Text(
                       '• $line',
                       style: const TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                         height: 1.45,
                       ),
@@ -781,7 +781,7 @@ class _PengumpulanPenilaianScreenState
                 const Text(
                   'Pemeriksaan selesai tanpa catatan tambahan.',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15.5,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -817,7 +817,7 @@ class _PengumpulanPenilaianScreenState
                     Text(
                       '${all.where((p) => p.status == statuses[i]).length}',
                       style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 24,
                         fontWeight: FontWeight.w700,
                         color: _statusAccentColor(statuses[i]),
                       ),
@@ -828,7 +828,7 @@ class _PengumpulanPenilaianScreenState
                         statuses[i],
                         maxLines: 1,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           color: AppColors.text,
                         ),
                       ),
@@ -880,7 +880,7 @@ class _PengumpulanPenilaianScreenState
             const Flexible(
               child: Text(
                 'Menerima kiriman',
-                style: TextStyle(fontSize: 14, color: AppColors.text),
+                style: TextStyle(fontSize: 15.5, color: AppColors.text),
               ),
             ),
           ],
@@ -932,7 +932,7 @@ class _PengumpulanPenilaianScreenState
                   Flexible(
                     child: Text(
                       'Koreksi menggunakan AI',
-                      style: TextStyle(fontSize: 14),
+                      style: TextStyle(fontSize: 15.5),
                     ),
                   ),
                   SizedBox(width: 6),
@@ -977,7 +977,7 @@ class _PengumpulanPenilaianScreenState
               const Flexible(
                 child: Text(
                   'Gunakan model AI gratis',
-                  style: TextStyle(fontSize: 13.5, color: AppColors.text),
+                  style: TextStyle(fontSize: 14.5, color: AppColors.text),
                 ),
               ),
             ],
@@ -999,7 +999,7 @@ class _PengumpulanPenilaianScreenState
                   value: _filter,
                   isDense: true,
                   isExpanded: true,
-                  style: const TextStyle(fontSize: 14, color: AppColors.text),
+                  style: const TextStyle(fontSize: 15.5, color: AppColors.text),
                   items: [
                     for (final f in _filters)
                       DropdownMenuItem(
@@ -1063,7 +1063,7 @@ class _PengumpulanPenilaianScreenState
                     child: Text(
                       status,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: _statusAccentColor(status),
                       ),
@@ -1072,7 +1072,7 @@ class _PengumpulanPenilaianScreenState
                   Text(
                     '${rows.length} Orang',
                     style: const TextStyle(
-                      fontSize: 13,
+                      fontSize: 14.5,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -1134,7 +1134,7 @@ class _PengumpulanPenilaianScreenState
                 fallback: Text(
                   _initialFor(item),
                   style: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.color1,
                   ),
@@ -1150,7 +1150,7 @@ class _PengumpulanPenilaianScreenState
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -1161,7 +1161,7 @@ class _PengumpulanPenilaianScreenState
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           color: AppColors.secondaryText,
                         ),
                       ),
@@ -1180,7 +1180,7 @@ class _PengumpulanPenilaianScreenState
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _saveScores(),
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -1194,7 +1194,7 @@ class _PengumpulanPenilaianScreenState
               ),
               Text(
                 '/${_tugas.points}',
-                style: const TextStyle(fontSize: 14, color: AppColors.text),
+                style: const TextStyle(fontSize: 15.5, color: AppColors.text),
               ),
             ],
           ),
@@ -1213,7 +1213,7 @@ class _PengumpulanPenilaianScreenState
                 child: Text(
                   badgeText,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w600,
                     color: badgeFg,
                   ),
@@ -1232,7 +1232,7 @@ class _PengumpulanPenilaianScreenState
                   child: const Text(
                     'Terlambat',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13.5,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFFB45309),
                     ),
@@ -1242,7 +1242,7 @@ class _PengumpulanPenilaianScreenState
                 Text(
                   'Dikumpulkan pada ${formatJam(item.submittedAt!)} • ${formatTanggal(item.submittedAt!)}',
                   style: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 14,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -1293,7 +1293,7 @@ class _PengumpulanPenilaianScreenState
                           isExpanded
                               ? 'Sembunyikan Lampiran'
                               : 'Lihat Lampiran ($count)',
-                          style: const TextStyle(fontSize: 13),
+                          style: const TextStyle(fontSize: 14.5),
                         ),
                       ),
                       if (isExpanded) ...[
@@ -1311,7 +1311,7 @@ class _PengumpulanPenilaianScreenState
                           Text(
                             item.fileName!,
                             style: const TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 14,
                               color: AppColors.secondaryText,
                               decoration: TextDecoration.underline,
                             ),
@@ -1325,7 +1325,7 @@ class _PengumpulanPenilaianScreenState
               const Text(
                 'Ditandai sebagai selesai tanpa lampiran',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontStyle: FontStyle.italic,
                   color: AppColors.secondaryText,
                 ),

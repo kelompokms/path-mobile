@@ -390,15 +390,15 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
 
   MarkdownStyleSheet _markdownStyle(BuildContext context) {
     final base = const TextStyle(
-      fontSize: 14.5,
+      fontSize: 15.5,
       height: 1.55,
       color: AppColors.text,
     );
     return MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
       p: base,
-      h1: base.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
-      h2: base.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
-      h3: base.copyWith(fontSize: 15.5, fontWeight: FontWeight.w600),
+      h1: base.copyWith(fontSize: 21, fontWeight: FontWeight.w700),
+      h2: base.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
+      h3: base.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
       strong: base.copyWith(fontWeight: FontWeight.w700),
       em: base.copyWith(fontStyle: FontStyle.italic),
       listBullet: base,
@@ -412,7 +412,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
       ),
       code: base.copyWith(
         fontFamily: 'monospace',
-        fontSize: 13,
+        fontSize: 14.5,
         backgroundColor: Colors.black.withValues(alpha: 0.05),
       ),
       codeblockDecoration: BoxDecoration(
@@ -473,7 +473,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
               Text(
                 materi.description,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.55,
                   color: AppColors.text,
                 ),
@@ -506,7 +506,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                       child: Text(
                         'Bantuan AI',
                         style: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -591,7 +591,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
         const Text(
           'Bantuan AI',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 22,
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -600,7 +600,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
         const Text(
           'Apakah anda kebingungan?\nPilih bantuan yang diinginkan',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w600,
             color: AppColors.text,
           ),
@@ -629,7 +629,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   minimumSize: const Size(0, 38),
                   textStyle: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -650,7 +650,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                   icon: const Icon(Icons.auto_awesome, size: 16),
                   label: Text(
                     'Buat Bantuan (${_selectedModes.where((m) => m != 'Kombinasi').join(', ')})',
-                    style: const TextStyle(fontSize: 13.5),
+                    style: const TextStyle(fontSize: 14.5),
                   ),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(0, 38),
@@ -670,7 +670,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                     _summarizableDocumentPaths.isNotEmpty
                         ? 'Ringkas Dokumen AI'
                         : 'Ringkas Materi AI',
-                    style: const TextStyle(fontSize: 13.5),
+                    style: const TextStyle(fontSize: 14.5),
                   ),
                 ),
             ],
@@ -693,7 +693,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                     ? 'Model AI gratis (nonaktif untuk Ilustrasi/Kombinasi)'
                     : 'Gunakan model AI gratis',
                 style: TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 14.5,
                   color: _usesImageMode
                       ? AppColors.secondaryText
                       : AppColors.text,
@@ -709,7 +709,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
               child: Text(
                 'Atau tanyakan melalui chat',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -725,7 +725,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                   });
                 },
                 icon: const Icon(Icons.refresh, size: 16),
-                label: const Text('Reset Chat', style: TextStyle(fontSize: 13)),
+                label: const Text('Reset Chat', style: TextStyle(fontSize: 14.5)),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -744,7 +744,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                 msg.content,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 14.5,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -792,7 +792,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
                   child: Text(
                     _loadingLabel,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 15.5,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -817,13 +817,13 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _sendAi(),
             textInputAction: TextInputAction.send,
-            style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+            style: const TextStyle(fontSize: 15.5, color: AppColors.text),
             decoration: InputDecoration(
               hintText: _messages.isEmpty
                   ? 'Tanyakan sesuatu dari materi'
                   : 'Lanjutkan percakapan...',
               hintStyle: const TextStyle(
-                fontSize: 14.5,
+                fontSize: 15.5,
                 color: AppColors.secondaryText,
               ),
               contentPadding: const EdgeInsets.symmetric(

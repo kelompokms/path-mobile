@@ -134,7 +134,7 @@ class _TambahAgendaDialogState extends State<TambahAgendaDialog> {
               Text(
                 widget.title,
                 style: const TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -143,7 +143,7 @@ class _TambahAgendaDialogState extends State<TambahAgendaDialog> {
               const Text(
                 'Nama Event',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -167,7 +167,7 @@ class _TambahAgendaDialogState extends State<TambahAgendaDialog> {
               const Text(
                 'Keterangan',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -291,7 +291,7 @@ class DatePickerField extends StatelessWidget {
                 formatTanggal(date),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14, color: AppColors.text),
+                style: const TextStyle(fontSize: 15.5, color: AppColors.text),
               ),
             ),
           ],

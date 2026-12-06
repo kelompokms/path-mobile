@@ -350,7 +350,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
                                                   label: const Text(
                                                     'Keluar',
                                                     style: TextStyle(
-                                                      fontSize: 14,
+                                                      fontSize: 15.5,
                                                       color: AppColors.error,
                                                       fontWeight:
                                                           FontWeight.w600,

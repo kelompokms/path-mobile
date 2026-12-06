@@ -169,7 +169,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Judul',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
@@ -180,13 +180,13 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 17,
+                        fontSize: 19,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ketikkan judul tugas',
                         hintStyle: TextStyle(
-                          fontSize: 17,
+                          fontSize: 19,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -199,7 +199,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                         child: Text(
                           'Isian wajib diisi',
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 14,
                             color: AppColors.secondaryText,
                           ),
                         ),
@@ -209,7 +209,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Deskripsi',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
@@ -222,13 +222,13 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Deskripsi petunjuk (opsional)',
                         hintStyle: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -248,7 +248,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                             child: Text(
                               'Menerima kiriman',
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 15.5,
                                 color: AppColors.text,
                               ),
                             ),
@@ -260,7 +260,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                     const Text(
                       'Tenggat waktu',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14.5,
                         fontWeight: FontWeight.w500,
                         color: AppColors.secondaryText,
                       ),
@@ -288,7 +288,7 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 14,
+                                        fontSize: 15.5,
                                         color: AppColors.text,
                                       ),
                                     ),

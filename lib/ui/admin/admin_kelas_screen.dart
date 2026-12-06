@@ -225,7 +225,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         title: const Text(
           'Upload CSV Kelas',
           style: TextStyle(
-            fontSize: 19,
+            fontSize: 21,
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -237,13 +237,13 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
             children: [
               const Text(
                 'Unggah file CSV (dapat dibuat dari Excel lalu Save As CSV UTF-8) untuk membuat banyak kelas sekaligus. Guru pengampu diatur manual oleh admin setelah import.',
-                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 10),
               const Text(
                 'Format kolom CSV:',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -251,7 +251,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
               const SizedBox(height: 4),
               const SelectableText(
                 _kelasCsvTemplate,
-                style: TextStyle(fontSize: 13, color: AppColors.text),
+                style: TextStyle(fontSize: 14.5, color: AppColors.text),
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -264,7 +264,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                     icon: const Icon(Icons.download_outlined, size: 16),
                     label: const Text(
                       'Download Template',
-                      style: TextStyle(fontSize: 13),
+                      style: TextStyle(fontSize: 14.5),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -288,7 +288,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                     icon: const Icon(Icons.copy_outlined, size: 16),
                     label: const Text(
                       'Salin Template',
-                      style: TextStyle(fontSize: 13),
+                      style: TextStyle(fontSize: 14.5),
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -503,7 +503,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                               const Text(
                                 'Daftar Kelas Sekolah',
                                 style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.text,
                                 ),
@@ -683,7 +683,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                             Text(
                               'Menampilkan ${filtered.length} dari ${allKelas.length} kelas',
                               style: const TextStyle(
-                                fontSize: 13.5,
+                                fontSize: 14.5,
                                 color: AppColors.secondaryText,
                               ),
                             ),

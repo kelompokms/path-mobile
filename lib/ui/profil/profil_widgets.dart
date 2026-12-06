@@ -62,7 +62,7 @@ class ProfilHeader extends StatelessWidget {
           ),
           padding: EdgeInsets.symmetric(horizontal: isNarrow ? 12 : 16),
           minimumSize: const Size(0, 36),
-          textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500),
+          textStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500),
         );
 
         final actions = hasActions
@@ -113,7 +113,7 @@ class ProfilHeader extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 20,
+                              fontSize: 22,
                               fontWeight: FontWeight.w700,
                               color: AppColors.text,
                             ),
@@ -141,7 +141,7 @@ class ProfilHeader extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 20,
+                          fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
@@ -185,7 +185,7 @@ class ProfilInfoRow extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -196,7 +196,7 @@ class ProfilInfoRow extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontSize: 15.5,
+              fontSize: 17,
               color: AppColors.text,
             ),
           ),

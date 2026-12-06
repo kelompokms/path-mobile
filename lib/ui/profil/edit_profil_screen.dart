@@ -324,7 +324,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 ? 'Foto baru dipilih (tekan Simpan)'
                                                 : 'Edit foto profil'),
                                       style: TextStyle(
-                                        fontSize: 14.5,
+                                        fontSize: 15.5,
                                         fontWeight: FontWeight.w600,
                                         color: _pendingPhotoBytes != null
                                             ? AppColors.color1
@@ -335,7 +335,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                     const Text(
                                       'Rasio bebas (crop lingkaran), maks. 2 MB',
                                       style: TextStyle(
-                                        fontSize: 12.5,
+                                        fontSize: 14,
                                         color: AppColors.secondaryText,
                                       ),
                                     ),
@@ -403,7 +403,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                               ),
                             ),
                             textStyle: const TextStyle(
-                              fontSize: 14.5,
+                              fontSize: 15.5,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -450,7 +450,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -475,13 +475,13 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
             onChanged: readOnly ? null : (_) => setState(() {}),
             onSubmitted: readOnly ? null : (_) => _save(),
             style: TextStyle(
-              fontSize: 15.5,
+              fontSize: 17,
               color: readOnly ? AppColors.secondaryText : AppColors.text,
             ),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: AppColors.secondaryText,
               ),
               isDense: true,

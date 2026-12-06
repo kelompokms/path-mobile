@@ -87,16 +87,16 @@ void main() {
   group('Poin 1 - Typography scale & readability', () {
     test('AppTheme defines readable typography hierarchy', () {
       final textTheme = AppTheme.lightTheme.textTheme;
-      expect(textTheme.headlineSmall!.fontSize, greaterThanOrEqualTo(22));
-      expect(textTheme.titleLarge!.fontSize, greaterThanOrEqualTo(20));
-      expect(textTheme.titleMedium!.fontSize, greaterThanOrEqualTo(17));
-      expect(textTheme.titleSmall!.fontSize, greaterThanOrEqualTo(15));
-      expect(textTheme.bodyLarge!.fontSize, greaterThanOrEqualTo(15));
-      expect(textTheme.bodyMedium!.fontSize, greaterThanOrEqualTo(14));
-      expect(textTheme.bodySmall!.fontSize, greaterThanOrEqualTo(13));
-      expect(textTheme.labelLarge!.fontSize, greaterThanOrEqualTo(14));
-      expect(textTheme.labelMedium!.fontSize, greaterThanOrEqualTo(12.5));
-      expect(textTheme.labelSmall!.fontSize, greaterThanOrEqualTo(12));
+      expect(textTheme.headlineSmall!.fontSize, greaterThanOrEqualTo(24));
+      expect(textTheme.titleLarge!.fontSize, greaterThanOrEqualTo(22));
+      expect(textTheme.titleMedium!.fontSize, greaterThanOrEqualTo(19));
+      expect(textTheme.titleSmall!.fontSize, greaterThanOrEqualTo(17));
+      expect(textTheme.bodyLarge!.fontSize, greaterThanOrEqualTo(16.5));
+      expect(textTheme.bodyMedium!.fontSize, greaterThanOrEqualTo(15.5));
+      expect(textTheme.bodySmall!.fontSize, greaterThanOrEqualTo(14.5));
+      expect(textTheme.labelLarge!.fontSize, greaterThanOrEqualTo(15.5));
+      expect(textTheme.labelMedium!.fontSize, greaterThanOrEqualTo(14));
+      expect(textTheme.labelSmall!.fontSize, greaterThanOrEqualTo(13.5));
     });
 
     testWidgets('core headers and cards render without overflow at 320px @ 1.6x',

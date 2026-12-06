@@ -295,7 +295,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
               const Text(
                 'Ubah Banner Kelas',
                 style: TextStyle(
-                  fontSize: 19,
+                  fontSize: 21,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -306,7 +306,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 15.5,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -342,7 +342,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                               child: Text(
                                 activePreset?.label ?? 'Banner Gambar Kustom',
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
@@ -386,7 +386,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                         Text(
                           _error!,
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 14.5,
                             color: AppColors.error,
                           ),
                         ),
@@ -395,7 +395,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                       const Text(
                         'Pilih Banner Bawaan',
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),
@@ -469,7 +469,7 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                     style: const TextStyle(
-                                                      fontSize: 13,
+                                                      fontSize: 14.5,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                       color: Colors.white,

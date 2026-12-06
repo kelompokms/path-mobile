@@ -60,7 +60,7 @@ class AgendaRow extends StatelessWidget {
                         '${date.day}',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 14,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -68,7 +68,7 @@ class AgendaRow extends StatelessWidget {
                   : Text(
                       '${date.day}',
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 17.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -164,7 +164,7 @@ class AgendaCard extends StatelessWidget {
         title: Text(
           item.title,
           style: const TextStyle(
-            fontSize: 18,
+            fontSize: 19.5,
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -177,7 +177,7 @@ class AgendaCard extends StatelessWidget {
               Text(
                 formatAgendaMeta(item),
                 style: const TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 14.5,
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -185,7 +185,7 @@ class AgendaCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   item.description,
-                  style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+                  style: const TextStyle(fontSize: 15.5, color: AppColors.text),
                 ),
               ],
             ],
@@ -254,7 +254,7 @@ class AgendaCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 14.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
@@ -262,7 +262,7 @@ class AgendaCard extends StatelessWidget {
                             Text(
                               item.time,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 13.5,
                                 color: AppColors.secondaryText,
                               ),
                             ),
@@ -323,7 +323,7 @@ class AgendaCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 15.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
@@ -335,7 +335,7 @@ class AgendaCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 14,
                         color: AppColors.secondaryText,
                       ),
                     ),

@@ -71,7 +71,7 @@ class StatSummaryCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w500,
                   color: AppColors.text,
                 ),
@@ -83,7 +83,7 @@ class StatSummaryCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontSize: 20,
+              fontSize: 22,
               fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
@@ -111,7 +111,7 @@ class PillBadge extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: 13.5,
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
@@ -159,7 +159,7 @@ class RoleFilterChip extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
@@ -211,7 +211,7 @@ class AiUsageRow extends StatelessWidget {
                 Text(
                   '${item.nama} ($roleLabel)',
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -220,7 +220,7 @@ class AiUsageRow extends StatelessWidget {
                 Text(
                   item.detail,
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14.5,
                     color: AppColors.secondaryText,
                   ),
                 ),

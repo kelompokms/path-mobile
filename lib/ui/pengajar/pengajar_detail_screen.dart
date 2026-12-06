@@ -370,10 +370,10 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
             labelColor: AppColors.color1,
             unselectedLabelColor: AppColors.secondaryText,
             labelStyle: const TextStyle(
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
-            unselectedLabelStyle: const TextStyle(fontSize: 15),
+            unselectedLabelStyle: const TextStyle(fontSize: 16),
             dividerColor: Colors.black12,
             padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
             tabs: const [
@@ -397,7 +397,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                       child: ClassDetailHeader(
                         classData: _class,
                         baseUrl: widget.controller?.baseUrl,
-                        showCodePill: false,
+                        showCodePill: _isGuru,
                         onEditClass: _isGuru ? _editKelas : null,
                         onChangeBanner: canManageClass ? _changeBanner : null,
                       ),
@@ -461,9 +461,15 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     final header = _isGuru
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: ClassCodeCard(
-              classData: _class,
-              trailingAction: FilledButton.icon(
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                ),
                 onPressed: () => openPage(
                   context,
                   breadcrumb: [
@@ -478,7 +484,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                     onCreated: _handleMateriCreated,
                   ),
                 ),
-                icon: const Icon(Icons.add_box_outlined, size: 18),
+                icon: const Icon(Icons.add_box_outlined, size: 20),
                 label: const Text('Buat Materi'),
               ),
             ),
@@ -566,10 +572,15 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     final header = _isGuru
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: ElevatedButton.icon(
-                style: AppTheme.softCompactButton,
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                ),
                 onPressed: () => openPage(
                   context,
                   breadcrumb: [
@@ -585,7 +596,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                     onEditedCreated: _handleTugasEdited,
                   ),
                 ),
-                icon: const Icon(Icons.add_box_outlined, size: 18),
+                icon: const Icon(Icons.add_box_outlined, size: 20),
                 label: const Text('Tambah Tugas'),
               ),
             ),

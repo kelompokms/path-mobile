@@ -90,7 +90,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       child: Text(
                         'Ganti Password',
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
@@ -102,7 +102,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                         'Masukkan kata sandi lama dan kata sandi baru minimal 8 karakter.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 14.5,
                           color: AppColors.secondaryText,
                           height: 1.45,
                         ),
@@ -112,7 +112,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Lama',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -126,13 +126,13 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Masukkan password lama',
                         hintStyle: const TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -147,7 +147,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Baru',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -161,13 +161,13 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Minimal 8 karakter',
                         hintStyle: const TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15.5,
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -191,7 +191,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                             ),
                           ),
                           textStyle: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

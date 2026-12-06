@@ -25,7 +25,7 @@ class AdminUserSectionHeader extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 17,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -40,7 +40,7 @@ class AdminUserSectionHeader extends StatelessWidget {
           child: Text(
             '$count',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14.5,
               fontWeight: FontWeight.w600,
               color: color,
             ),
@@ -63,7 +63,7 @@ class AdminEmptySectionNotice extends StatelessWidget {
       decoration: AppTheme.cardDecoration(color: AppColors.background),
       child: Text(
         message,
-        style: const TextStyle(fontSize: 14, color: AppColors.secondaryText),
+        style: const TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
       ),
     );
   }
@@ -138,7 +138,7 @@ class AdminUserCard extends StatelessWidget {
                       Text(
                         user.nama.isNotEmpty ? user.nama : 'Tanpa Nama',
                         style: const TextStyle(
-                          fontSize: 15.5,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),
@@ -155,7 +155,7 @@ class AdminUserCard extends StatelessWidget {
                         child: Text(
                           roleLabel,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
@@ -168,7 +168,7 @@ class AdminUserCard extends StatelessWidget {
                     Text(
                       user.email,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 14.5,
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -176,7 +176,7 @@ class AdminUserCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     classSummary,
-                    style: const TextStyle(fontSize: 13, color: AppColors.text),
+                    style: const TextStyle(fontSize: 14.5, color: AppColors.text),
                   ),
                 ],
               ),
@@ -334,7 +334,7 @@ class _AdminCreateUserDialogState extends State<AdminCreateUserDialog> {
       shape: AppTheme.cardShape(),
       title: const Text(
         'Tambah User Baru',
-        style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
       ),
       content: SizedBox(
         width: 400,
@@ -420,7 +420,7 @@ class _AdminCreateUserDialogState extends State<AdminCreateUserDialog> {
                 const SizedBox(height: 10),
                 Text(
                   _errorText!,
-                  style: const TextStyle(fontSize: 12, color: Colors.red),
+                  style: const TextStyle(fontSize: 13.5, color: Colors.red),
                 ),
               ],
             ],

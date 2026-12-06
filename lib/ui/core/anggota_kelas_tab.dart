@@ -327,7 +327,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                   child: Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17.5,
                       fontWeight: FontWeight.w700,
                       color: isTeacherSection
                           ? AppColors.color1
@@ -338,7 +338,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                 Text(
                   '${members.length} Orang',
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w500,
                     color: AppColors.secondaryText,
                   ),
@@ -352,7 +352,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                 child: Text(
                   emptyMessage,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 15.5,
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -373,7 +373,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                         fallback: Text(
                           _initials(members[i].nama),
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 14.5,
                             fontWeight: FontWeight.w600,
                             color: isTeacherSection
                                 ? Colors.white
@@ -393,7 +393,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
@@ -405,7 +405,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 14.5,
                                   color: AppColors.secondaryText,
                                 ),
                               ),
@@ -434,7 +434,7 @@ class _AnggotaSectionCard extends StatelessWidget {
                               ? (members[i].utama ? 'Guru Utama' : 'Guru')
                               : 'Murid',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w600,
                             color: isTeacherSection
                                 ? (members[i].utama

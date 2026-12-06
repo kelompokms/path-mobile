@@ -99,7 +99,7 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
               const Text(
                 'Tambah Kelas',
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -272,7 +272,7 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
               const SizedBox(height: 8),
               const Text(
                 'Jika guru pengampu belum dipilih sekarang, pengampu tetap dapat diubah nanti dari menu kelas.',
-                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
+                style: TextStyle(fontSize: 14.5, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 12),
               SizedBox(
@@ -353,7 +353,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   Text(
                     'Ubah Pengampu • ${widget.kelas.nama}',
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 19.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
@@ -362,7 +362,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   const Text(
                     'Pilih guru pengampu utama untuk kelas ini:',
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 14.5,
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -400,7 +400,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                     widget.controller.usersError ??
                                         'Belum ada pengguna ber-role Guru.',
                                     style: const TextStyle(
-                                      fontSize: 13.5,
+                                      fontSize: 14.5,
                                       color: AppColors.secondaryText,
                                     ),
                                   ),
@@ -423,7 +423,7 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                         ? Text(
                                             guru.email,
                                             style: const TextStyle(
-                                              fontSize: 13,
+                                              fontSize: 14.5,
                                             ),
                                           )
                                         : null,

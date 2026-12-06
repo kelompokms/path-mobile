@@ -344,7 +344,7 @@ class AdminPostDetailScreen extends StatelessWidget {
               Text(
                 post.deskripsi,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.55,
                   color: AppColors.text,
                 ),
@@ -355,7 +355,7 @@ class AdminPostDetailScreen extends StatelessWidget {
               const Text(
                 'Lampiran',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
