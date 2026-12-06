@@ -2,11 +2,45 @@ import 'package:flutter/material.dart';
 import '../forgot_password/forgot_password_page.dart';
 import '../register/register_page.dart';
 import '../widgets/path_logo.dart';
+import '../../admin/admin_screen.dart';
+import '../../main/main_shell.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   static const Color primaryBlue = Color(0xFF4285F4);
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final _usernameController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _handleSignIn() {
+    // TODO: ganti dengan pemeriksaan ke backend.
+    // Sementara: username "admin" diarahkan ke Dashboard Admin, selain itu ke MainShell.
+    final username = _usernameController.text.trim().toLowerCase();
+    final isAdmin = username == 'admin' ||
+        username == 'admin@smk2.sch.id' ||
+        username == 'admin@path.sch.id';
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => isAdmin ? const AdminScreen() : const MainShell(),
+      ),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +110,7 @@ class LoginPage extends StatelessWidget {
                                   ),
                                   const CircleAvatar(
                                     radius: 19,
-                                    backgroundColor: primaryBlue,
+                                    backgroundColor: LoginPage.primaryBlue,
                                     child: Icon(
                                       Icons.person_outline,
                                       color: Colors.white,
@@ -97,7 +131,10 @@ class LoginPage extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 4),
-                              const _LoginInput(hintText: 'Joko Sutoyo'),
+                              _LoginInput(
+                                hintText: 'Joko Sutoyo',
+                                controller: _usernameController,
+                              ),
 
                               const SizedBox(height: 20),
 
@@ -110,9 +147,10 @@ class LoginPage extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 4),
-                              const _LoginInput(
+                              _LoginInput(
                                 hintText: '**********',
                                 obscureText: true,
+                                controller: _passwordController,
                               ),
 
                               // Forgot password
@@ -151,20 +189,9 @@ class LoginPage extends StatelessWidget {
                                 width: double.infinity,
                                 height: 40,
                                 child: ElevatedButton(
-                                  onPressed: () {
-                                    ScaffoldMessenger.of(context)
-                                      ..hideCurrentSnackBar()
-                                      ..showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            'Login belum terhubung '
-                                            'ke backend.',
-                                          ),
-                                        ),
-                                      );
-                                  },
+                                  onPressed: _handleSignIn,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: primaryBlue,
+                                    backgroundColor: LoginPage.primaryBlue,
                                     foregroundColor: Colors.white,
                                     elevation: 3,
                                     shape: const StadiumBorder(),
@@ -192,7 +219,7 @@ class LoginPage extends StatelessWidget {
                                   child: const Text(
                                     'Belum punya akun? Sign up',
                                     style: TextStyle(
-                                      color: primaryBlue,
+                                      color: LoginPage.primaryBlue,
                                       fontSize: 12,
                                     ),
                                   ),
@@ -217,12 +244,18 @@ class LoginPage extends StatelessWidget {
 class _LoginInput extends StatelessWidget {
   final String hintText;
   final bool obscureText;
+  final TextEditingController? controller;
 
-  const _LoginInput({required this.hintText, this.obscureText = false});
+  const _LoginInput({
+    required this.hintText,
+    this.obscureText = false,
+    this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: controller,
       obscureText: obscureText,
       style: const TextStyle(color: Colors.black, fontSize: 11),
       decoration: InputDecoration(

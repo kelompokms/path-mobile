@@ -27,6 +27,8 @@ class EmptyClassView extends StatelessWidget {
           children: [
             Card(
               elevation: 3,
+              color: Colors.white,
+              surfaceTintColor: Colors.transparent,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
