@@ -397,8 +397,13 @@ Future<void> _pumpRouter(WidgetTester tester, GoRouter router) async {
 }
 
 void main() {
+<<<<<<< HEAD
   group('Admin shell, 5-tab navigation with Profil, and role isolation', () {
     testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop and supports logout on ProfilScreen', (
+=======
+  group('Admin shell, navbar navigation & logout, and role isolation', () {
+    testWidgets('admin navbar includes logout on mobile & desktop, with header profile icon only', (
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       tester,
     ) async {
       final today = DateTime.now();
@@ -418,12 +423,25 @@ void main() {
       expect(bottomNav.items, hasLength(5));
       expect(
         bottomNav.items.map((item) => item.label).toList(),
+<<<<<<< HEAD
         ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender', 'Profil'],
+=======
+        ['Beranda', 'Guru & Murid', 'Kelas', 'Kalender', 'Keluar'],
+      );
+      // Logout is placed in the bottom navbar, not in the PageFrame header
+      expect(
+        find.descendant(
+          of: find.byType(BottomNavigationBar),
+          matching: find.byKey(const Key('admin_navbar_logout_button')),
+        ),
+        findsOneWidget,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       );
       expect(find.byType(AdminDashboardScreen), findsOneWidget);
       expect(find.text('Rangkuman Statistik Sekolah'), findsOneWidget);
       expect(find.text('Ringkasan Penggunaan AI'), findsOneWidget);
 
+<<<<<<< HEAD
       // Header profile and logout icons/tabs are removed for Admin
       expect(find.byTooltip('Profil'), findsNothing);
       expect(find.byTooltip('Keluar'), findsNothing);
@@ -434,6 +452,9 @@ void main() {
       );
 
       // Navigate via all 5 bottom nav tabs
+=======
+      // Navigate via all 4 destination tabs
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       await tester.tap(find.text('Guru & Murid'));
       await tester.pumpAndSettle();
       expect(find.byType(AdminUsersScreen), findsOneWidget);
@@ -457,6 +478,7 @@ void main() {
       expect(find.widgetWithText(ElevatedButton, 'Bantuan'), findsOneWidget);
       expect(find.widgetWithText(ElevatedButton, 'Keluar'), findsOneWidget);
 
+<<<<<<< HEAD
       // Desktop layout switches to 5-destination NavigationRail without navbar logout button
       tester.view.physicalSize = const Size(1200, 800);
       await tester.pumpAndSettle();
@@ -480,6 +502,20 @@ void main() {
       expect(client.isAuthenticated, isFalse);
       expect(client.isAdmin, isFalse);
       expect(router.routeInformationProvider.value.uri.path, '/login');
+=======
+      // Desktop layout switches to 4-destination NavigationRail with trailing logout
+      tester.view.physicalSize = const Size(1200, 800);
+      await tester.pumpAndSettle();
+      final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
+      expect(rail.destinations, hasLength(4));
+      expect(
+        find.descendant(
+          of: find.byType(NavigationRail),
+          matching: find.byKey(const Key('admin_navbar_logout_button')),
+        ),
+        findsOneWidget,
+      );
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
     });
 
     testWidgets('admin cannot enter /pengajar and non-admin cannot enter /admin/pengguna', (
@@ -531,6 +567,27 @@ void main() {
         ['Beranda', 'Kelas', 'Kalender', 'Profil'],
       );
     });
+<<<<<<< HEAD
+=======
+
+    testWidgets('admin navbar logout prompts confirmation and clears auth state', (
+      tester,
+    ) async {
+      final client = _createAdminMockClient(today: DateTime.now());
+      final router = createRouter(httpClient: client);
+      addTearDown(router.dispose);
+
+      await _pumpRouter(tester, router);
+      await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
+      await tester.pumpAndSettle();
+
+      expect(client.isAuthenticated, isFalse);
+      expect(client.isAdmin, isFalse);
+      expect(router.routeInformationProvider.value.uri.path, '/login');
+    });
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
   });
 
   group('Admin screens & calendar interactions', () {

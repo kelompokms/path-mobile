@@ -252,7 +252,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       const Text(
                         'Rangkuman Statistik Sekolah',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 22,
+=======
+                          fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
@@ -297,7 +301,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       const Text(
                         'Ringkasan Penggunaan AI',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 22,
+=======
+                          fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
@@ -318,7 +326,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 const Text(
                                   'Urutkan berdasarkan',
                                   style: TextStyle(
+<<<<<<< HEAD
                                     fontSize: 14.5,
+=======
+                                    fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                     color: AppColors.secondaryText,
                                   ),
                                 ),
@@ -333,7 +345,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                     ),
                                   ),
                                   style: const TextStyle(
+<<<<<<< HEAD
                                     fontSize: 15.5,
+=======
+                                    fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                     color: AppColors.text,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -415,7 +431,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 : 'Tidak ada pengguna sesuai filter',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
+<<<<<<< HEAD
                               fontSize: 15.5,
+=======
+                              fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               color: AppColors.secondaryText,
                             ),
                           ),

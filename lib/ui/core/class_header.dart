@@ -12,7 +12,10 @@ class ClassDetailHeader extends StatelessWidget {
   final ClassItem classData;
   final String? baseUrl;
   final bool showCodePill;
+<<<<<<< HEAD
   final VoidCallback? onCodePillTap;
+=======
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
   final VoidCallback? onEditClass;
   final VoidCallback? onChangeBanner;
   final VoidCallback? onChangePengampu;
@@ -23,7 +26,10 @@ class ClassDetailHeader extends StatelessWidget {
     required this.classData,
     this.baseUrl,
     this.showCodePill = false,
+<<<<<<< HEAD
     this.onCodePillTap,
+=======
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
     this.onEditClass,
     this.onChangeBanner,
     this.onChangePengampu,
@@ -105,7 +111,11 @@ class ClassDetailHeader extends StatelessWidget {
                                 if (showCodePill &&
                                     classData.code.trim().isNotEmpty)
                                   InkWell(
+<<<<<<< HEAD
                                     onTap: onCodePillTap ?? () => _copyCode(context),
+=======
+                                    onTap: () => _copyCode(context),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                     borderRadius: BorderRadius.circular(20),
                                     child: _HeaderGlassBadge(
                                       icon: Icons.key_outlined,
@@ -146,7 +156,11 @@ class ClassDetailHeader extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
+<<<<<<< HEAD
                           fontSize: 22,
+=======
+                          fontSize: 21,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                           height: 1.2,
@@ -187,7 +201,11 @@ class ClassDetailHeader extends StatelessWidget {
                                 child: Text(
                                   classData.teacher!,
                                   style: const TextStyle(
+<<<<<<< HEAD
                                     fontSize: 15.5,
+=======
+                                    fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.text,
                                   ),
@@ -221,7 +239,11 @@ class ClassDetailHeader extends StatelessWidget {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 15.5,
+=======
+                        fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         height: 1.45,
                         color: AppColors.secondaryText,
                       ),
@@ -271,7 +293,11 @@ class _HeaderGlassBadge extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
+<<<<<<< HEAD
                 fontSize: 14,
+=======
+                fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
               ),
@@ -387,7 +413,11 @@ class MaterialDetailHeader extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 14,
+=======
+                          fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w700,
                           color: accentColor,
                         ),
@@ -410,7 +440,11 @@ class MaterialDetailHeader extends StatelessWidget {
                   child: Text(
                     secondaryBadge!,
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 14,
+=======
+                      fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w500,
                       color: AppColors.secondaryText,
                     ),
@@ -422,7 +456,11 @@ class MaterialDetailHeader extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+<<<<<<< HEAD
               fontSize: 22,
+=======
+              fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w700,
               color: AppColors.text,
               height: 1.3,
@@ -448,7 +486,11 @@ class MaterialDetailHeader extends StatelessWidget {
                         child: Text(
                           item.label,
                           style: TextStyle(
+<<<<<<< HEAD
                             fontSize: 14.5,
+=======
+                            fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                             fontWeight: item.color != null
                                 ? FontWeight.w600
                                 : FontWeight.w400,

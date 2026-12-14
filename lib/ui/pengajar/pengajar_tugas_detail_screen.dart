@@ -145,7 +145,11 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
                       Text(
                         tugas.description,
                         style: const TextStyle(
+<<<<<<< HEAD
                           fontSize: 16,
+=======
+                          fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           height: 1.55,
                           color: AppColors.text,
                         ),
@@ -161,7 +165,11 @@ class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
                       const Text(
                         'AI bisa membantu guru dalam mengecek jawaban siswa',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 14.5,
+=======
+                          fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                       ),

@@ -70,7 +70,11 @@ class MonthCalendar extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 16,
+=======
+                      fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
@@ -92,7 +96,11 @@ class MonthCalendar extends StatelessWidget {
                     child: Text(
                       d,
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 15.5,
+=======
+                        fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -326,7 +334,11 @@ class MonthCalendar extends StatelessWidget {
                 child: Text(
                   '${date.day}',
                   style: TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     color: textColor,
                     fontWeight: (isToday || isSelected || hasGlobalAgenda)
                         ? FontWeight.w600
@@ -427,7 +439,11 @@ class CalendarLegendItem extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
+<<<<<<< HEAD
             fontSize: 14.5,
+=======
+            fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             color: AppColors.secondaryText,
           ),
         ),

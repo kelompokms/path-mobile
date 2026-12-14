@@ -225,7 +225,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         title: const Text(
           'Upload CSV Kelas',
           style: TextStyle(
+<<<<<<< HEAD
             fontSize: 21,
+=======
+            fontSize: 19,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -237,13 +241,21 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
             children: [
               const Text(
                 'Unggah file CSV (dapat dibuat dari Excel lalu Save As CSV UTF-8) untuk membuat banyak kelas sekaligus. Guru pengampu diatur manual oleh admin setelah import.',
+<<<<<<< HEAD
                 style: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+=======
+                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               ),
               const SizedBox(height: 10),
               const Text(
                 'Format kolom CSV:',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 15.5,
+=======
+                  fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -251,7 +263,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
               const SizedBox(height: 4),
               const SelectableText(
                 _kelasCsvTemplate,
+<<<<<<< HEAD
                 style: TextStyle(fontSize: 14.5, color: AppColors.text),
+=======
+                style: TextStyle(fontSize: 13, color: AppColors.text),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -264,7 +280,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                     icon: const Icon(Icons.download_outlined, size: 16),
                     label: const Text(
                       'Download Template',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 14.5),
+=======
+                      style: TextStyle(fontSize: 13),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -288,7 +308,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                     icon: const Icon(Icons.copy_outlined, size: 16),
                     label: const Text(
                       'Salin Template',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 14.5),
+=======
+                      style: TextStyle(fontSize: 13),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -391,6 +415,10 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
       kodeKelas: kelas.kodeKelas,
       currentBanner: kelas.banner.isNotEmpty ? kelas.banner : null,
       baseUrl: widget.kelasRepository?.baseUrl,
+<<<<<<< HEAD
+=======
+      onUploadImage: widget.kelasRepository?.uploadPostinganFiles,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
     );
     if (selectedBanner == null || !mounted) return null;
 
@@ -502,7 +530,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                               const Text(
                                 'Daftar Kelas Sekolah',
                                 style: TextStyle(
+<<<<<<< HEAD
                                   fontSize: 22,
+=======
+                                  fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.text,
                                 ),
@@ -682,7 +714,11 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                             Text(
                               'Menampilkan ${filtered.length} dari ${allKelas.length} kelas',
                               style: const TextStyle(
+<<<<<<< HEAD
                                 fontSize: 14.5,
+=======
+                                fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 color: AppColors.secondaryText,
                               ),
                             ),

@@ -90,7 +90,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       child: Text(
                         'Ganti Password',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 22,
+=======
+                          fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
                         ),
@@ -102,7 +106,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                         'Masukkan kata sandi lama dan kata sandi baru minimal 8 karakter.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 14.5,
+=======
+                          fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                           height: 1.45,
                         ),
@@ -112,7 +120,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Lama',
                       style: TextStyle(
+<<<<<<< HEAD
                         fontSize: 15.5,
+=======
+                        fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -126,13 +138,21 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 16,
+=======
+                        fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Masukkan password lama',
                         hintStyle: const TextStyle(
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -147,7 +167,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const Text(
                       'Password Baru',
                       style: TextStyle(
+<<<<<<< HEAD
                         fontSize: 15.5,
+=======
+                        fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -161,13 +185,21 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => _submit(),
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 16,
+=======
+                        fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Minimal 8 karakter',
                         hintStyle: const TextStyle(
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -191,7 +223,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                             ),
                           ),
                           textStyle: const TextStyle(
+<<<<<<< HEAD
                             fontSize: 16,
+=======
+                            fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                             fontWeight: FontWeight.w600,
                           ),
                         ),

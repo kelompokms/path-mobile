@@ -156,7 +156,11 @@ class AdminKelasModel {
       teacher: namaPengampu.isNotEmpty
           ? 'Pengampu: $namaPengampu'
           : 'Pengampu: Belum ditentukan',
+<<<<<<< HEAD
       coverIndex: coverIndex,
+=======
+      coverIndex: coverIndex ?? id,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       banner: resolvedBanner,
       code: kodeKelas,
       isGuru: false,

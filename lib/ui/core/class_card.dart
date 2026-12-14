@@ -152,7 +152,11 @@ class ClassCard extends StatelessWidget {
                 child: Text(
                   data.title,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 19,
+=======
+                    fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
                     height: 1.25,
@@ -187,7 +191,11 @@ class ClassCard extends StatelessWidget {
                   child: Text(
                     data.grade,
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 14,
+=======
+                      fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
@@ -206,7 +214,11 @@ class ClassCard extends StatelessWidget {
                   child: Text(
                     'Kode: ${data.code}',
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 14,
+=======
+                      fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w600,
                       color: AppColors.color3,
                     ),
@@ -228,7 +240,11 @@ class ClassCard extends StatelessWidget {
                   child: Text(
                     data.teacher!,
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 15.5,
+=======
+                      fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w500,
                       color: AppColors.text,
                     ),
@@ -244,7 +260,11 @@ class ClassCard extends StatelessWidget {
             Text(
               data.description,
               style: const TextStyle(
+<<<<<<< HEAD
                 fontSize: 14.5,
+=======
+                fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 height: 1.4,
                 color: AppColors.secondaryText,
               ),
@@ -674,7 +694,11 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
               const Text(
                 'Edit Kelas',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 22,
+=======
+                  fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -683,7 +707,11 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
               const Text(
                 'Nama Kelas',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 14.5,
+=======
+                  fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -705,7 +733,11 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
               const Text(
                 'Deskripsi Kelas',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 14.5,
+=======
+                  fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -717,7 +749,11 @@ class _EditKelasDialogState extends State<_EditKelasDialog> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
+<<<<<<< HEAD
                 style: const TextStyle(fontSize: 15.5, color: AppColors.text),
+=======
+                style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 decoration: const InputDecoration(
                   hintText: 'Tambahkan deskripsi kelas (opsional)',
                   isDense: true,

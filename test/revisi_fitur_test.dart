@@ -20,9 +20,13 @@ import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/kelas/kelas_controller.dart';
 import 'package:path_mobile/ui/kelas/kelas_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
+<<<<<<< HEAD
 import 'package:path_mobile/ui/pengajar/pengajar_detail_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_widgets.dart';
+=======
+import 'package:path_mobile/ui/pengajar/pengajar_screen.dart';
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
 import 'package:path_mobile/ui/profil/profil_controller.dart';
 import 'package:path_mobile/ui/profil/profil_screen.dart';
 import 'package:path_mobile/utils/class_banner_helper.dart';
@@ -89,6 +93,7 @@ void main() {
   group('Poin 1 - Typography scale & readability', () {
     test('AppTheme defines readable typography hierarchy', () {
       final textTheme = AppTheme.lightTheme.textTheme;
+<<<<<<< HEAD
       expect(textTheme.headlineSmall!.fontSize, greaterThanOrEqualTo(24));
       expect(textTheme.titleLarge!.fontSize, greaterThanOrEqualTo(22));
       expect(textTheme.titleMedium!.fontSize, greaterThanOrEqualTo(19));
@@ -99,6 +104,18 @@ void main() {
       expect(textTheme.labelLarge!.fontSize, greaterThanOrEqualTo(15.5));
       expect(textTheme.labelMedium!.fontSize, greaterThanOrEqualTo(14));
       expect(textTheme.labelSmall!.fontSize, greaterThanOrEqualTo(13.5));
+=======
+      expect(textTheme.headlineSmall!.fontSize, greaterThanOrEqualTo(22));
+      expect(textTheme.titleLarge!.fontSize, greaterThanOrEqualTo(20));
+      expect(textTheme.titleMedium!.fontSize, greaterThanOrEqualTo(17));
+      expect(textTheme.titleSmall!.fontSize, greaterThanOrEqualTo(15));
+      expect(textTheme.bodyLarge!.fontSize, greaterThanOrEqualTo(15));
+      expect(textTheme.bodyMedium!.fontSize, greaterThanOrEqualTo(14));
+      expect(textTheme.bodySmall!.fontSize, greaterThanOrEqualTo(13));
+      expect(textTheme.labelLarge!.fontSize, greaterThanOrEqualTo(14));
+      expect(textTheme.labelMedium!.fontSize, greaterThanOrEqualTo(12.5));
+      expect(textTheme.labelSmall!.fontSize, greaterThanOrEqualTo(12));
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
     });
 
     testWidgets('core headers and cards render without overflow at 320px @ 1.6x',
@@ -234,6 +251,7 @@ void main() {
       expect(find.text('Materi'), findsAtLeastNWidgets(1));
       expect(find.text('Persamaan Kuadrat'), findsAtLeastNWidgets(1));
     });
+<<<<<<< HEAD
 
     testWidgets(
       'PengajarDetailScreen uses Option A header (code pill in header, standalone Buat Materi, no ClassCodeCard)',
@@ -282,6 +300,8 @@ void main() {
         expect(find.text('Salin Link Undangan'), findsOneWidget);
       },
     );
+=======
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
   });
 
   group('Poin 3 - Kick Murid feature & role authorization', () {

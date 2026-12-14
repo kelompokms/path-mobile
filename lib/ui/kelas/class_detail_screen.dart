@@ -105,10 +105,17 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
             labelColor: AppColors.color1,
             unselectedLabelColor: AppColors.secondaryText,
             labelStyle: const TextStyle(
+<<<<<<< HEAD
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
             unselectedLabelStyle: const TextStyle(fontSize: 16),
+=======
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 15),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             dividerColor: Colors.black12,
             padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
             tabs: const [
@@ -266,7 +273,11 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
           const Text(
             'Assigned',
             style: TextStyle(
+<<<<<<< HEAD
               fontSize: 15.5,
+=======
+              fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
               color: AppColors.text,

@@ -169,7 +169,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Judul',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 14.5,
+=======
+                          fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
@@ -180,13 +184,21 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 19,
+=======
+                        fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ketikkan judul tugas',
                         hintStyle: TextStyle(
+<<<<<<< HEAD
                           fontSize: 19,
+=======
+                          fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -199,7 +211,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                         child: Text(
                           'Isian wajib diisi',
                           style: TextStyle(
+<<<<<<< HEAD
                             fontSize: 14,
+=======
+                            fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                             color: AppColors.secondaryText,
                           ),
                         ),
@@ -209,7 +225,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       const Text(
                         'Edit Deskripsi',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 14.5,
+=======
+                          fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w500,
                           color: AppColors.secondaryText,
                         ),
@@ -222,13 +242,21 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _save(),
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 16,
+=======
+                        fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.text,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Deskripsi petunjuk (opsional)',
                         hintStyle: TextStyle(
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                         isDense: true,
@@ -248,7 +276,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                             child: Text(
                               'Menerima kiriman',
                               style: TextStyle(
+<<<<<<< HEAD
                                 fontSize: 15.5,
+=======
+                                fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 color: AppColors.text,
                               ),
                             ),
@@ -260,7 +292,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                     const Text(
                       'Tenggat waktu',
                       style: TextStyle(
+<<<<<<< HEAD
                         fontSize: 14.5,
+=======
+                        fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w500,
                         color: AppColors.secondaryText,
                       ),
@@ -288,7 +324,11 @@ class _TugasFormScreenState extends State<TugasFormScreen> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
+<<<<<<< HEAD
                                         fontSize: 15.5,
+=======
+                                        fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                         color: AppColors.text,
                                       ),
                                     ),

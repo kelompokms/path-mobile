@@ -29,7 +29,11 @@ class RoleHeader extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
+<<<<<<< HEAD
                 fontSize: 22,
+=======
+                fontSize: 21,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 fontWeight: FontWeight.w700,
                 color: AppColors.text,
               ),
@@ -40,7 +44,11 @@ class RoleHeader extends StatelessWidget {
         Text(
           subtitle,
           style: const TextStyle(
+<<<<<<< HEAD
             fontSize: 15.5,
+=======
+            fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             color: AppColors.secondaryText,
           ),
         ),
@@ -138,7 +146,11 @@ class DashboardStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w600,
                     color: AppColors.secondaryText,
                   ),
@@ -150,7 +162,11 @@ class DashboardStatCard extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
+<<<<<<< HEAD
               fontSize: 26,
+=======
+              fontSize: 24,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w700,
               color: accentColor,
             ),
@@ -161,7 +177,11 @@ class DashboardStatCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
+<<<<<<< HEAD
               fontSize: 14,
+=======
+              fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               color: AppColors.secondaryText,
             ),
           ),
@@ -196,7 +216,11 @@ class SectionHeaderRow extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+<<<<<<< HEAD
               fontSize: 19,
+=======
+              fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
@@ -271,7 +295,11 @@ class SummaryListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 16,
+=======
+                        fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -282,7 +310,11 @@ class SummaryListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 14.5,
+=======
+                        fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.secondaryText,
                       ),
                     ),
@@ -341,7 +373,11 @@ class SummaryListCard extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
+<<<<<<< HEAD
           fontSize: 14,
+=======
+          fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
           fontWeight: FontWeight.w600,
           color: badgeColor,
         ),
@@ -413,7 +449,11 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
+<<<<<<< HEAD
                               fontSize: 16,
+=======
+                              fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               fontWeight: FontWeight.w600,
                               color: AppColors.text,
                             ),
@@ -429,7 +469,11 @@ class AgendaPreviewBlock extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
+<<<<<<< HEAD
                               fontSize: 14.5,
+=======
+                              fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               color: AppColors.secondaryText,
                             ),
                           ),
@@ -487,7 +531,11 @@ class EmptyNoticeBox extends StatelessWidget {
       decoration: AppTheme.cardDecoration(),
       child: Text(
         message,
+<<<<<<< HEAD
         style: const TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+=======
+        style: const TextStyle(fontSize: 14, color: AppColors.secondaryText),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       ),
     );
   }

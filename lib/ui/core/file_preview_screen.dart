@@ -194,7 +194,11 @@ class _FilePreviewScreenState extends State<FilePreviewScreen> {
                       const Text(
                         'Gagal memuat gambar',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           color: AppColors.secondaryText,
                         ),
                       ),
@@ -230,7 +234,11 @@ class _FilePreviewScreenState extends State<FilePreviewScreen> {
                   _textError!,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 15.5,
+=======
+                    fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -264,7 +272,11 @@ class _FilePreviewScreenState extends State<FilePreviewScreen> {
             child: SelectableText(
               _textContent ?? '',
               style: const TextStyle(
+<<<<<<< HEAD
                 fontSize: 15.5,
+=======
+                fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 height: 1.55,
                 color: AppColors.text,
               ),
@@ -299,7 +311,11 @@ class _FilePreviewScreenState extends State<FilePreviewScreen> {
                   widget.item.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 17.5,
+=======
+                    fontSize: 16,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -308,7 +324,11 @@ class _FilePreviewScreenState extends State<FilePreviewScreen> {
                 Text(
                   _ext.isEmpty ? widget.item.detail : _ext.toUpperCase(),
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     color: AppColors.secondaryText,
                   ),
                 ),

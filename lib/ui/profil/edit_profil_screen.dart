@@ -324,7 +324,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 ? 'Foto baru dipilih (tekan Simpan)'
                                                 : 'Edit foto profil'),
                                       style: TextStyle(
+<<<<<<< HEAD
                                         fontSize: 15.5,
+=======
+                                        fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                         fontWeight: FontWeight.w600,
                                         color: _pendingPhotoBytes != null
                                             ? AppColors.color1
@@ -335,7 +339,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                     const Text(
                                       'Rasio bebas (crop lingkaran), maks. 2 MB',
                                       style: TextStyle(
+<<<<<<< HEAD
                                         fontSize: 14,
+=======
+                                        fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                         color: AppColors.secondaryText,
                                       ),
                                     ),
@@ -403,7 +411,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                               ),
                             ),
                             textStyle: const TextStyle(
+<<<<<<< HEAD
                               fontSize: 15.5,
+=======
+                              fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -450,7 +462,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               Text(
                 label,
                 style: const TextStyle(
+<<<<<<< HEAD
                   fontSize: 14.5,
+=======
+                  fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w500,
                   color: AppColors.secondaryText,
                 ),
@@ -475,13 +491,21 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
             onChanged: readOnly ? null : (_) => setState(() {}),
             onSubmitted: readOnly ? null : (_) => _save(),
             style: TextStyle(
+<<<<<<< HEAD
               fontSize: 17,
+=======
+              fontSize: 15.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               color: readOnly ? AppColors.secondaryText : AppColors.text,
             ),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(
+<<<<<<< HEAD
                 fontSize: 16,
+=======
+                fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 color: AppColors.secondaryText,
               ),
               isDense: true,

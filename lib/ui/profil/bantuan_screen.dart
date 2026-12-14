@@ -153,7 +153,11 @@ class _BantuanScreenState extends State<BantuanScreen> {
                       title: Text(
                         item.judul,
                         style: const TextStyle(
+<<<<<<< HEAD
                           fontSize: 17.5,
+=======
+                          fontSize: 16,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),
@@ -164,7 +168,11 @@ class _BantuanScreenState extends State<BantuanScreen> {
                           child: Text(
                             item.isi,
                             style: const TextStyle(
+<<<<<<< HEAD
                               fontSize: 15.5,
+=======
+                              fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               color: AppColors.secondaryText,
                               height: 1.55,
                             ),
@@ -182,7 +190,11 @@ class _BantuanScreenState extends State<BantuanScreen> {
                               icon: const Icon(Icons.edit_outlined, size: 16),
                               label: Text(
                                 'Edit ${item.judul}',
+<<<<<<< HEAD
                                 style: const TextStyle(fontSize: 14.5),
+=======
+                                style: const TextStyle(fontSize: 13),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               ),
                               style: OutlinedButton.styleFrom(
                                 visualDensity: VisualDensity.compact,
@@ -249,7 +261,11 @@ class _EditBantuanDialogState extends State<_EditBantuanDialog> {
       title: Text(
         'Edit ${item.judul}',
         style: const TextStyle(
+<<<<<<< HEAD
           fontSize: 19.5,
+=======
+          fontSize: 18,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
           fontWeight: FontWeight.w700,
           color: AppColors.text,
         ),

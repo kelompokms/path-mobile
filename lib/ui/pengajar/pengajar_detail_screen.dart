@@ -370,10 +370,17 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
             labelColor: AppColors.color1,
             unselectedLabelColor: AppColors.secondaryText,
             labelStyle: const TextStyle(
+<<<<<<< HEAD
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
             unselectedLabelStyle: const TextStyle(fontSize: 16),
+=======
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 15),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             dividerColor: Colors.black12,
             padding: EdgeInsets.only(left: math.max(8.0, h - 8)),
             tabs: const [
@@ -397,10 +404,14 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                       child: ClassDetailHeader(
                         classData: _class,
                         baseUrl: widget.controller?.baseUrl,
+<<<<<<< HEAD
                         showCodePill: true,
                         onCodePillTap: _isGuru
                             ? () => showClassCodeDialog(context, _class)
                             : null,
+=======
+                        showCodePill: false,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         onEditClass: _isGuru ? _editKelas : null,
                         onChangeBanner: canManageClass ? _changeBanner : null,
                       ),
@@ -464,6 +475,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     final header = _isGuru
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
+<<<<<<< HEAD
             child: SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
@@ -488,6 +500,26 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                   ),
                 ),
                 icon: const Icon(Icons.add_box_outlined, size: 20),
+=======
+            child: ClassCodeCard(
+              classData: _class,
+              trailingAction: FilledButton.icon(
+                onPressed: () => openPage(
+                  context,
+                  breadcrumb: [
+                    widget.breadcrumbRoot,
+                    _class.title,
+                    'Buat Materi',
+                  ],
+                  page: BuatMateriScreen(
+                    classData: _class,
+                    controller: widget.controller,
+                    breadcrumbRoot: widget.breadcrumbRoot,
+                    onCreated: _handleMateriCreated,
+                  ),
+                ),
+                icon: const Icon(Icons.add_box_outlined, size: 18),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 label: const Text('Buat Materi'),
               ),
             ),
@@ -575,6 +607,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     final header = _isGuru
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
+<<<<<<< HEAD
             child: SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
@@ -584,6 +617,12 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                     vertical: 12,
                   ),
                 ),
+=======
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: ElevatedButton.icon(
+                style: AppTheme.softCompactButton,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 onPressed: () => openPage(
                   context,
                   breadcrumb: [

@@ -153,6 +153,21 @@ class _LayoutScreenState extends State<LayoutScreen> {
     }
   }
 
+  Future<void> _confirmLogout(BuildContext context) async {
+    final yes = await showConfirmDialog(
+      context,
+      title: 'Keluar',
+      message: 'Apakah Anda yakin ingin keluar dari akun?',
+    );
+    if (!yes || !context.mounted) return;
+    final onLogout = widget.onLogout;
+    if (onLogout != null) {
+      await onLogout();
+    } else {
+      GoRouter.maybeOf(context)?.go('/login');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
@@ -177,9 +192,16 @@ class _LayoutScreenState extends State<LayoutScreen> {
                 child: BottomNavigationBar(
                   type: BottomNavigationBarType.fixed,
                   currentIndex: selectedIndex,
-                  onTap: (index) => context.go(_destinations[index].route),
+                  onTap: (index) {
+                    if (widget.isAdmin && index == _destinations.length) {
+                      _confirmLogout(context);
+                      return;
+                    }
+                    context.go(_destinations[index].route);
+                  },
                   selectedItemColor: AppColors.color1,
                   unselectedItemColor: AppColors.secondaryText,
+<<<<<<< HEAD
                   selectedFontSize: isNarrow
                       ? (hasFiveTabs ? 11.5 : 12.5)
                       : (hasFiveTabs ? 12.5 : 13.5),
@@ -187,11 +209,26 @@ class _LayoutScreenState extends State<LayoutScreen> {
                       ? (hasFiveTabs ? 11 : 12)
                       : (hasFiveTabs ? 12 : 13),
                   iconSize: isNarrow ? (hasFiveTabs ? 20 : 22) : 24,
+=======
+                  selectedFontSize: isNarrow ? 11.5 : 12.5,
+                  unselectedFontSize: isNarrow ? 11 : 12,
+                  iconSize: isNarrow ? 22 : 24,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   items: [
                     for (final dest in _destinations)
                       BottomNavigationBarItem(
                         label: dest.label,
                         icon: Icon(dest.icon),
+                      ),
+                    if (widget.isAdmin)
+                      const BottomNavigationBarItem(
+                        label: 'Keluar',
+                        tooltip: 'Keluar',
+                        icon: Icon(
+                          Icons.logout,
+                          key: Key('admin_navbar_logout_button'),
+                          color: AppColors.error,
+                        ),
                       ),
                   ],
                 ),
@@ -200,10 +237,14 @@ class _LayoutScreenState extends State<LayoutScreen> {
           }
 
           final extended = width >= ResponsiveBreakpoints.expanded;
+<<<<<<< HEAD
           final minRailHeight = math.max(
             extended ? 360.0 : 440.0,
             _destinations.length * (extended ? 68.0 : 88.0),
           );
+=======
+          final minRailHeight = extended ? 360.0 : 440.0;
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
 
           return Scaffold(
             body: Row(
@@ -234,12 +275,20 @@ class _LayoutScreenState extends State<LayoutScreen> {
                               color: AppColors.secondaryText,
                             ),
                             selectedLabelTextStyle: TextStyle(
+<<<<<<< HEAD
                               fontSize: extended ? 15.5 : 13.5,
+=======
+                              fontSize: extended ? 14 : 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               color: AppColors.color1,
                               fontWeight: FontWeight.w600,
                             ),
                             unselectedLabelTextStyle: TextStyle(
+<<<<<<< HEAD
                               fontSize: extended ? 15.5 : 13.5,
+=======
+                              fontSize: extended ? 14 : 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                               color: AppColors.secondaryText,
                             ),
                             destinations: [
@@ -249,6 +298,55 @@ class _LayoutScreenState extends State<LayoutScreen> {
                                   label: Text(dest.label),
                                 ),
                             ],
+                            trailing: widget.isAdmin
+                                ? Expanded(
+                                    child: Align(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 16,
+                                        ),
+                                        child: extended
+                                            ? Tooltip(
+                                                message: 'Keluar',
+                                                child: TextButton.icon(
+                                                  key: const Key(
+                                                    'admin_navbar_logout_button',
+                                                  ),
+                                                  onPressed: () =>
+                                                      _confirmLogout(context),
+                                                  icon: const Icon(
+                                                    Icons.logout,
+                                                    size: 20,
+                                                    color: AppColors.error,
+                                                  ),
+                                                  label: const Text(
+                                                    'Keluar',
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: AppColors.error,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            : IconButton(
+                                                key: const Key(
+                                                  'admin_navbar_logout_button',
+                                                ),
+                                                onPressed: () =>
+                                                    _confirmLogout(context),
+                                                tooltip: 'Keluar',
+                                                icon: const Icon(
+                                                  Icons.logout,
+                                                  color: AppColors.error,
+                                                ),
+                                              ),
+                                      ),
+                                    ),
+                                  )
+                                : null,
                           ),
                         ),
                       );

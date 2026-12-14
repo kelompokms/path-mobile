@@ -370,7 +370,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
             const Text(
               'Nilai',
               style: TextStyle(
+<<<<<<< HEAD
                 fontSize: 15.5,
+=======
+                fontSize: 14.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 fontWeight: FontWeight.w600,
                 color: AppColors.text,
               ),
@@ -379,7 +383,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
               '${_tugas.score ?? '...'}/${_tugas.points}',
               key: const Key('murid_nilai_text'),
               style: TextStyle(
+<<<<<<< HEAD
                 fontSize: 16,
+=======
+                fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 fontWeight: _tugas.score != null
                     ? FontWeight.w700
                     : FontWeight.w500,
@@ -392,7 +400,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
         Text(
           _tugas.description,
           style: const TextStyle(
+<<<<<<< HEAD
             fontSize: 16,
+=======
+            fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             height: 1.55,
             color: AppColors.text,
           ),
@@ -451,7 +463,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                   child: Text(
                     'Tugas',
                     style: TextStyle(
+<<<<<<< HEAD
                       fontSize: 19.5,
+=======
+                      fontSize: 18,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
@@ -460,7 +476,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 Text(
                   submissionsClosed ? 'Ditutup' : _tugas.status,
                   style: TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w600,
                     color: submissionsClosed
                         ? AppColors.error
@@ -481,7 +501,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                 child: const Text(
                   'Pengumpulan tugas sedang ditutup oleh pengajar.',
                   key: Key('submissions_closed_notice'),
+<<<<<<< HEAD
                   style: TextStyle(fontSize: 14.5, color: AppColors.error),
+=======
+                  style: TextStyle(fontSize: 13.5, color: AppColors.error),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 ),
               ),
             ],
@@ -515,7 +539,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tarik Pengumpulan',
+<<<<<<< HEAD
                           style: TextStyle(fontSize: 15.5),
+=======
+                          style: TextStyle(fontSize: 14),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         ),
                 ),
               ),
@@ -565,7 +593,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                           )
                         : const Text(
                             'Serahkan',
+<<<<<<< HEAD
                             style: TextStyle(fontSize: 15.5),
+=======
+                            style: TextStyle(fontSize: 14),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           ),
                   ),
                 )
@@ -579,7 +611,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                     style: _primarySubmissionButtonStyle,
                     child: const Text(
                       'Tandai Sebagai Selesai',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 15.5),
+=======
+                      style: TextStyle(fontSize: 14),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     ),
                   ),
                 ),
@@ -591,7 +627,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                       ? null
                       : () => setState(() => _composing = true),
                   icon: const Icon(Icons.add_box_outlined, size: 18),
+<<<<<<< HEAD
                   label: const Text('Tambah', style: TextStyle(fontSize: 15.5)),
+=======
+                  label: const Text('Tambah', style: TextStyle(fontSize: 14)),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   style: AppTheme.softCompactButton,
                 ),
               ),
@@ -614,7 +654,11 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
                         )
                       : const Text(
                           'Tandai Sebagai Selesai',
+<<<<<<< HEAD
                           style: TextStyle(fontSize: 15.5),
+=======
+                          style: TextStyle(fontSize: 14),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         ),
                 ),
               ),

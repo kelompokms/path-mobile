@@ -245,7 +245,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
         title: const Text(
           'Upload CSV Kalender',
           style: TextStyle(
+<<<<<<< HEAD
             fontSize: 21,
+=======
+            fontSize: 19,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -257,13 +261,21 @@ class _KalenderScreenState extends State<KalenderScreen> {
             children: [
               const Text(
                 'Unggah file CSV kalender akademik (format tanggal YYYY-MM-DD). Mengunggah CSV akan memperbarui daftar kegiatan kalender akademik.',
+<<<<<<< HEAD
                 style: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+=======
+                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               ),
               const SizedBox(height: 10),
               const Text(
                 'Format kolom CSV:',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 15.5,
+=======
+                  fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
                 ),
@@ -271,7 +283,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
               const SizedBox(height: 4),
               const SelectableText(
                 _kalenderCsvTemplate,
+<<<<<<< HEAD
                 style: TextStyle(fontSize: 14.5, color: AppColors.text),
+=======
+                style: TextStyle(fontSize: 13, color: AppColors.text),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -284,7 +300,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                     icon: const Icon(Icons.download_outlined, size: 16),
                     label: const Text(
                       'Download Template',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 14.5),
+=======
+                      style: TextStyle(fontSize: 13),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -308,7 +328,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                     icon: const Icon(Icons.copy_outlined, size: 16),
                     label: const Text(
                       'Salin Template',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 14.5),
+=======
+                      style: TextStyle(fontSize: 13),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     ),
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -427,7 +451,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
           const Text(
             'Kalender',
             style: TextStyle(
+<<<<<<< HEAD
               fontSize: 22,
+=======
+              fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
@@ -477,7 +505,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
         title: Text(
           'Agenda • ${formatTanggal(day)}',
           style: const TextStyle(
+<<<<<<< HEAD
             fontSize: 19.5,
+=======
+            fontSize: 18,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -492,7 +524,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                 Text(
                   items[i].title,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 17,
+=======
+                    fontSize: 15.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -501,7 +537,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                 Text(
                   formatAgendaMeta(items[i]),
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     color: AppColors.secondaryText,
                   ),
                 ),
@@ -509,7 +549,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                   const SizedBox(height: 6),
                   Text(
                     items[i].description,
+<<<<<<< HEAD
                     style: const TextStyle(fontSize: 15.5, color: AppColors.text),
+=======
+                    style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   ),
                 ],
               ],
@@ -640,7 +684,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                             child: const Text(
                               'Agenda',
                               style: TextStyle(
+<<<<<<< HEAD
                                 fontSize: 19,
+=======
+                                fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.text,
                               ),
@@ -680,7 +728,11 @@ class _KalenderScreenState extends State<KalenderScreen> {
                               child: Text(
                                 'Agenda',
                                 style: TextStyle(
+<<<<<<< HEAD
                                   fontSize: 19,
+=======
+                                  fontSize: 17,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.text,
                                 ),

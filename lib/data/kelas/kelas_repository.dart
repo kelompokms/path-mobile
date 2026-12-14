@@ -257,6 +257,7 @@ class KelasRepository {
         return (null, null);
       }
 
+<<<<<<< HEAD
       if (response.statusCode == 404 || response.statusCode == 405) {
         if (nama != null && nama.trim().isNotEmpty) {
           final fallback = await updateKelas(
@@ -281,6 +282,31 @@ class KelasRepository {
         }
         // Backend does not implement banner endpoint yet; allow local persistence.
         return (null, null);
+=======
+      if ((response.statusCode == 404 || response.statusCode == 405) &&
+          nama != null &&
+          nama.trim().isNotEmpty) {
+        final fallback = await updateKelas(
+          kodeKelas,
+          UpdateKelasRequest(
+            nama: nama.trim(),
+            deskripsi: (deskripsi ?? '').trim(),
+            banner: banner,
+          ),
+        );
+        if (fallback.$2 == null) {
+          final updated = fallback.$1;
+          return (
+            updated == null
+                ? null
+                : (updated.banner.isNotEmpty
+                      ? updated
+                      : updated.copyWith(banner: banner)),
+            null,
+          );
+        }
+        return fallback;
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
       }
 
       return (

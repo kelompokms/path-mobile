@@ -295,7 +295,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
               const Text(
                 'Ubah Banner Kelas',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 21,
+=======
+                  fontSize: 19,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -306,7 +310,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
+<<<<<<< HEAD
                   fontSize: 15.5,
+=======
+                  fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -342,7 +350,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                               child: Text(
                                 activePreset?.label ?? 'Banner Gambar Kustom',
                                 style: const TextStyle(
+<<<<<<< HEAD
                                   fontSize: 15.5,
+=======
+                                  fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
@@ -386,7 +398,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                         Text(
                           _error!,
                           style: const TextStyle(
+<<<<<<< HEAD
                             fontSize: 14.5,
+=======
+                            fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                             color: AppColors.error,
                           ),
                         ),
@@ -395,7 +411,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                       const Text(
                         'Pilih Banner Bawaan',
                         style: TextStyle(
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w600,
                           color: AppColors.text,
                         ),
@@ -462,12 +482,15 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.end,
                                               children: [
+<<<<<<< HEAD
                                                 Icon(
                                                   preset.icon,
                                                   size: 16,
                                                   color: Colors.white,
                                                 ),
                                                 const SizedBox(width: 6),
+=======
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                                 Expanded(
                                                   child: Text(
                                                     preset.label,
@@ -475,7 +498,11 @@ class _ClassBannerPickerDialogState extends State<_ClassBannerPickerDialog> {
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                     style: const TextStyle(
+<<<<<<< HEAD
                                                       fontSize: 14.5,
+=======
+                                                      fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                                       fontWeight:
                                                           FontWeight.w600,
                                                       color: Colors.white,

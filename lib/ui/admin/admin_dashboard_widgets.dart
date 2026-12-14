@@ -71,7 +71,11 @@ class StatSummaryCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
+<<<<<<< HEAD
                   fontSize: 15.5,
+=======
+                  fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w500,
                   color: AppColors.text,
                 ),
@@ -83,7 +87,11 @@ class StatSummaryCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
+<<<<<<< HEAD
               fontSize: 22,
+=======
+              fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               fontWeight: FontWeight.w700,
               color: AppColors.text,
             ),
@@ -111,7 +119,11 @@ class PillBadge extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
+<<<<<<< HEAD
           fontSize: 13.5,
+=======
+          fontSize: 12,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
@@ -159,7 +171,11 @@ class RoleFilterChip extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
+<<<<<<< HEAD
                   fontSize: 14.5,
+=======
+                  fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
@@ -211,7 +227,11 @@ class AiUsageRow extends StatelessWidget {
                 Text(
                   '${item.nama} ($roleLabel)',
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 16,
+=======
+                    fontSize: 15,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
                   ),
@@ -220,7 +240,11 @@ class AiUsageRow extends StatelessWidget {
                 Text(
                   item.detail,
                   style: const TextStyle(
+<<<<<<< HEAD
                     fontSize: 14.5,
+=======
+                    fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                     color: AppColors.secondaryText,
                   ),
                 ),

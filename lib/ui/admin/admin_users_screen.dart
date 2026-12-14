@@ -214,7 +214,11 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                             const Text(
                               'Daftar Guru dan Murid',
                               style: TextStyle(
+<<<<<<< HEAD
                                 fontSize: 22,
+=======
+                                fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.text,
                               ),

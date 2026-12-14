@@ -89,6 +89,10 @@ Future<ClassItem?> changeKelasBannerWithDialog(
     kodeKelas: classData.code,
     currentBanner: classData.banner,
     baseUrl: controller?.baseUrl,
+<<<<<<< HEAD
+=======
+    onUploadImage: controller?.uploadPostinganFiles,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
   );
   if (selectedBanner == null) return null;
 

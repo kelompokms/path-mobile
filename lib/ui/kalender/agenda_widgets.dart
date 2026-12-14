@@ -60,7 +60,11 @@ class AgendaRow extends StatelessWidget {
                         '${date.day}',
                         style: const TextStyle(
                           color: Colors.white,
+<<<<<<< HEAD
                           fontSize: 15.5,
+=======
+                          fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -68,7 +72,11 @@ class AgendaRow extends StatelessWidget {
                   : Text(
                       '${date.day}',
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 17.5,
+=======
+                        fontSize: 16,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
                       ),
@@ -164,7 +172,11 @@ class AgendaCard extends StatelessWidget {
         title: Text(
           item.title,
           style: const TextStyle(
+<<<<<<< HEAD
             fontSize: 19.5,
+=======
+            fontSize: 18,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
             fontWeight: FontWeight.w700,
             color: AppColors.text,
           ),
@@ -177,7 +189,11 @@ class AgendaCard extends StatelessWidget {
               Text(
                 formatAgendaMeta(item),
                 style: const TextStyle(
+<<<<<<< HEAD
                   fontSize: 14.5,
+=======
+                  fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -185,7 +201,11 @@ class AgendaCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   item.description,
+<<<<<<< HEAD
                   style: const TextStyle(fontSize: 15.5, color: AppColors.text),
+=======
+                  style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                 ),
               ],
             ],
@@ -254,7 +274,11 @@ class AgendaCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
+<<<<<<< HEAD
                                 fontSize: 14.5,
+=======
+                                fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.text,
                               ),
@@ -262,7 +286,11 @@ class AgendaCard extends StatelessWidget {
                             Text(
                               item.time,
                               style: const TextStyle(
+<<<<<<< HEAD
                                 fontSize: 13.5,
+=======
+                                fontSize: 12,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                 color: AppColors.secondaryText,
                               ),
                             ),
@@ -323,7 +351,11 @@ class AgendaCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 15.5,
+=======
+                      fontSize: 14,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w600,
                       color: AppColors.text,
                     ),
@@ -335,7 +367,11 @@ class AgendaCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+<<<<<<< HEAD
                         fontSize: 14,
+=======
+                        fontSize: 12.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                         color: AppColors.secondaryText,
                       ),
                     ),

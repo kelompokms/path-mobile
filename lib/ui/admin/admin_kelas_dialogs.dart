@@ -99,7 +99,11 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
               const Text(
                 'Tambah Kelas',
                 style: TextStyle(
+<<<<<<< HEAD
                   fontSize: 22,
+=======
+                  fontSize: 20,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
                 ),
@@ -272,7 +276,11 @@ class _AdminCreateKelasDialogState extends State<AdminCreateKelasDialog> {
               const SizedBox(height: 8),
               const Text(
                 'Jika guru pengampu belum dipilih sekarang, pengampu tetap dapat diubah nanti dari menu kelas.',
+<<<<<<< HEAD
                 style: TextStyle(fontSize: 14.5, color: AppColors.secondaryText),
+=======
+                style: TextStyle(fontSize: 13, color: AppColors.secondaryText),
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
               ),
               const SizedBox(height: 12),
               SizedBox(
@@ -353,7 +361,11 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   Text(
                     'Ubah Pengampu • ${widget.kelas.nama}',
                     style: const TextStyle(
+<<<<<<< HEAD
                       fontSize: 19.5,
+=======
+                      fontSize: 18,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       fontWeight: FontWeight.w700,
                       color: AppColors.text,
                     ),
@@ -362,7 +374,11 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                   const Text(
                     'Pilih guru pengampu utama untuk kelas ini:',
                     style: TextStyle(
+<<<<<<< HEAD
                       fontSize: 14.5,
+=======
+                      fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                       color: AppColors.secondaryText,
                     ),
                   ),
@@ -400,7 +416,11 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                     widget.controller.usersError ??
                                         'Belum ada pengguna ber-role Guru.',
                                     style: const TextStyle(
+<<<<<<< HEAD
                                       fontSize: 14.5,
+=======
+                                      fontSize: 13.5,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                       color: AppColors.secondaryText,
                                     ),
                                   ),
@@ -423,7 +443,11 @@ class _PilihPengampuDialogState extends State<PilihPengampuDialog> {
                                         ? Text(
                                             guru.email,
                                             style: const TextStyle(
+<<<<<<< HEAD
                                               fontSize: 14.5,
+=======
+                                              fontSize: 13,
+>>>>>>> 9128f95055b4c03999a99dfdeefe41c9f1fd4fbe
                                             ),
                                           )
                                         : null,
