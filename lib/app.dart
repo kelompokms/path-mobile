@@ -1,4 +1,3 @@
-import 'features/home/beranda/beranda_page.dart';
 import 'package:flutter/material.dart';
 import 'features/auth/welcome/welcome_page.dart';
 

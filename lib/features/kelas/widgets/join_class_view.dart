@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import 'package:flutter/services.dart';
 import '../../../core/data/class_store.dart';
-import '../../../core/theme/app_button_styles.dart';
 
 class JoinClassView extends StatefulWidget {
   final VoidCallback onCancel;

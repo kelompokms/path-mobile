@@ -398,7 +398,7 @@ Future<void> _pumpRouter(WidgetTester tester, GoRouter router) async {
 
 void main() {
   group('Admin shell, 5-tab navigation with Profil, and role isolation', () {
-    testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop and hides logout buttons', (
+    testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop and supports logout on ProfilScreen', (
       tester,
     ) async {
       final today = DateTime.now();
@@ -449,14 +449,15 @@ void main() {
       expect(find.byType(KalenderScreen), findsOneWidget);
       expect(find.byKey(const Key('admin_add_agenda_button')), findsOneWidget);
 
-      // Bottom navbar Profil tab opens ProfilScreen without logout button for Admin
+      // Bottom navbar Profil tab opens ProfilScreen with logout button for Admin
       await tester.tap(find.text('Profil').last);
       await tester.pumpAndSettle();
       expect(find.byType(ProfilScreen), findsOneWidget);
       expect(find.text('admin@example.com'), findsOneWidget);
-      expect(find.text('Keluar'), findsNothing);
+      expect(find.widgetWithText(ElevatedButton, 'Bantuan'), findsOneWidget);
+      expect(find.widgetWithText(ElevatedButton, 'Keluar'), findsOneWidget);
 
-      // Desktop layout switches to 5-destination NavigationRail without logout button
+      // Desktop layout switches to 5-destination NavigationRail without navbar logout button
       tester.view.physicalSize = const Size(1200, 800);
       await tester.pumpAndSettle();
       final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
@@ -465,6 +466,20 @@ void main() {
         find.byKey(const Key('admin_navbar_logout_button')),
         findsNothing,
       );
+
+      // Admin logout on ProfilScreen clears session and redirects to /login
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Keluar'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Apakah Anda yakin ingin keluar dari akun?'),
+        findsOneWidget,
+      );
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
+      await tester.pumpAndSettle();
+
+      expect(client.isAuthenticated, isFalse);
+      expect(client.isAdmin, isFalse);
+      expect(router.routeInformationProvider.value.uri.path, '/login');
     });
 
     testWidgets('admin cannot enter /pengajar and non-admin cannot enter /admin/pengguna', (

@@ -587,7 +587,7 @@ class _JoinClassFormState extends State<JoinClassForm> {
               ),
             ],
           ),
-        ),
+        );
       },
     );
   }
