@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
@@ -35,7 +36,33 @@ class PengajarTugasDetailScreen extends StatefulWidget {
       _PengajarTugasDetailScreenState();
 }
 
-class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> {
+class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> with ClassUpdates<PengajarTugasDetailScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.classData.code;
+
+  @override
+  Future<void> refreshClass() async {
+    final current = widget.tugas;
+    if (current.id == null) return;
+    final (rows, error) = await widget.controller!.getListTugas(classCode);
+    if (!mounted || rows == null || error != null || ModalRoute.isCurrentOf(context) == false) return;
+    final row = rows.where((post) => post.id == current.id).firstOrNull;
+    if (row == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Postingan sudah tidak tersedia')),
+      );
+      Navigator.of(context).maybePop();
+      return;
+    }
+    setState(() {
+      current.title = row.judul;
+      current.description = row.deskripsi;
+      current.lampiran = row.lampiranItems;
+      current.dueDate = row.tenggatWaktu;
+      current.acceptSubmissions = row.menerimaKiriman;
+    });
+  }
+
   Future<void> _handleEdit() async {
     final onEdited = widget.onEdited;
     if (onEdited == null) return;

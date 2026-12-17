@@ -27,16 +27,16 @@ class OAuthButtons extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Divider(
-                color: AppColors.secondaryText.withValues(alpha: 0.35),
+        LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              Expanded(
+                child: Divider(
+                  color: AppColors.secondaryText.withValues(alpha: 0.35),
+                ),
               ),
-            ),
-            Flexible(
-              flex: 2,
-              child: Padding(
+              Container(
+                constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.85),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
                   dividerText,
@@ -47,13 +47,13 @@ class OAuthButtons extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Divider(
-                color: AppColors.secondaryText.withValues(alpha: 0.35),
+              Expanded(
+                child: Divider(
+                  color: AppColors.secondaryText.withValues(alpha: 0.35),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         _OAuthProviderButton(
           label: OAuthProvider.google.label,

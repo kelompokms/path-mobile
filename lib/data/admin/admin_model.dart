@@ -196,6 +196,7 @@ class AdminKelasModel {
 
 /// Token budget & free-tier quota telemetry returned by `GET /ai/ops/usage`.
 class AdminAiOpsUsageModel {
+  final double? remainingPercent;
   final int budgetLimit;
   final int budgetUsed;
   final int budgetRemaining;
@@ -205,6 +206,7 @@ class AdminAiOpsUsageModel {
   final int freeRemaining;
 
   const AdminAiOpsUsageModel({
+    this.remainingPercent,
     this.budgetLimit = 0,
     this.budgetUsed = 0,
     this.budgetRemaining = 0,
@@ -213,6 +215,14 @@ class AdminAiOpsUsageModel {
     this.freeLimit = 0,
     this.freeRemaining = 0,
   });
+
+  String get remainingLabel {
+    final percent = remainingPercent;
+    if (percent == null) return '—';
+    if (percent > 0 && percent < 1) return '<1%';
+    if (percent > 99 && percent < 100) return '>99%';
+    return '${percent.round()}%';
+  }
 
   factory AdminAiOpsUsageModel.fromJson(Map<String, dynamic> json) {
     final budget = json['budget'] is Map<String, dynamic>
@@ -223,6 +233,7 @@ class AdminAiOpsUsageModel {
         : const <String, dynamic>{};
 
     return AdminAiOpsUsageModel(
+      remainingPercent: (json['remaining_percent'] as num?)?.toDouble(),
       budgetLimit: (budget['limit'] as num?)?.toInt() ?? 0,
       budgetUsed: (budget['used'] as num?)?.toInt() ?? 0,
       budgetRemaining: (budget['remaining'] as num?)?.toInt() ?? 0,

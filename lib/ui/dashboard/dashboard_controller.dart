@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:path_mobile/data/admin/admin_model.dart';
 import 'package:path_mobile/data/kalender/kalender_model.dart';
 import 'package:path_mobile/data/kalender/kalender_repository.dart';
 import 'package:path_mobile/data/kelas/kelas_model.dart' as km;
@@ -30,6 +31,7 @@ class DashboardController extends ChangeNotifier {
   final KelasController? kelasController;
   final PengajarController? pengajarController;
   final KalenderRepository? kalenderRepository;
+  final Future<(AdminAiOpsUsageModel?, String?)> Function()? loadAiUsage;
   final bool isGuruRole;
   final DateTime Function() _nowProvider;
 
@@ -37,6 +39,7 @@ class DashboardController extends ChangeNotifier {
     this.kelasController,
     this.pengajarController,
     this.kalenderRepository,
+    this.loadAiUsage,
     this.isGuruRole = false,
     DateTime Function()? nowProvider,
   }) : _nowProvider = nowProvider ?? nowGmt7 {
@@ -47,6 +50,8 @@ class DashboardController extends ChangeNotifier {
   bool _disposed = false;
   bool _isLoadingSummary = false;
   int _loadSeq = 0;
+  String? _aiRemaining;
+  String? get aiRemaining => _aiRemaining;
 
   int _totalGuruStudents = 0;
   int _totalGuruSubmissions = 0;
@@ -115,9 +120,15 @@ class DashboardController extends ChangeNotifier {
   bool get showMuridInitialLoader =>
       _isLoadingSummary && enrolledItems.isEmpty && _muridTasks.isEmpty;
 
+  Future<void> refreshTasks() async {
+    if (_disposed || _isLoadingSummary) return;
+    await _loadClassData(_loadSeq);
+  }
+
   Future<void> refreshSummary() async {
     if (_disposed) return;
     final seq = ++_loadSeq;
+    _loadAiRemaining(seq);
     _isLoadingSummary = true;
     _safeNotify();
 
@@ -128,6 +139,15 @@ class DashboardController extends ChangeNotifier {
 
     if (_disposed || seq != _loadSeq) return;
     _isLoadingSummary = false;
+    _safeNotify();
+  }
+
+  Future<void> _loadAiRemaining(int seq) async {
+    final load = loadAiUsage;
+    if (load == null) return;
+    final (usage, _) = await load();
+    if (_disposed || seq != _loadSeq) return;
+    _aiRemaining = usage?.remainingLabel ?? '—';
     _safeNotify();
   }
 

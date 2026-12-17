@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:path_mobile/data/kalender/kalender_repository.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
 import 'package:path_mobile/ui/dashboard/dashboard_controller.dart';
@@ -46,7 +47,66 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen>
+    with ClassUpdates<DashboardScreen> {
+  @override
+  String get classCode => '';
+
+  @override
+  String get eventsPath => '/dashboard/events';
+
+  @override
+  Duration get refreshDelay => const Duration(seconds: 2);
+
+  @override
+  bool get refreshBlocked => _controller.isLoadingSummary;
+
+  @override
+  Future<void> refreshClass() async {
+    final ctrl = _controller;
+    final previousTasks = {for (final t in ctrl.muridTasks) t.post.id: t};
+    final previousCounts = {
+      for (final t in ctrl.guruSubmissions) t.post.id: t.submissionCount,
+    };
+    await ctrl.refreshTasks();
+    if (!mounted ||
+        ctrl != _controller ||
+        ModalRoute.isCurrentOf(context) == false) {
+      return;
+    }
+    for (final task in ctrl.muridTasks) {
+      final previous = previousTasks[task.post.id];
+      if (previous == null &&
+          !task.submitted &&
+          previousTasks.values.every((t) => !t.post.dibuat.isAfter(task.post.dibuat))) {
+        _notify('Tugas baru · ${task.post.judul}', () => _openTask(task));
+        return;
+      }
+      if (previous != null && task.nilai != null && previous.nilai != task.nilai) {
+        _notify('Nilai diperbarui · ${task.post.judul}', () => _openTask(task));
+        return;
+      }
+    }
+    for (final item in ctrl.guruSubmissions) {
+      final count = previousCounts[item.post.id];
+      if (count != null && item.submissionCount > count) {
+        _notify('Kiriman baru · ${item.post.judul}', () => _openSubmissions(item));
+        return;
+      }
+    }
+  }
+
+  void _notify(String message, VoidCallback open) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(message),
+        action: SnackBarAction(label: 'Buka', onPressed: () {
+          if (mounted && ModalRoute.isCurrentOf(context) == true) open();
+        }),
+      ));
+  }
+
   DashboardController? _ownedController;
 
   DashboardController get _controller =>
@@ -127,7 +187,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  Future<void> _openStudentDetail(ClassItem item, {int initialTab = 0}) async {
+  Future<void> _openTask(MuridTaskSummary task) async {
+    final item = task.classItem;
+    await openPage(
+      context,
+      breadcrumb: ['Beranda', item.title, task.post.judul],
+      page: TugasDetailScreen(
+        kodeKelas: item.code,
+        tugas: TugasData.fromModel(task.post, author: item.teacher),
+        controller: _controller.kelasController,
+      ),
+      routeName: 'tugas-${task.post.id}',
+    );
+    if (mounted) _controller.refreshSummary();
+  }
+
+  Future<void> _openSubmissions(GuruSubmissionSummary item) async {
+    await openPage(
+      context,
+      breadcrumb: ['Beranda', item.classItem.title, item.post.judul],
+      page: PengumpulanPenilaianScreen(
+        classData: item.classItem,
+        postinganId: item.post.id,
+        tugasTitle: item.post.judul,
+        controller: _controller.pengajarController,
+      ),
+      routeName: 'pengumpulan-penilaian',
+    );
+    if (mounted) _controller.refreshSummary();
+  }
+
+  Future<void> _openStudentDetail(ClassItem item) async {
     await openPage(
       context,
       breadcrumb: ['Beranda', item.title],
@@ -135,7 +225,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         classData: item,
         breadcrumb: ['Beranda', item.title],
         controller: _controller.kelasController,
-        initialTab: initialTab,
       ),
     );
     if (mounted) {
@@ -246,6 +335,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
           subtitle:
               'Statistik partisipasi kelas, progres pengumpulan tugas, dan agenda sekolah',
         ),
+        if (ctrl.aiRemaining != null) ...[
+          const SizedBox(height: 12),
+          DashboardStatCard(
+            title: 'Sisa Kuota AI Saya',
+            value: ctrl.aiRemaining!,
+            subtitle: 'Model berbayar · Harian',
+            icon: Icons.auto_awesome_outlined,
+            accentColor: AppColors.color1,
+          ),
+        ],
         const SizedBox(height: 12),
         if (ctrl.showGuruInitialLoader)
           const Padding(
@@ -303,22 +402,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               progress: item.completionRate,
               progressColor: guruProgressColor(item.completionRate),
               icon: Icons.assignment_turned_in_outlined,
-              onTap: () async {
-                await openPage(
-                  context,
-                  breadcrumb: ['Beranda', item.classItem.title, item.post.judul],
-                  page: PengumpulanPenilaianScreen(
-                    classData: item.classItem,
-                    postinganId: item.post.id,
-                    tugasTitle: item.post.judul,
-                    controller: ctrl.pengajarController,
-                  ),
-                  routeName: 'pengumpulan-penilaian',
-                );
-                if (mounted) {
-                  ctrl.refreshSummary();
-                }
-              },
+              onTap: () => _openSubmissions(item),
             ),
         if (ctrl.hasKalender) ...[
           const SizedBox(height: 20),
@@ -411,6 +495,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
           subtitle:
               'Pantau tugas yang belum dikumpulkan, jadwal agenda sekolah, dan akses cepat ke kelas Anda',
         ),
+        if (ctrl.aiRemaining != null) ...[
+          const SizedBox(height: 12),
+          DashboardStatCard(
+            title: 'Sisa Kuota AI Saya',
+            value: ctrl.aiRemaining!,
+            subtitle: 'Model berbayar · Harian',
+            icon: Icons.auto_awesome_outlined,
+            accentColor: AppColors.color1,
+          ),
+        ],
         const SizedBox(height: 12),
         if (ctrl.showMuridInitialLoader)
           const Padding(
@@ -446,7 +540,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ? AppColors.color1
                   : (task.submitted ? AppColors.success : AppColors.error),
               icon: Icons.assignment_outlined,
-              onTap: () => _openStudentDetail(task.classItem, initialTab: 1),
+              onTap: () => _openTask(task),
             ),
         if (ctrl.hasKalender) ...[
           const SizedBox(height: 20),
@@ -487,7 +581,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             items: enrolledItems,
             width: width,
             baseUrl: ctrl.kelasController?.baseUrl,
-            onTapItem: (item) => _openStudentDetail(item),
+            onTapItem: _openStudentDetail,
           ),
       ],
     );

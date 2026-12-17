@@ -398,7 +398,7 @@ Future<void> _pumpRouter(WidgetTester tester, GoRouter router) async {
 
 void main() {
   group('Admin shell, 5-tab navigation with Profil, and role isolation', () {
-    testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop and hides logout buttons', (
+    testWidgets('admin navbar shows 5 tabs including Profil on mobile & desktop with logout in Profil', (
       tester,
     ) async {
       final today = DateTime.now();
@@ -449,12 +449,15 @@ void main() {
       expect(find.byType(KalenderScreen), findsOneWidget);
       expect(find.byKey(const Key('admin_add_agenda_button')), findsOneWidget);
 
-      // Bottom navbar Profil tab opens ProfilScreen without logout button for Admin
+      await tester.tap(find.text('Kelas').last);
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, '/kelas');
       await tester.tap(find.text('Profil').last);
       await tester.pumpAndSettle();
       expect(find.byType(ProfilScreen), findsOneWidget);
       expect(find.text('admin@example.com'), findsOneWidget);
-      expect(find.text('Keluar'), findsNothing);
+      expect(router.routeInformationProvider.value.uri.path, '/profil');
+      expect(find.text('Keluar'), findsOneWidget);
 
       // Desktop layout switches to 5-destination NavigationRail without logout button
       tester.view.physicalSize = const Size(1200, 800);
@@ -550,6 +553,16 @@ void main() {
       expect(find.text('Total Pakai AI (Semua)'), findsOneWidget);
       expect(find.text('Total Event'), findsOneWidget);
       expect(find.text('1 Event'), findsOneWidget);
+
+      tester.view.physicalSize = const Size(1440, 900);
+      await tester.pumpAndSettle();
+      final cards = find.byType(StatSummaryCard);
+      final heights = {
+        for (var i = 0; i < 4; i++) tester.getSize(cards.at(i)).height,
+      };
+      expect(heights, hasLength(1));
+      tester.view.physicalSize = const Size(320, 640);
+      await tester.pumpAndSettle();
 
       // Verify both real users appear with randomized AI usage and real class details
       expect(find.text('Eko Kusnandar (Guru)'), findsOneWidget);
@@ -992,6 +1005,9 @@ void main() {
 
       expect(find.text('2 kelas berhasil dibuat dari CSV'), findsOneWidget);
       expect(find.text('XI AKL 1'), findsOneWidget);
+      // The success snackbar covers the list's drag target on narrow screens.
+      await tester.pump(tester.widget<SnackBar>(find.byType(SnackBar)).duration);
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.text('X AKL 1'),
         200,

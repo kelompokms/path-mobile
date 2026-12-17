@@ -97,7 +97,7 @@ class _OAuthCallbackScreenState extends State<OAuthCallbackScreen> {
                       children: [
                         CircularProgressIndicator(),
                         Text(
-                          'Menyelesaikan login OAuth...',
+                          'Menyelesaikan proses masuk...',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: AppColors.text),
                         ),
@@ -124,7 +124,7 @@ class _OAuthCallbackScreenState extends State<OAuthCallbackScreen> {
                           width: isWide ? 240 : double.infinity,
                           child: ElevatedButton(
                             onPressed: () => context.go('/login'),
-                            child: const Text('Kembali ke Login'),
+                            child: const Text('Kembali ke halaman masuk'),
                           ),
                         ),
                       ],

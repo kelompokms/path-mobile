@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_mobile/data/pengajar/pengajar_model.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
@@ -41,7 +42,40 @@ class PengumpulanPenilaianScreen extends StatefulWidget {
 }
 
 class _PengumpulanPenilaianScreenState
-    extends State<PengumpulanPenilaianScreen> {
+    extends State<PengumpulanPenilaianScreen> with ClassUpdates<PengumpulanPenilaianScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.classData.code;
+
+  @override
+  int? get watchedTask => _postinganId;
+
+  @override
+  bool get refreshBlocked => _isLoading || _isSaving || _checkingAi || _isTogglingAccept;
+
+  @override
+  Future<void> refreshClass() async {
+    if (!_canFetch || _isLoading || _isSaving) return;
+    final (rows, error) = await widget.controller!.listPengumpulanTugas(
+      classCode, _postinganId!,
+    );
+    if (!mounted || refreshBlocked || error != null || rows == null) return;
+    final dirty = {
+      for (final item in _items)
+        if (_controllerFor(item).text != (item.score?.toString() ?? ''))
+          item.keyId,
+    };
+    setState(() {
+      _items = _mergeFromApi(rows, _studentMembers);
+      _tugas.pengumpulan..clear()..addAll(_items);
+      for (final item in _items) {
+        if (dirty.contains(item.keyId)) continue;
+        final field = _controllerFor(item);
+        final value = item.score?.toString() ?? '';
+        if (field.text != value) field.text = value;
+      }
+    });
+  }
+
   static const _statuses = PengumpulanStatus.all;
   static const _filters = PengumpulanStatus.filters;
 

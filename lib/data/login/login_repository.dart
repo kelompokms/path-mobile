@@ -90,7 +90,7 @@ class LoginRepository {
       if (!launched) {
         _pendingOAuthState = null;
         clearPersistedOAuthState();
-        return 'Gagal membuka halaman login ${provider.label}.';
+        return 'Gagal membuka halaman masuk ${provider.label}.';
       }
       return null;
     } catch (e) {
@@ -117,7 +117,7 @@ class LoginRepository {
     if (expectedState == null ||
         expectedState.isEmpty ||
         !_constantTimeEquals(returnedState, expectedState)) {
-      return 'State OAuth tidak valid atau sesi login telah kedaluwarsa. Silakan coba login ulang.';
+      return 'Sesi masuk tidak valid atau sudah berakhir. Silakan masuk kembali.';
     }
 
     final oauthError =
@@ -138,15 +138,15 @@ class LoginRepository {
 
   String _mapOAuthError(String code) {
     return switch (code) {
-      'access_denied' => 'Login OAuth dibatalkan.',
+      'access_denied' => 'Proses masuk dibatalkan.',
       'email_unverified' =>
         'Email akun OAuth belum terverifikasi atau tidak tersedia.',
       'account_inactive' => 'Akun Anda tidak aktif. Silakan hubungi admin.',
-      'token_exchange_failed' => 'Gagal memverifikasi kode OAuth ke provider.',
-      'userinfo_failed' => 'Gagal mengambil profil akun dari provider OAuth.',
+      'token_exchange_failed' => 'Gagal memverifikasi kode OAuth ke penyedia layanan.',
+      'userinfo_failed' => 'Gagal mengambil profil akun dari penyedia OAuth.',
       'account_error' => 'Gagal memproses akun OAuth di server.',
       'token_creation_failed' => 'Gagal membuat token autentikasi.',
-      _ => 'Login OAuth gagal ($code).',
+      _ => 'Gagal masuk melalui OAuth ($code).',
     };
   }
 
@@ -164,20 +164,20 @@ class LoginRepository {
           .timeout(const Duration(seconds: 10));
 
       if (response.statusCode != 200) {
-        return extractApiErrorMessage(response.body, 'Login failed');
+        return extractApiErrorMessage(response.body, 'Gagal masuk');
       }
 
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final authRes = AuthSuccessResponse.fromJson(data);
       if (authRes.token.isEmpty) {
-        return 'Token not found';
+        return 'Token tidak ditemukan';
       }
       _client.setToken(authRes.token);
       return null;
     } on TimeoutException {
-      return 'Request timed out. Please try again.';
+      return 'Waktu permintaan habis. Silakan coba lagi.';
     } catch (e) {
-      return 'Network error: $e';
+      return 'Gangguan jaringan: $e';
     }
   }
 }

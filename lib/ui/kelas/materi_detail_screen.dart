@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
@@ -15,6 +16,7 @@ class MateriDetailScreen extends StatefulWidget {
   final String? baseUrl;
   final KelasController? controller;
   final String jenjang;
+  final String kodeKelas;
 
   const MateriDetailScreen({
     super.key,
@@ -22,13 +24,36 @@ class MateriDetailScreen extends StatefulWidget {
     this.baseUrl,
     this.controller,
     this.jenjang = '',
+    this.kodeKelas = '',
   });
 
   @override
   State<MateriDetailScreen> createState() => _MateriDetailScreenState();
 }
 
-class _MateriDetailScreenState extends State<MateriDetailScreen> {
+class _MateriDetailScreenState extends State<MateriDetailScreen> with ClassUpdates<MateriDetailScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.kodeKelas;
+
+  late MateriData _materi = widget.materi;
+
+  @override
+  Future<void> refreshClass() async {
+    final current = _materi;
+    if (current.id == null) return;
+    final (rows, error) = await widget.controller!.getListMateri(classCode);
+    if (!mounted || rows == null || error != null || ModalRoute.isCurrentOf(context) == false) return;
+    final row = rows.where((post) => post.id == current.id).firstOrNull;
+    if (row == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Postingan sudah tidak tersedia')),
+      );
+      Navigator.of(context).maybePop();
+      return;
+    }
+    setState(() => _materi = MateriData.fromModel(row, author: current.author));
+  }
+
   static const _baseModes = ['Tabel', 'Diagram', 'Ilustrasi'];
   static const _modes = ['Tabel', 'Diagram', 'Ilustrasi', 'Kombinasi'];
   static const _maxHistoryMessages = 20;
@@ -52,7 +77,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
   List<String> get _summarizableDocumentPaths {
     const supportedExts = {'pdf', 'docx', 'txt', 'csv'};
     return [
-      for (final item in widget.materi.lampiran)
+      for (final item in _materi.lampiran)
         if (!item.isLink &&
             item.targetUrl != null &&
             supportedExts.contains(
@@ -116,8 +141,8 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
     final userMessage = (customPrompt != null && customPrompt.trim().isNotEmpty)
         ? customPrompt.trim()
         : (docPaths.isNotEmpty
-              ? 'Ringkas dokumen materi "${widget.materi.title}"'
-              : 'Ringkas materi "${widget.materi.title}"');
+              ? 'Ringkas dokumen materi "${_materi.title}"'
+              : 'Ringkas materi "${_materi.title}"');
 
     setState(() {
       _loadingAi = true;
@@ -137,13 +162,13 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
 
     if (docPaths.isEmpty) {
       final isiMateri = [
-        widget.materi.title.trim(),
-        widget.materi.description.trim(),
+        _materi.title.trim(),
+        _materi.description.trim(),
       ].where((s) => s.isNotEmpty).join('\n\n');
       final (jawaban, err) = await ctrl.chatAi(
         pesan: customPrompt?.trim().isNotEmpty == true
             ? customPrompt!.trim()
-            : 'Ringkas materi "${widget.materi.title}" beserta poin-poin pentingnya secara lengkap.',
+            : 'Ringkas materi "${_materi.title}" beserta poin-poin pentingnya secara lengkap.',
         isiMateri: isiMateri,
         jenjang: widget.jenjang,
         gunakanModelGratis: _effectiveFreeModel,
@@ -180,8 +205,8 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
 
     final (res, err) = await ctrl.ringkasDokumenAi(
       lampiranPaths: docPaths,
-      judul: widget.materi.title.trim(),
-      deskripsiMateri: widget.materi.description.trim(),
+      judul: _materi.title.trim(),
+      deskripsiMateri: _materi.description.trim(),
       fokus: customPrompt?.trim() ?? '',
       jenjang: widget.jenjang,
       diagram: _selectedModes.contains('Diagram'),
@@ -245,7 +270,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
     final q = typed.isNotEmpty
         ? typed
         : (useVisualExplain
-              ? 'Jelaskan materi "${widget.materi.title}" menggunakan ${active.join(', ')}'
+              ? 'Jelaskan materi "${_materi.title}" menggunakan ${active.join(', ')}'
               : '');
     if (q.isEmpty || _loadingAi) return;
     FocusScope.of(context).unfocus();
@@ -291,18 +316,18 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
     _scrollToBottom();
 
     final isiMateri = [
-      widget.materi.title.trim(),
-      widget.materi.description.trim(),
+      _materi.title.trim(),
+      _materi.description.trim(),
     ].where((s) => s.isNotEmpty).join('\n\n');
     final lampiranPaths = [
-      for (final item in widget.materi.lampiran)
+      for (final item in _materi.lampiran)
         if (!item.isLink && item.targetUrl != null) item.targetUrl!,
     ];
 
     if (useVisualExplain) {
       final (res, err) = await ctrl.explainMateriAi(
         pertanyaan: q,
-        deskripsiMateri: widget.materi.description.trim(),
+        deskripsiMateri: _materi.description.trim(),
         isiMateri: isiMateri,
         lampiranPaths: lampiranPaths,
         jenjang: widget.jenjang,
@@ -433,7 +458,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final materi = widget.materi;
+    final materi = _materi;
 
     return LayoutBuilder(
       builder: (context, constraints) {

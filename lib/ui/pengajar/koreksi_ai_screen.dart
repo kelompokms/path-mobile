@@ -49,6 +49,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
   String? _keyFileName;
   Uint8List? _keyFileBytes;
   bool _pickingFile = false;
+  int _pickRequest = 0;
   bool _grading = false;
   Set<String> _selected = {};
   Map<String, int>? _aiScores;
@@ -98,10 +99,10 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
 
   Future<void> _pickKeyFile() async {
     if (_pickingFile) return;
-    setState(() => _pickingFile = true);
+    final request = ++_pickRequest;
     try {
       final picked = await (widget.onPickKeyFile ?? _defaultPickKeyFile)();
-      if (picked == null || !mounted) return;
+      if (picked == null || !mounted || request != _pickRequest) return;
 
       final fileName = picked.name.trim();
       final ext = extractLampiranExtension(fileName);
@@ -118,6 +119,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
         return;
       }
 
+      setState(() => _pickingFile = true);
       final bytes = await picked.readBytes();
       if (!mounted) return;
       if (bytes.isEmpty) {
@@ -134,9 +136,11 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
         _keyFileBytes = bytes;
       });
     } catch (e) {
-      _showSnack('Gagal memilih file kunci jawaban: $e');
+      if (request == _pickRequest) {
+        _showSnack('Gagal memilih file kunci jawaban: $e');
+      }
     } finally {
-      if (mounted) {
+      if (mounted && request == _pickRequest && _pickingFile) {
         setState(() => _pickingFile = false);
       }
     }
@@ -439,7 +443,7 @@ class _KoreksiAiScreenState extends State<KoreksiAiScreen> {
                               )
                             : const Icon(Icons.upload_file_outlined, size: 18),
                         label: Text(
-                          _pickingFile ? 'Memilih...' : 'Upload file',
+                          _pickingFile ? 'Membaca...' : 'Unggah file',
                         ),
                       ),
                       if (_keyFileName != null)

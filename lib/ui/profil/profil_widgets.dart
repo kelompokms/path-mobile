@@ -182,12 +182,14 @@ class ProfilInfoRow extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: AppColors.text),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.secondaryText,
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.secondaryText,
+                  ),
                 ),
               ),
             ],
