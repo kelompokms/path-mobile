@@ -60,7 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AuthSheetHeader(
-                    title: 'New Account',
+                    title: 'Buat Akun',
                     viewportWidth: viewport.maxWidth,
                   ),
                   Form(
@@ -76,11 +76,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _handleRegister(),
                           decoration: const InputDecoration(
-                            labelText: 'Username',
+                            labelText: 'Nama pengguna',
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return 'Username tidak boleh kosong';
+                              return 'Nama pengguna tidak boleh kosong';
                             }
                             return null;
                           },
@@ -111,14 +111,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _handleRegister(),
                           decoration: const InputDecoration(
-                            labelText: 'Password',
+                            labelText: 'Kata sandi',
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Password tidak boleh kosong';
+                              return 'Kata sandi tidak boleh kosong';
                             }
                             if (value.length < 8) {
-                              return 'Password terlalu singkat';
+                              return 'Kata sandi terlalu singkat';
                             }
                             return null;
                           },
@@ -146,7 +146,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: colorScheme.onPrimary,
                             ),
                           )
-                        : const Text('Register'),
+                        : const Text('Daftar'),
                   ),
                   if (ctrl.supportsOAuth)
                     OAuthButtons(

@@ -96,7 +96,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       minimumSize: const Size.fromHeight(46),
                     ),
                     onPressed: () => context.go('/login'),
-                    child: const Text('Sign In'),
+                    child: const Text('Masuk'),
                   ),
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(
@@ -110,7 +110,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       minimumSize: const Size.fromHeight(46),
                     ),
                     onPressed: () => context.go('/register'),
-                    child: const Text('Sign Up'),
+                    child: const Text('Daftar'),
                   ),
                   if (oauthCtrl != null)
                     ListenableBuilder(

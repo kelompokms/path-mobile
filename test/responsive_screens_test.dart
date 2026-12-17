@@ -435,8 +435,8 @@ void main() {
           textScale: entry.scale,
           child: AuthScreen(loginRepository: LoginRepository(client)),
         );
-        expect(find.text('Sign In'), findsOneWidget);
-        expect(find.text('Sign Up'), findsOneWidget);
+        expect(find.text('Masuk'), findsOneWidget);
+        expect(find.text('Daftar'), findsOneWidget);
         expect(find.text('Google'), findsOneWidget);
 
         final logoFinder = find.byWidgetPredicate(
@@ -449,7 +449,9 @@ void main() {
         expect(logoFinder, findsOneWidget);
 
         final logoRect = tester.getRect(logoFinder);
-        final signInRect = tester.getRect(find.text('Sign In'));
+        final signInRect = tester.getRect(find.text('Masuk'));
+        final divider = tester.getRect(find.text('atau masuk dengan'));
+        expect(divider.center.dx, closeTo(signInRect.center.dx, 1));
         expect((logoRect.center.dx - entry.size.width / 2).abs(), lessThan(1.0));
         expect(logoRect.bottom, lessThan(signInRect.top));
         expect(logoRect.top, lessThan(entry.size.height / 2));
@@ -500,7 +502,7 @@ void main() {
             bottomInset: scenario.inset,
             child: Scaffold(body: LoginScreen(controller: ctrl)),
           );
-          expect(find.text('Login'), findsNWidgets(2));
+          expect(find.text('Masuk'), findsNWidgets(2));
         }
       },
     );
@@ -527,7 +529,7 @@ void main() {
             bottomInset: scenario.inset,
             child: Scaffold(body: RegisterScreen(controller: ctrl)),
           );
-          expect(find.text('New Account'), findsOneWidget);
+          expect(find.text('Buat Akun'), findsOneWidget);
         }
       },
     );
@@ -696,7 +698,7 @@ void main() {
         expect(find.text('Buat Kelas'), findsNothing);
 
         await _tapVisible(tester, find.byType(ClassCard).first);
-        expect(find.text('MAT10A'), findsOneWidget);
+        expect(find.text('Kode: MAT10A'), findsOneWidget);
 
         await _tapVisible(tester, find.text('Buat Materi'));
         await _tapVisible(tester, find.byIcon(Icons.arrow_back).first);

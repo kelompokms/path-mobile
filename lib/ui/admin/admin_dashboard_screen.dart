@@ -179,12 +179,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     });
   }
 
-  String _formatTokenCount(int n) {
-    if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}M';
-    if (n >= 1000) return '${(n / 1000).toStringAsFixed(1)}K';
-    return '$n';
-  }
-
   @override
   Widget build(BuildContext context) {
     final currentMonthName = formatBulanTahun(nowGmt7()).split(' ').first;
@@ -259,13 +253,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       ),
                       const SizedBox(height: 12),
                       if (fourCol)
-                        Row(
-                          children: [
-                            for (var i = 0; i < statCards.length; i++) ...[
-                              if (i > 0) const SizedBox(width: 12),
-                              Expanded(child: statCards[i]),
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var i = 0; i < statCards.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 12),
+                                Expanded(child: statCards[i]),
+                              ],
                             ],
-                          ],
+                          ),
                         )
                       else ...[
                         StatRowPair(left: statCards[0], right: statCards[1]),
@@ -274,23 +271,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       ],
                       if (ctrl.aiOpsUsage != null) ...[
                         const SizedBox(height: 12),
-                        StatRowPair(
-                          left: StatSummaryCard(
-                            title: 'Sisa Token AI',
-                            value:
-                                '${_formatTokenCount(ctrl.aiOpsUsage!.budgetRemaining)} / ${_formatTokenCount(ctrl.aiOpsUsage!.budgetLimit)}',
-                            badgeLabel:
-                                'Terpakai: ${_formatTokenCount(ctrl.aiOpsUsage!.budgetUsed)}',
-                            badgeColor: _guruColor,
-                          ),
-                          right: StatSummaryCard(
-                            title: 'Kuota Model Gratis',
-                            value:
-                                '${ctrl.aiOpsUsage!.freeRemaining} / ${ctrl.aiOpsUsage!.freeLimit}',
-                            badgeLabel:
-                                'Terpakai: ${ctrl.aiOpsUsage!.freeUsed}x',
-                            badgeColor: _eventColor,
-                          ),
+                        StatSummaryCard(
+                          title: 'Kuota Model Gratis Bersama',
+                          value:
+                              '${ctrl.aiOpsUsage!.freeRemaining} / ${ctrl.aiOpsUsage!.freeLimit}',
+                          badgeLabel: 'Terpakai: ${ctrl.aiOpsUsage!.freeUsed}x',
+                          badgeColor: _eventColor,
                         ),
                       ],
                       const SizedBox(height: 24),

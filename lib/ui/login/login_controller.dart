@@ -28,6 +28,12 @@ class LoginController extends ChangeNotifier with OAuthControllerMixin {
     if (!_disposed) notifyListeners();
   }
 
+  void clearError() {
+    if (errorMessage == null) return;
+    setErrorMessage(null);
+    _safeNotify();
+  }
+
   Future<bool> login() async {
     if (_disposed) return false;
     _isLoading = true;

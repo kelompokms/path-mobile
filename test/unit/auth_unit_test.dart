@@ -70,7 +70,7 @@ void main() {
       final repo = LoginRepository(client);
 
       final err = await repo.login('user@example.com', 'secret');
-      expect(err, 'Token not found');
+      expect(err, 'Token tidak ditemukan');
       expect(client.token, isNull);
     });
 
@@ -93,7 +93,7 @@ void main() {
       final repoFallback = LoginRepository(
         HttpClient(client: MockClient((_) async => http.Response('{}', 500))),
       );
-      expect(await repoFallback.login('u@x.com', 'wrong'), 'Login failed');
+      expect(await repoFallback.login('u@x.com', 'wrong'), 'Gagal masuk');
     });
 
     test('handles TimeoutException and network exceptions', () async {
@@ -104,7 +104,7 @@ void main() {
       );
       expect(
         await timeoutRepo.login('u@x.com', 'secret'),
-        'Request timed out. Please try again.',
+        'Waktu permintaan habis. Silakan coba lagi.',
       );
 
       final netRepo = LoginRepository(
@@ -112,7 +112,7 @@ void main() {
       );
       expect(
         await netRepo.login('u@x.com', 'secret'),
-        contains('Network error:'),
+        contains('Gangguan jaringan:'),
       );
     });
   });
@@ -165,6 +165,8 @@ void main() {
       status = 403;
       expect(await ctrl.login(), isFalse);
       expect(ctrl.errorMessage, 'Akun terkunci');
+      ctrl.clearError();
+      expect(ctrl.errorMessage, isNull);
       expect(ctrl.isLoading, isFalse);
     });
   });
@@ -204,7 +206,7 @@ void main() {
       );
       expect(
         await emptyTokenRepo.register('Siti', 'siti@example.com', 'pw'),
-        'Failed to register. Please try again.',
+        'Pendaftaran gagal. Silakan coba lagi.',
       );
 
       final errMsgRepo = RegisterRepository(
@@ -227,7 +229,7 @@ void main() {
       );
       expect(
         await timeoutRepo.register('Siti', 'siti@example.com', 'pw'),
-        'Request timed out. Please try again.',
+        'Waktu permintaan habis. Silakan coba lagi.',
       );
 
       final netRepo = RegisterRepository(
@@ -235,7 +237,7 @@ void main() {
       );
       expect(
         await netRepo.register('Siti', 'siti@example.com', 'pw'),
-        contains('Network error:'),
+        contains('Gangguan jaringan:'),
       );
     });
   });

@@ -66,7 +66,7 @@ void main() {
         failingRepo.completeOAuthCallback(
           Uri.parse('pathmobile://app/oauth/callback?token=jwt.after.fail&state=anything'),
         ),
-        contains('State OAuth'),
+        contains('Sesi masuk'),
       );
       expect(client.token, isNull);
     });
@@ -99,7 +99,7 @@ void main() {
           'pathmobile://app/oauth/callback?token=jwt.replay.token&state=$queryState',
         ),
       );
-      expect(replayErr, contains('State OAuth'));
+      expect(replayErr, contains('Sesi masuk'));
       expect(client.token, isNull);
 
       await repo.launchOAuth(OAuthProvider.google);
@@ -128,7 +128,7 @@ void main() {
       final uninitiatedErr = repo.completeOAuthCallback(
         Uri.parse('pathmobile://app/oauth/callback?token=evil.jwt.token&state=attacker'),
       );
-      expect(uninitiatedErr, contains('State OAuth'));
+      expect(uninitiatedErr, contains('Sesi masuk'));
       expect(client.token, isNull);
 
       // Mismatched state rejected.
@@ -136,7 +136,7 @@ void main() {
       final mismatchErr = repo.completeOAuthCallback(
         Uri.parse('pathmobile://app/oauth/callback?token=evil.jwt.token&state=wrong-state'),
       );
-      expect(mismatchErr, contains('State OAuth'));
+      expect(mismatchErr, contains('Sesi masuk'));
       expect(client.token, isNull);
 
       await repo.launchOAuth(OAuthProvider.google);
@@ -146,7 +146,7 @@ void main() {
           'pathmobile://app/oauth/callback?error=access_denied&state=$cancelState',
         ),
       );
-      expect(deniedErr, 'Login OAuth dibatalkan.');
+      expect(deniedErr, 'Proses masuk dibatalkan.');
       expect(client.token, isNull);
 
       await repo.launchOAuth(OAuthProvider.google);
@@ -382,9 +382,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(client.token, isNull);
-      expect(find.text('Login OAuth dibatalkan.'), findsOneWidget);
+      expect(find.text('Proses masuk dibatalkan.'), findsOneWidget);
 
-      await tester.tap(find.text('Kembali ke Login'));
+      await tester.tap(find.text('Kembali ke halaman masuk'));
       await tester.pumpAndSettle();
       expect(find.text('Login Screen'), findsOneWidget);
     });

@@ -1,7 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path_mobile/ui/dashboard/dashboard_screen.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
+import 'package:path_mobile/ui/kelas/tugas_detail_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:path_mobile/data/kalender/kalender_repository.dart';
@@ -286,6 +290,11 @@ void main() {
       expect(ctrl.guruSubmissions.last.post.judul, 'Tugas Aljabar');
       expect(ctrl.guruSubmissions.last.latestStudentName, 'Ani');
 
+      await pengajarCtrl.getListKelas();
+      await ctrl.refreshSummary();
+      expect(ctrl.totalGuruStudents, 4);
+      expect(ctrl.guruSubmissions, hasLength(2));
+
       // Upcoming agendas: excludes ended, sorted by tanggalMulai, capped at 3
       expect(ctrl.upcomingAgendas.map((a) => a.namaKegiatan).toList(), [
         'Lomba Berlangsung',
@@ -296,7 +305,8 @@ void main() {
   });
 
   group('DashboardController (Murid mode)', () {
-    test('aggregates tasks with nilai, sorts unsubmitted first, and detects assistant role', () async {
+    testWidgets('aggregates tasks and opens the selected assignment directly', (tester) async {
+      var score = 95;
       final client = HttpClient(
         client: MockClient((request) async {
           final path = request.url.path;
@@ -364,7 +374,7 @@ void main() {
             return http.Response(
               jsonEncode({
                 'submitted': true,
-                'nilai': 95,
+                'nilai': score,
                 'lampiran': ['sel.pdf'],
               }),
               200,
@@ -408,6 +418,36 @@ void main() {
       expect(ctrl.muridTasks.last.post.judul, 'Tugas Sel');
       expect(ctrl.muridTasks.last.submitted, isTrue);
       expect(ctrl.muridTasks.last.nilai, 95);
+
+      await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: DashboardScreen(controller: ctrl))),
+      );
+      await tester.pumpAndSettle();
+      final card = find.byKey(const ValueKey('murid_task_BIO10_301'));
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      final page = tester.widget<TugasDetailScreen>(find.byType(TugasDetailScreen));
+      expect(page.kodeKelas, 'BIO10');
+      expect(page.tugas.id, 301);
+      expect(page.tugas.score, 95);
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.pumpAndSettle();
+      expect(find.byType(DashboardScreen), findsOneWidget);
+
+      score = 98;
+      final home = tester.state<ClassUpdates<DashboardScreen>>(
+        find.byType(DashboardScreen),
+      );
+      await home.refreshClass();
+      await tester.pumpAndSettle();
+      expect(find.text('Nilai diperbarui · Tugas Sel'), findsOneWidget);
+      await tester.tap(find.text('Buka'));
+      await tester.pumpAndSettle();
+      final updated = tester.widget<TugasDetailScreen>(find.byType(TugasDetailScreen));
+      expect(updated.tugas.id, 301);
+      expect(updated.tugas.score, 98);
     });
   });
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -9,7 +10,9 @@ import 'package:path_mobile/data/pengajar/pengajar_repository.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
+import 'package:path_mobile/ui/pengajar/koreksi_ai_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
+import 'package:path_mobile/ui/pengajar/pengajar_items.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_screen.dart';
 import 'package:path_mobile/utils/http_client.dart';
 import 'package:path_mobile/utils/lampiran_helper.dart';
@@ -17,6 +20,30 @@ import 'package:url_launcher/url_launcher.dart';
 
 void main() {
   tearDown(LampiranHelper.resetTestOverrides);
+
+  testWidgets('answer key picker can reopen after cancellation', (tester) async {
+    final pending = Completer<PickedLampiranFile?>();
+    var calls = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: KoreksiAiScreen(
+          classData: ClassItem(title: 'IPA', grade: 'XI', code: 'IPA', isGuru: true),
+          tugas: TugasPengajar(title: 'Tes', description: '', postedAt: DateTime.now()),
+          onAccepted: (_) => true,
+          onPickKeyFile: () async => ++calls == 1 ? pending.future : null,
+        ),
+      ),
+    ));
+    final upload = find.byKey(const Key('koreksi_ai_upload_key_button'));
+    await tester.ensureVisible(upload);
+    await tester.tap(upload);
+    await tester.pump();
+    await tester.tap(upload);
+    pending.complete(null);
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+    expect(tester.widget<ElevatedButton>(upload).onPressed, isNotNull);
+  });
 
   group('Pengumpulan & Penilaian repository routes', () {
     test(
@@ -273,6 +300,8 @@ void main() {
     testWidgets(
       'unified Pengumpulan & Penilaian merges submissions + unsubmitted students, opens attachment, saves grades to API, and refreshes',
       (tester) async {
+        await tester.binding.setSurfaceSize(const Size(1000, 2000));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
         final launchedUris = <Uri>[];
         final savedPayloads = <Map<String, dynamic>>[];
         LampiranHelper.urlLauncherOverride =
@@ -358,6 +387,9 @@ void main() {
         expect(find.text('Budi Santoso'), findsOneWidget);
         expect(find.text('budi@example.com'), findsOneWidget);
         expect(find.text('2 Lampiran'), findsOneWidget);
+        expect(find.text('Lihat Lampiran (2)'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('toggle_lampiran_u_2')));
+        await tester.pumpAndSettle();
         expect(find.text('https://example.com/jawaban-budi'), findsOneWidget);
 
         expect(find.text('Siti Aminah'), findsOneWidget);
@@ -391,7 +423,7 @@ void main() {
           {'pengguna_id': 2, 'nilai': 94},
         ]);
 
-        // Filter to Ditugaskan -> student who has not submitted yet appears cleanly
+        // Filter to Belum Mengumpulkan -> student who has not submitted yet appears cleanly
         await tester.scrollUntilVisible(
           find.byKey(const Key('pengumpulan_status_filter')),
           -150,
@@ -399,7 +431,7 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('pengumpulan_status_filter')));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Ditugaskan').last);
+        await tester.tap(find.text('Belum Mengumpulkan').last);
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.text('Rina Belum'),
@@ -407,7 +439,7 @@ void main() {
           scrollable: find.byType(Scrollable).first,
         );
         expect(find.text('Rina Belum'), findsOneWidget);
-        expect(find.text('Belum Mengumpulkan'), findsOneWidget);
+        expect(find.text('Belum Mengumpulkan'), findsWidgets);
 
         // Refresh -> now returns 0 submissions
         await tester.tap(find.byTooltip('Muat ulang'));

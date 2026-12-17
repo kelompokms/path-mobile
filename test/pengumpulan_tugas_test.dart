@@ -466,7 +466,7 @@ void main() {
     );
 
     testWidgets(
-      'displays graded nilai (including 0) from server instead of .../100 and resets on withdraw',
+      'displays graded nilai (including 0) from server instead of .../100 and prevents withdrawal',
       (tester) async {
         const uploadedPath =
             '/uploads/2026/11/16/11111111111111111111111111111111.pdf';
@@ -486,13 +486,8 @@ void main() {
           findsOneWidget,
         );
 
-        // Pulling submission resets displayed nilai back to .../100
-        await _tapVisible(tester, find.text('Tarik Pengumpulan'));
-        await tester.tap(find.text('Ya'));
-        await tester.pumpAndSettle();
-
-        expect(find.text('.../100'), findsOneWidget);
-        expect(find.text('Ditugaskan'), findsOneWidget);
+        final withdraw = find.widgetWithText(OutlinedButton, 'Tarik Pengumpulan');
+        expect(tester.widget<OutlinedButton>(withdraw).onPressed, isNull);
 
         // Score of 0 is displayed explicitly as 0/100
         final zeroClient = createStudentClient(
@@ -502,6 +497,7 @@ void main() {
         );
         await openTugasDetail(tester, zeroClient);
         expect(find.text('0/100'), findsOneWidget);
+        expect(tester.widget<OutlinedButton>(withdraw).onPressed, isNull);
         expect(find.text('Dinilai'), findsOneWidget);
       },
     );

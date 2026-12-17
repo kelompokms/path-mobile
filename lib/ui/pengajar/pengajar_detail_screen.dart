@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:path_mobile/data/pengajar/pengajar_model.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
@@ -36,7 +37,16 @@ class PengajarDetailScreen extends StatefulWidget {
   State<PengajarDetailScreen> createState() => _PengajarDetailScreenState();
 }
 
-class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
+class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassUpdates<PengajarDetailScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.classData.code;
+
+  @override
+  bool get refreshBlocked => _isLoading;
+
+  @override
+  Future<void> refreshClass() => _loadPosts(silent: true);
+
   late ClassItem _class;
   bool get _isGuru => _class.isGuru;
 
@@ -84,14 +94,16 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     }
   }
 
-  Future<void> _loadPosts() async {
+  Future<void> _loadPosts({bool silent = false}) async {
     final ctrl = widget.controller;
     if (ctrl == null) return;
 
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
+    if (!silent) {
+      setState(() {
+        _isLoading = true;
+        _errorMessage = null;
+      });
+    }
 
     final results = await Future.wait([
       ctrl.getListMateri(_class.code),
@@ -103,6 +115,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
     final (materiModels, materiErr) = results[0];
     final (tugasModels, tugasErr) = results[1];
     final firstError = materiErr ?? tugasErr;
+    if (silent && (firstError != null || _isLoading || ModalRoute.isCurrentOf(context) == false)) return;
 
     setState(() {
       _isLoading = false;
@@ -544,6 +557,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> {
                     _materiList[i].title,
                   ],
                   page: PengajarMateriDetailScreen(
+                    kodeKelas: widget.classData.code,
                     materi: _materiList[i],
                     isGuru: _isGuru,
                     controller: widget.controller,
