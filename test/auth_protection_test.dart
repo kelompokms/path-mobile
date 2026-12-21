@@ -287,7 +287,10 @@ void main() {
       final fields = find.byType(TextFormField);
       await tester.enterText(fields.at(0), 'rin@example.com');
       await tester.enterText(fields.at(1), 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.tap(find.descendant(
+        of: find.byType(LoginScreen),
+        matching: find.widgetWithText(ElevatedButton, 'Masuk'),
+      ));
       await tester.pumpAndSettle();
 
       expect(client.isAuthenticated, isTrue);
@@ -334,7 +337,7 @@ void main() {
       await tester.enterText(fields.at(0), 'rin');
       await tester.enterText(fields.at(1), 'rin@example.com');
       await tester.enterText(fields.at(2), 'password123');
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Register'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Daftar'));
       await tester.pumpAndSettle();
 
       expect(client.isAuthenticated, isTrue);

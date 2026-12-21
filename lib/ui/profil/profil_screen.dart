@@ -107,7 +107,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                 children: [
                   ProfilHeader(
                     showBack: canPop,
-                    onLogout: ctrl.isAdmin ? null : _handleLogout,
+                    onLogout: _handleLogout,
                     horizontalPadding: h,
                     controller: ctrl,
                   ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
@@ -118,12 +119,60 @@ class BackTitleRow extends StatelessWidget {
   }
 }
 
+// Detail pages carry live controllers and callbacks. Keep them in this
+// session only, with an opaque ID in browser history.
+class WebDetailPages {
+  static final _pages = <String, ({Widget child, String? name})>{};
+  static int _nextId = 0;
+
+  static void clear() => _pages.clear();
+
+  static String add(
+    BuildContext context,
+    List<String> breadcrumb,
+    Widget page,
+    String? name,
+  ) {
+    final section = GoRouterState.of(context).uri.pathSegments.first;
+    final id = '${name ?? 'halaman'}-${++_nextId}';
+    final path = '/$section/detail/$id';
+    if (_pages.length >= 64) _pages.remove(_pages.keys.first);
+    _pages[path] = (
+      name: name,
+      child: Scaffold(
+        backgroundColor: AppColors.card,
+        body: PageFrame(breadcrumb: breadcrumb, child: page),
+      ),
+    );
+    return path;
+  }
+
+  static Page<void> build(BuildContext context, GoRouterState state) {
+    final detail = _pages[state.uri.path];
+    return MaterialPage<void>(
+      key: state.pageKey,
+      name: detail?.name,
+      child: detail?.child ?? Center(
+        child: TextButton(
+          onPressed: () => context.go('/beranda'),
+          child: const Text('Kembali ke Beranda'),
+        ),
+      ),
+    );
+  }
+}
+
 Future<T?> openPage<T>(
   BuildContext context, {
   required List<String> breadcrumb,
   required Widget page,
   String? routeName,
 }) {
+  if (kIsWeb && GoRouter.maybeOf(context) != null) {
+    return context.push<T>(
+      WebDetailPages.add(context, breadcrumb, page, routeName),
+    );
+  }
   return Navigator.of(context).push<T>(
     MaterialPageRoute<T>(
       settings: RouteSettings(name: routeName),
@@ -140,6 +189,10 @@ void replacePage(
   required List<String> breadcrumb,
   required Widget page,
 }) {
+  if (kIsWeb && GoRouter.maybeOf(context) != null) {
+    context.pushReplacement(WebDetailPages.add(context, breadcrumb, page, null));
+    return;
+  }
   Navigator.of(context).pushReplacement(
     MaterialPageRoute(
       builder: (_) => Scaffold(

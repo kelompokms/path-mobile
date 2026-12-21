@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
@@ -31,7 +32,16 @@ class ClassDetailScreen extends StatefulWidget {
   State<ClassDetailScreen> createState() => _ClassDetailScreenState();
 }
 
-class _ClassDetailScreenState extends State<ClassDetailScreen> {
+class _ClassDetailScreenState extends State<ClassDetailScreen> with ClassUpdates<ClassDetailScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.classData.code;
+
+  @override
+  bool get refreshBlocked => _isLoading;
+
+  @override
+  Future<void> refreshClass() => _loadPosts(silent: true);
+
   bool _isLoading = false;
   String? _errorMessage;
   List<MateriData> _materiList = [];
@@ -43,14 +53,16 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
     _loadPosts();
   }
 
-  Future<void> _loadPosts() async {
+  Future<void> _loadPosts({bool silent = false}) async {
     final ctrl = widget.controller;
     if (ctrl == null) return;
 
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
+    if (!silent) {
+      setState(() {
+        _isLoading = true;
+        _errorMessage = null;
+      });
+    }
 
     final results = await Future.wait([
       ctrl.getListMateri(widget.classData.code),
@@ -63,6 +75,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
     final (tugasModels, tugasErr) = results[1];
     final author = widget.classData.teacher ?? 'Pengajar';
     final firstError = materiErr ?? tugasErr;
+    if (silent && (firstError != null || _isLoading || ModalRoute.isCurrentOf(context) == false)) return;
 
     setState(() {
       _isLoading = false;
@@ -236,6 +249,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
               context,
               breadcrumb: [...widget.breadcrumb, m.title],
               page: MateriDetailScreen(
+                kodeKelas: widget.classData.code,
                 materi: m,
                 baseUrl: widget.controller?.baseUrl,
                 controller: widget.controller,

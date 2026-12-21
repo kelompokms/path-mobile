@@ -90,6 +90,14 @@ void main() {
       );
     });
 
+    test('Nama asli lampiran tampil tanpa mengubah path penyimpanan', () {
+      const path =
+          '/uploads/2026/12/17/abcdef0123456789abcdef0123456789_Tugas 1.pdf';
+      final item = parseLampiranItems([path]).single;
+      expect(item.name, 'Tugas 1.pdf');
+      expect(resolveLampiranItemPaths([item]), [path]);
+    });
+
     test('PostinganModel.lampiranItems preserves URLs and distinguishes links vs uploads', () {
       final post = PostinganModel.fromJson({
         'id': 1,
@@ -396,6 +404,10 @@ void main() {
         find.text('abcdef0123456789abcdef0123456789.pdf'),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Buka / Unduh'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.pumpAndSettle();
       expect(launchedUris, [
         Uri.parse('https://example.com/materi-sel'),
         Uri.parse(
@@ -473,6 +485,10 @@ void main() {
         // Tap newly uploaded draft file card -> opens uploaded URL
         await tester.ensureVisible(find.text('jawaban.pdf'));
         await tester.tap(find.text('jawaban.pdf'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Buka / Unduh'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.arrow_back));
         await tester.pumpAndSettle();
         expect(launchedUris.last.toString(),
           'https://api.pathclass.app/uploads/2026/11/16/11111111111111111111111111111111.pdf',

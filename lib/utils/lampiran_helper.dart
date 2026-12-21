@@ -465,9 +465,12 @@ List<LampiranItem> parseLampiranItems(List<String> rawItems) {
     }
     final uri = Uri.tryParse(trimmed);
     final segments = uri?.pathSegments.where((s) => s.isNotEmpty).toList();
-    final fileName = (segments != null && segments.isNotEmpty)
+    final storedName = (segments != null && segments.isNotEmpty)
         ? segments.last
         : trimmed.split('/').last;
+    final fileName = isUpload
+        ? storedName.replaceFirst(RegExp(r'^[a-f0-9]{32}_'), '')
+        : storedName;
     final ext = extractLampiranExtension(fileName);
     return LampiranItem(
       name: fileName,

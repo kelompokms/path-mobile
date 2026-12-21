@@ -61,11 +61,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AuthSheetHeader(
-                    title: 'Login',
+                    title: 'Masuk',
                     viewportWidth: viewport.maxWidth,
                   ),
                   Form(
                     key: _formKey,
+                    onChanged: ctrl.clearError,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -97,15 +98,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _handleLogin(),
                           decoration: const InputDecoration(
-                            labelText: 'Password',
+                            labelText: 'Kata sandi',
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Password tidak boleh kosong';
+                              return 'Kata sandi tidak boleh kosong';
                             }
 
                             if (value.length < 8) {
-                              return 'Password terlalu singkat';
+                              return 'Kata sandi terlalu singkat';
                             }
                             return null;
                           },
@@ -133,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: colorScheme.onPrimary,
                             ),
                           )
-                        : const Text('Login'),
+                        : const Text('Masuk'),
                   ),
                   OAuthButtons(
                     loadingProvider: ctrl.oauthLoadingProvider,

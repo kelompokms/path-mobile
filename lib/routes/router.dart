@@ -16,6 +16,7 @@ import 'package:path_mobile/ui/auth/oauth_callback_screen.dart';
 import 'package:path_mobile/ui/core/anggota_kelas_tab.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/layout_screen.dart';
+import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/dashboard/dashboard_controller.dart';
 import 'package:path_mobile/ui/dashboard/dashboard_screen.dart';
 
@@ -82,6 +83,7 @@ class _RouterControllerScope {
 
   void syncSession() {
     if (_sessionToken == _client.token) return;
+    WebDetailPages.clear();
     _sessionToken = _client.token;
     disposeAll();
   }
@@ -121,6 +123,7 @@ class _RouterControllerScope {
     _dashboardIsGuru = isGuru;
     return _dashboardController ??= DashboardController(
       isGuruRole: isGuru,
+      loadAiUsage: _adminRepo.getAiOpsUsage,
       kelasController: kelasController,
       pengajarController: pengajarController,
       kalenderRepository: _kalenderRepo,
@@ -193,6 +196,7 @@ GoRouter createRouter({
             ).toString()
           : null);
 
+  if (kIsWeb) GoRouter.optionURLReflectsImperativeAPIs = true;
   return GoRouter(
     initialLocation: resolvedInitialLocation,
     overridePlatformDefaultLocation: isWebOAuthCallback,
@@ -245,6 +249,11 @@ GoRouter createRouter({
           child: child,
         ),
         routes: [
+          if (isWeb)
+            GoRoute(
+              path: '/:section/detail/:id',
+              pageBuilder: WebDetailPages.build,
+            ),
           GoRoute(
             path: '/beranda',
             builder: (context, state) => client.isAdmin

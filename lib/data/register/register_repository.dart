@@ -30,21 +30,21 @@ class RegisterRepository {
       if (response.statusCode != 200 && response.statusCode != 201) {
         return extractApiErrorMessage(
           response.body,
-          'Failed to register. Please try again.',
+          'Pendaftaran gagal. Silakan coba lagi.',
         );
       }
 
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final authRes = AuthSuccessResponse.fromJson(data);
       if (authRes.token.isEmpty) {
-        return 'Failed to register. Please try again.';
+        return 'Pendaftaran gagal. Silakan coba lagi.';
       }
       _client.setToken(authRes.token);
       return null;
     } on TimeoutException {
-      return 'Request timed out. Please try again.';
+      return 'Waktu permintaan habis. Silakan coba lagi.';
     } catch (e) {
-      return 'Network error: $e';
+      return 'Gangguan jaringan: $e';
     }
   }
 }

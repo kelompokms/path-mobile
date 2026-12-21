@@ -424,11 +424,13 @@ class CalendarLegendItem extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 5),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14.5,
-            color: AppColors.secondaryText,
+        Flexible(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 14.5,
+              color: AppColors.secondaryText,
+            ),
           ),
         ),
       ],

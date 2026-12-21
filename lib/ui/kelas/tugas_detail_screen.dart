@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:path_mobile/ui/core/app_theme.dart';
+import 'package:path_mobile/ui/core/class_updates.dart';
 import 'package:path_mobile/ui/core/class_header.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/post_card.dart';
@@ -24,13 +25,48 @@ class TugasDetailScreen extends StatefulWidget {
   State<TugasDetailScreen> createState() => _TugasDetailScreenState();
 }
 
-class _TugasDetailScreenState extends State<TugasDetailScreen> {
+class _TugasDetailScreenState extends State<TugasDetailScreen> with ClassUpdates<TugasDetailScreen> {
+  @override
+  String get classCode => widget.controller == null ? '' : widget.kodeKelas;
+
+  @override
+  int? get watchedTask => _tugas.id;
+
+  @override
+  bool get refreshBlocked => _isUploading || _isBusy || _isLoadingPengumpulan;
+
+  @override
+  Future<void> refreshClass() async {
+    final current = _tugas;
+    if (current.id == null) return;
+    final (rows, error) = await widget.controller!.getListTugas(classCode);
+    if (!mounted || rows == null || error != null || ModalRoute.isCurrentOf(context) == false) return;
+    final row = rows.where((post) => post.id == current.id).firstOrNull;
+    if (row == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Postingan sudah tidak tersedia')),
+      );
+      if (!_composing && _drafts.isEmpty) Navigator.of(context).maybePop();
+      return;
+    }
+    setState(() {
+      _tugas = TugasData.fromModel(row, author: current.author)
+        ..score = current.score
+        ..status = current.status
+        ..draftLampiran.addAll(current.draftLampiran)
+        ..submissionLampiran.addAll(current.submissionLampiran);
+    });
+    if (!_composing && !_isBusy && !_isUploading && !_isLoadingPengumpulan) {
+      await _loadPengumpulan(silent: true);
+    }
+  }
+
   bool _composing = false;
   bool _isBusy = false;
   bool _isUploading = false;
   bool _isLoadingPengumpulan = false;
 
-  TugasData get _tugas => widget.tugas;
+  late TugasData _tugas = widget.tugas;
   List<LampiranItem> get _drafts => _tugas.draftLampiran;
 
   bool get _canSyncBackend =>
@@ -53,16 +89,17 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<void> _loadPengumpulan() async {
+  Future<void> _loadPengumpulan({bool silent = false}) async {
     if (!_canSyncBackend) return;
 
-    setState(() => _isLoadingPengumpulan = true);
+    if (!silent) setState(() => _isLoadingPengumpulan = true);
     try {
       final (pengumpulan, err) = await widget.controller!.getPengumpulanTugas(
         widget.kodeKelas,
         _tugas.id!,
       );
       if (!mounted) return;
+      if (silent && (_composing || _isBusy || _isUploading || _isLoadingPengumpulan || err != null)) return;
       if (err != null) {
         _showMessage(err);
         return;
@@ -95,7 +132,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
         }
       });
     } finally {
-      if (mounted) {
+      if (!silent && mounted) {
         setState(() => _isLoadingPengumpulan = false);
       }
     }
@@ -217,8 +254,14 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
     }
   }
 
+  bool get _canWithdraw =>
+      _tugas.isSubmitted &&
+      _tugas.score == null &&
+      _tugas.status != 'Dinilai' &&
+      (_tugas.dueDate == null || DateTime.now().isBefore(_tugas.dueDate!));
+
   Future<void> _tarikPengumpulan() async {
-    if (_isBusy || _isUploading || _isLoadingPengumpulan || !_tugas.isSubmitted) {
+    if (_isBusy || _isUploading || _isLoadingPengumpulan || !_canWithdraw) {
       return;
     }
 
@@ -227,7 +270,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
       title: 'Tarik Pengumpulan',
       message: 'Apakah anda yakin ingin menarik pengumpulan tugas ini?',
     );
-    if (!confirmed || !mounted) return;
+    if (!confirmed || !mounted || !_canWithdraw) return;
 
     setState(() => _isBusy = true);
     try {
@@ -498,7 +541,9 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: actionsDisabled ? null : _tarikPengumpulan,
+                  onPressed: actionsDisabled || !_canWithdraw
+                      ? null
+                      : _tarikPengumpulan,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.color1,
                     side: const BorderSide(color: AppColors.color1),
