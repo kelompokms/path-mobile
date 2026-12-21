@@ -17,12 +17,14 @@ class PengajarMateriDetailScreen extends StatefulWidget {
   final PengajarController? controller;
   final String jenjang;
   final String kodeKelas;
+  final bool diarsipkan;
   final String? baseUrl;
   final Future<bool> Function()? onEdit;
   final Future<bool> Function()? onDelete;
 
   const PengajarMateriDetailScreen({
     super.key,
+    this.diarsipkan = false,
     required this.materi,
     this.isGuru = false,
     this.controller,
@@ -41,7 +43,9 @@ class PengajarMateriDetailScreen extends StatefulWidget {
 class _PengajarMateriDetailScreenState
     extends State<PengajarMateriDetailScreen> with ClassUpdates<PengajarMateriDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.kodeKelas;
+  String get classCode => widget.controller == null || widget.diarsipkan
+      ? ''
+      : widget.kodeKelas;
 
   @override
   Future<void> refreshClass() async {
@@ -532,7 +536,7 @@ class _PengajarMateriDetailScreenState
               ),
               const SizedBox(height: 12),
             ],
-            if (!_showAi) ...[
+            if (!widget.diarsipkan && !_showAi) ...[
               const SizedBox(height: 6),
               ElevatedButton(
                 onPressed: () => setState(() => _showAi = true),

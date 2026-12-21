@@ -14,18 +14,18 @@ class GantiPasswordScreen extends StatefulWidget {
 }
 
 class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
-  final _oldController = TextEditingController();
+  final _confirmController = TextEditingController();
   final _newController = TextEditingController();
   bool _saving = false;
 
   bool get _canSend =>
-      _oldController.text.length >= 8 &&
+      _confirmController.text == _newController.text &&
       _newController.text.length >= 8 &&
       !_saving;
 
   @override
   void dispose() {
-    _oldController.dispose();
+    _confirmController.dispose();
     _newController.dispose();
     super.dispose();
   }
@@ -35,10 +35,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
 
-    final err = await widget.controller.resetPassword(
-      _oldController.text,
-      _newController.text,
-    );
+    final err = await widget.controller.resetPassword(_newController.text);
 
     if (!mounted) return;
     setState(() => _saving = false);
@@ -99,7 +96,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     const SizedBox(height: 8),
                     const Center(
                       child: Text(
-                        'Masukkan kata sandi lama dan kata sandi baru minimal 8 karakter.',
+                        'Gunakan minimal 8 karakter. Ganti password dalam 10 menit setelah masuk.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14.5,
@@ -110,7 +107,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     ),
                     const SizedBox(height: 28),
                     const Text(
-                      'Password Lama',
+                      'Password Baru',
                       style: TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w600,
@@ -119,18 +116,17 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: _oldController,
+                      controller: _newController,
                       enabled: !_saving,
                       obscureText: true,
-                      textInputAction: TextInputAction.done,
+                      textInputAction: TextInputAction.next,
                       onChanged: (_) => setState(() {}),
-                      onSubmitted: (_) => _submit(),
                       style: const TextStyle(
                         fontSize: 16,
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
-                        hintText: 'Masukkan password lama',
+                        hintText: 'Minimal 8 karakter',
                         hintStyle: const TextStyle(
                           fontSize: 15.5,
                           color: AppColors.secondaryText,
@@ -145,7 +141,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                      'Password Baru',
+                      'Konfirmasi Password Baru',
                       style: TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w600,
@@ -154,7 +150,7 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                     ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: _newController,
+                      controller: _confirmController,
                       enabled: !_saving,
                       obscureText: true,
                       textInputAction: TextInputAction.done,
@@ -165,7 +161,11 @@ class _GantiPasswordScreenState extends State<GantiPasswordScreen> {
                         color: AppColors.text,
                       ),
                       decoration: InputDecoration(
-                        hintText: 'Minimal 8 karakter',
+                        hintText: 'Ulangi password baru',
+                        errorText: _confirmController.text.isNotEmpty &&
+                                _confirmController.text != _newController.text
+                            ? 'Konfirmasi password tidak cocok'
+                            : null,
                         hintStyle: const TextStyle(
                           fontSize: 15.5,
                           color: AppColors.secondaryText,

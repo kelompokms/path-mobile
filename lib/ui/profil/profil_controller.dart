@@ -120,13 +120,13 @@ class ProfilController extends ChangeNotifier {
     return null;
   }
 
-  Future<String?> resetPassword(String oldPassword, String newPassword) async {
+  Future<String?> resetPassword(String newPassword) async {
     if (_disposed) return null;
     _isLoading = true;
     _errorMessage = null;
     _safeNotify();
 
-    final err = await _repo.resetPassword(oldPassword, newPassword);
+    final err = await _repo.resetPassword(newPassword);
     if (_disposed) return err;
     _isLoading = false;
     if (err != null) {

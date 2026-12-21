@@ -34,6 +34,9 @@ class AdminController extends ChangeNotifier {
   List<AdminKelasModel> _allKelas = [];
   List<AdminKelasModel> get allKelas => _allKelas;
 
+  bool _arsip = false;
+  bool get arsip => _arsip;
+
   bool _isLoadingKelas = false;
   bool get isLoadingKelas => _isLoadingKelas;
 
@@ -149,17 +152,26 @@ class AdminController extends ChangeNotifier {
   }
 
   Future<void> loadAllKelas({
+    bool? arsip,
     String? tahunAjaran,
     int? tingkat,
     String? nama,
   }) async {
     if (_disposed) return;
+    if (arsip != null && arsip != _arsip) {
+      _arsip = arsip;
+      _allKelas = [];
+      _searchNamaKelas = '';
+      _selectedTahunAjaran = null;
+      _selectedTingkat = null;
+    }
     final seq = ++_kelasLoadSeq;
     _isLoadingKelas = true;
     _kelasError = null;
     _safeNotify();
 
     final (list, err) = await _repo.getAllKelas(
+      arsip: _arsip,
       tahunAjaran: tahunAjaran,
       tingkat: tingkat,
       nama: nama,
@@ -343,6 +355,17 @@ class AdminController extends ChangeNotifier {
       _safeNotify();
     }
     await ClassBannerManager.instance.saveBannerForClass(kodeKelas, normalized);
+    return null;
+  }
+
+  Future<String?> setArsipKelas(String kodeKelas, bool arsip) async {
+    final err = await _repo.setArsipKelas(kodeKelas, arsip);
+    if (err != null || _disposed) return err;
+    _allKelas = _allKelas.where((k) => k.kodeKelas != kodeKelas).toList();
+    await loadAllKelas();
+    if (_guruList.isNotEmpty || _muridList.isNotEmpty) {
+      await loadUsers();
+    }
     return null;
   }
 

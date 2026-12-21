@@ -11,11 +11,13 @@ import 'package:path_mobile/utils/lampiran_helper.dart';
 
 class TugasDetailScreen extends StatefulWidget {
   final String kodeKelas;
+  final bool diarsipkan;
   final TugasData tugas;
   final KelasController? controller;
 
   const TugasDetailScreen({
     super.key,
+    this.diarsipkan = false,
     required this.kodeKelas,
     required this.tugas,
     this.controller,
@@ -27,7 +29,9 @@ class TugasDetailScreen extends StatefulWidget {
 
 class _TugasDetailScreenState extends State<TugasDetailScreen> with ClassUpdates<TugasDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.kodeKelas;
+  String get classCode => widget.controller == null || widget.diarsipkan
+      ? ''
+      : widget.kodeKelas;
 
   @override
   int? get watchedTask => _tugas.id;
@@ -512,7 +516,13 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> with ClassUpdates
                 ),
               ],
             ),
-            if (submissionsClosed) ...[
+            if (widget.diarsipkan) ...[
+              const SizedBox(height: 8),
+              const Text(
+                'Kelas diarsipkan. Pengumpulan hanya dapat dilihat.',
+                style: TextStyle(color: AppColors.secondaryText),
+              ),
+            ] else if (submissionsClosed) ...[
               const SizedBox(height: 8),
               Container(
                 width: double.infinity,
@@ -538,33 +548,34 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> with ClassUpdates
                 FileCard.fromItem(item, baseUrl: widget.controller?.baseUrl),
                 const SizedBox(height: 10),
               ],
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: actionsDisabled || !_canWithdraw
-                      ? null
-                      : _tarikPengumpulan,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.color1,
-                    side: const BorderSide(color: AppColors.color1),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+              if (!widget.diarsipkan)
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: actionsDisabled || !_canWithdraw
+                        ? null
+                        : _tarikPengumpulan,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.color1,
+                      side: const BorderSide(color: AppColors.color1),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: _isBusy
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text(
+                            'Tarik Pengumpulan',
+                            style: TextStyle(fontSize: 15.5),
+                          ),
                   ),
-                  child: _isBusy
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text(
-                          'Tarik Pengumpulan',
-                          style: TextStyle(fontSize: 15.5),
-                        ),
                 ),
-              ),
-            ] else if (_composing) ...[
+            ] else if (!widget.diarsipkan && _composing) ...[
               for (final draft in _drafts) ...[
                 Row(
                   children: [
@@ -628,7 +639,7 @@ class _TugasDetailScreenState extends State<TugasDetailScreen> with ClassUpdates
                     ),
                   ),
                 ),
-            ] else ...[
+            ] else if (!widget.diarsipkan) ...[
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(

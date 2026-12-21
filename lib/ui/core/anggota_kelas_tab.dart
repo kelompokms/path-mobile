@@ -612,7 +612,7 @@ class _AnggotaKelasScreenState extends State<AnggotaKelasScreen> {
     if (!mounted || kelas == null) return;
     setState(() {
       _className = kelas.nama;
-      _isGuru = kelas.guru;
+      _isGuru = kelas.guru && !kelas.diarsipkan;
     });
   }
 

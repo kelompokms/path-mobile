@@ -159,8 +159,7 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         AdminKelasModel? created;
         for (final k in widget.controller.allKelas) {
           if (!existingCodes.contains(k.kodeKelas) &&
-              k.nama.trim().toLowerCase() ==
-                  result.nama.trim().toLowerCase() &&
+              k.nama.trim().toLowerCase() == result.nama.trim().toLowerCase() &&
               k.tingkat == result.tingkat) {
             created = k;
             break;
@@ -237,7 +236,10 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
             children: [
               const Text(
                 'Unggah file CSV (dapat dibuat dari Excel lalu Save As CSV UTF-8) untuk membuat banyak kelas sekaligus. Guru pengampu diatur manual oleh admin setelah import.',
-                style: TextStyle(fontSize: 15.5, color: AppColors.secondaryText),
+                style: TextStyle(
+                  fontSize: 15.5,
+                  color: AppColors.secondaryText,
+                ),
               ),
               const SizedBox(height: 10),
               const Text(
@@ -354,10 +356,8 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
 
       final selection = await showDialog<PengampuSelectionResult>(
         context: context,
-        builder: (_) => PilihPengampuDialog(
-          kelas: kelas,
-          controller: widget.controller,
-        ),
+        builder: (_) =>
+            PilihPengampuDialog(kelas: kelas, controller: widget.controller),
       );
       if (selection == null || !mounted) return null;
 
@@ -420,6 +420,28 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
     }
   }
 
+  Future<void> _setArsipKelas(AdminKelasModel kelas) async {
+    final arsip = !widget.controller.arsip;
+    final confirmed = await showConfirmDialog(
+      context,
+      title: arsip ? 'Arsipkan kelas?' : 'Pulihkan kelas?',
+      message: arsip
+          ? 'Kelas "${kelas.nama}" akan disembunyikan dari guru dan murid. Anggota, tugas, dan nilai tetap tersimpan.'
+          : 'Kelas "${kelas.nama}" akan terlihat lagi oleh guru dan murid.',
+    );
+    if (!mounted || !confirmed || _isMutating) return;
+    setState(() => _isMutating = true);
+    try {
+      final err = await widget.controller.setArsipKelas(kelas.kodeKelas, arsip);
+      _showSnack(
+        err ??
+            (arsip ? 'Kelas berhasil diarsipkan' : 'Kelas berhasil dipulihkan'),
+      );
+    } finally {
+      if (mounted) setState(() => _isMutating = false);
+    }
+  }
+
   void _openClassDetail(AdminKelasModel kelas) {
     final trail = ['Admin', 'Kelas', kelas.nama];
     openPage(
@@ -432,6 +454,27 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
         onChangeBanner: _openChangeBannerDialog,
       ),
       routeName: 'admin-kelas-detail',
+    );
+  }
+
+  Widget _buildKelasTabs() {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final arsip in [false, true])
+          ChoiceChip(
+            label: Text(arsip ? 'Arsip' : 'Kelas Aktif'),
+            selected: widget.controller.arsip == arsip,
+            onSelected: _isMutating
+                ? null
+                : (selected) {
+                    if (!selected) return;
+                    _nameFilterController.clear();
+                    widget.controller.loadAllKelas(arsip: arsip);
+                  },
+          ),
+      ],
     );
   }
 
@@ -459,6 +502,8 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    _buildKelasTabs(),
+                    const SizedBox(height: 12),
                     Text(
                       ctrl.kelasError!,
                       textAlign: TextAlign.center,
@@ -479,18 +524,21 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
           return LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-              final hPad = responsiveHorizontalInset(
-                width,
-                maxWidth: 960,
-              );
+              final hPad = responsiveHorizontalInset(width, maxWidth: 960);
+              final showTitle = width >= ResponsiveBreakpoints.medium &&
+                  constraints.maxHeight >= ResponsiveBreakpoints.compact;
 
               return Column(
                 children: [
                   Padding(
-                    padding: EdgeInsets.fromLTRB(hPad, 12, hPad, 8),
+                    padding: EdgeInsets.fromLTRB(hPad, showTitle ? 12 : 8, hPad, 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (showTitle) ...[
+                          _buildKelasTabs(),
+                          const SizedBox(height: 16),
+                        ],
                         SizedBox(
                           width: double.infinity,
                           child: Wrap(
@@ -499,50 +547,54 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: [
-                              const Text(
-                                'Daftar Kelas Sekolah',
-                                style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.text,
-                                ),
-                              ),
+                              if (showTitle)
+                                Text(
+                                  ctrl.arsip ? 'Arsip Kelas' : 'Daftar Kelas Aktif',
+                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.text,
+                                  ),
+                                )
+                              else
+                                _buildKelasTabs(),
                               Wrap(
                                 spacing: 8,
                                 runSpacing: 6,
                                 children: [
-                                  ElevatedButton.icon(
-                                    key: const Key(
-                                      'admin_upload_csv_kelas_button',
+                                  if (!ctrl.arsip) ...[
+                                    ElevatedButton.icon(
+                                      key: const Key(
+                                        'admin_upload_csv_kelas_button',
+                                      ),
+                                      onPressed: _isMutating
+                                          ? null
+                                          : _openUploadCsvDialog,
+                                      icon: const Icon(
+                                        Icons.upload_file_outlined,
+                                        size: 18,
+                                      ),
+                                      label: const Text('Upload CSV'),
+                                      style: AppTheme.softCompactButton,
                                     ),
-                                    onPressed: _isMutating
-                                        ? null
-                                        : _openUploadCsvDialog,
-                                    icon: const Icon(
-                                      Icons.upload_file_outlined,
-                                      size: 18,
+                                    ElevatedButton.icon(
+                                      key: const Key('admin_add_kelas_button'),
+                                      onPressed: _isMutating
+                                          ? null
+                                          : _openCreateKelasDialog,
+                                      icon: const Icon(
+                                        Icons.add_box_outlined,
+                                        size: 18,
+                                      ),
+                                      label: const Text('Tambah Kelas'),
+                                      style: AppTheme.softCompactButton,
                                     ),
-                                    label: const Text('Upload CSV'),
-                                    style: AppTheme.softCompactButton,
-                                  ),
-                                  ElevatedButton.icon(
-                                    key: const Key('admin_add_kelas_button'),
-                                    onPressed: _isMutating
-                                        ? null
-                                        : _openCreateKelasDialog,
-                                    icon: const Icon(
-                                      Icons.add_box_outlined,
-                                      size: 18,
-                                    ),
-                                    label: const Text('Tambah Kelas'),
-                                    style: AppTheme.softCompactButton,
-                                  ),
+                                  ],
                                 ],
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 8),
                         TextField(
                           key: const Key('admin_filter_nama_kelas'),
                           controller: _nameFilterController,
@@ -721,7 +773,9 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                                           padding: const EdgeInsets.all(24),
                                           child: Text(
                                             allKelas.isEmpty
-                                                ? 'Belum ada kelas terdaftar'
+                                                ? (ctrl.arsip
+                                                      ? 'Belum ada kelas yang diarsipkan'
+                                                      : 'Belum ada kelas terdaftar')
                                                 : 'Tidak ada kelas yang sesuai dengan filter',
                                             textAlign: TextAlign.center,
                                             style: const TextStyle(
@@ -749,17 +803,27 @@ class _AdminKelasScreenState extends State<AdminKelasScreen> {
                                 return ClassCard(
                                   data: item.toClassItem(),
                                   baseUrl: widget.kelasRepository?.baseUrl,
-                                  onTap: () => _openClassDetail(item),
+                                  onTap: ctrl.arsip
+                                      ? null
+                                      : () => _openClassDetail(item),
                                   menuItems: [
+                                    if (!ctrl.arsip) ...[
+                                      (
+                                        label: 'Ubah pengampu',
+                                        onSelected: () =>
+                                            _openChangePengampuDialog(item),
+                                      ),
+                                      (
+                                        label: 'Ubah banner kelas',
+                                        onSelected: () =>
+                                            _openChangeBannerDialog(item),
+                                      ),
+                                    ],
                                     (
-                                      label: 'Ubah pengampu',
-                                      onSelected: () =>
-                                          _openChangePengampuDialog(item),
-                                    ),
-                                    (
-                                      label: 'Ubah banner kelas',
-                                      onSelected: () =>
-                                          _openChangeBannerDialog(item),
+                                      label: ctrl.arsip
+                                          ? 'Pulihkan kelas'
+                                          : 'Arsipkan kelas',
+                                      onSelected: () => _setArsipKelas(item),
                                     ),
                                   ],
                                 );

@@ -34,7 +34,9 @@ class ClassDetailScreen extends StatefulWidget {
 
 class _ClassDetailScreenState extends State<ClassDetailScreen> with ClassUpdates<ClassDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.classData.code;
+  String get classCode => widget.controller == null || widget.classData.diarsipkan
+      ? ''
+      : widget.classData.code;
 
   @override
   bool get refreshBlocked => _isLoading;
@@ -249,6 +251,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> with ClassUpdates
               context,
               breadcrumb: [...widget.breadcrumb, m.title],
               page: MateriDetailScreen(
+                diarsipkan: widget.classData.diarsipkan,
                 kodeKelas: widget.classData.code,
                 materi: m,
                 baseUrl: widget.controller?.baseUrl,
@@ -297,6 +300,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> with ClassUpdates
                 context,
                 breadcrumb: [...widget.breadcrumb, tugas.title],
                 page: TugasDetailScreen(
+                  diarsipkan: widget.classData.diarsipkan,
                   kodeKelas: widget.classData.code,
                   tugas: tugas,
                   controller: widget.controller,

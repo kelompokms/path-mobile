@@ -44,7 +44,9 @@ class PengumpulanPenilaianScreen extends StatefulWidget {
 class _PengumpulanPenilaianScreenState
     extends State<PengumpulanPenilaianScreen> with ClassUpdates<PengumpulanPenilaianScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.classData.code;
+  String get classCode => widget.controller == null || widget.classData.diarsipkan
+      ? ''
+      : widget.classData.code;
 
   @override
   int? get watchedTask => _postinganId;
@@ -903,119 +905,121 @@ class _PengumpulanPenilaianScreenState
           PengumpulanStatus.tidakMengumpulkan,
         ]),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Switch(
-              key: const Key('menerima_kiriman_switch'),
-              value: _tugas.acceptSubmissions,
-              onChanged: _isTogglingAccept ? null : _toggleAcceptSubmissions,
-            ),
-            const SizedBox(width: 8),
-            const Flexible(
-              child: Text(
-                'Menerima kiriman',
-                style: TextStyle(fontSize: 15.5, color: AppColors.text),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            FilledButton(
-              onPressed: () {
-                _tugas.pengumpulan
-                  ..clear()
-                  ..addAll(_items);
-                openPage(
-                  context,
-                  breadcrumb: [
-                    'Pengajar',
-                    widget.classData.title,
-                    _tugasTitle,
-                    'Koreksi AI',
-                  ],
-                  page: KoreksiAiScreen(
-                    classData: widget.classData,
-                    tugas: _tugas,
-                    controller: widget.controller,
-                    onAccepted: (scores) async {
-                      for (final p in _items) {
-                        final s = scores[p.keyId];
-                        if (s != null) {
-                          _controllerFor(p).text = '$s';
-                        }
-                      }
-                      return _saveScores(overrideScores: scores);
-                    },
-                  ),
-                );
-              },
-              style: FilledButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                ),
-                padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      'Koreksi menggunakan AI',
-                      style: TextStyle(fontSize: 15.5),
-                    ),
-                  ),
-                  SizedBox(width: 6),
-                  Icon(Icons.chevron_right, size: 18),
-                ],
-              ),
-            ),
-            if (_canFetch) ...[
-              ElevatedButton.icon(
-                key: const Key('cek_kemiripan_ai_button'),
-                style: AppTheme.softCompactButton,
-                onPressed: _checkingAi || _submittedCount < 2
-                    ? null
-                    : () => _runAiAssessmentCheck(isSimilarity: true),
-                icon: const Icon(Icons.compare_arrows, size: 16),
-                label: const Text('Cek Kemiripan'),
-              ),
-              ElevatedButton.icon(
-                key: const Key('cek_indikasi_ai_button'),
-                style: AppTheme.softCompactButton,
-                onPressed: _checkingAi || _submittedCount < 1
-                    ? null
-                    : () => _runAiAssessmentCheck(isSimilarity: false),
-                icon: const Icon(Icons.psychology_outlined, size: 16),
-                label: const Text('Cek Indikasi AI'),
-              ),
-            ],
-          ],
-        ),
-        if (_canFetch) ...[
-          const SizedBox(height: 6),
+        if (!widget.classData.diarsipkan) ...[
           Row(
             children: [
               Switch(
-                key: const Key('penilaian_ai_free_model_switch'),
-                value: _gunakanModelGratis,
-                onChanged: _checkingAi
-                    ? null
-                    : (v) => setState(() => _gunakanModelGratis = v),
+                key: const Key('menerima_kiriman_switch'),
+                value: _tugas.acceptSubmissions,
+                onChanged: _isTogglingAccept ? null : _toggleAcceptSubmissions,
               ),
               const SizedBox(width: 8),
               const Flexible(
                 child: Text(
-                  'Gunakan model AI gratis',
-                  style: TextStyle(fontSize: 14.5, color: AppColors.text),
+                  'Menerima kiriman',
+                  style: TextStyle(fontSize: 15.5, color: AppColors.text),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FilledButton(
+                onPressed: () {
+                  _tugas.pengumpulan
+                    ..clear()
+                    ..addAll(_items);
+                  openPage(
+                    context,
+                    breadcrumb: [
+                      'Pengajar',
+                      widget.classData.title,
+                      _tugasTitle,
+                      'Koreksi AI',
+                    ],
+                    page: KoreksiAiScreen(
+                      classData: widget.classData,
+                      tugas: _tugas,
+                      controller: widget.controller,
+                      onAccepted: (scores) async {
+                        for (final p in _items) {
+                          final s = scores[p.keyId];
+                          if (s != null) {
+                            _controllerFor(p).text = '$s';
+                          }
+                        }
+                        return _saveScores(overrideScores: scores);
+                      },
+                    ),
+                  );
+                },
+                style: FilledButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        'Koreksi menggunakan AI',
+                        style: TextStyle(fontSize: 15.5),
+                      ),
+                    ),
+                    SizedBox(width: 6),
+                    Icon(Icons.chevron_right, size: 18),
+                  ],
+                ),
+              ),
+              if (_canFetch) ...[
+                ElevatedButton.icon(
+                  key: const Key('cek_kemiripan_ai_button'),
+                  style: AppTheme.softCompactButton,
+                  onPressed: _checkingAi || _submittedCount < 2
+                      ? null
+                      : () => _runAiAssessmentCheck(isSimilarity: true),
+                  icon: const Icon(Icons.compare_arrows, size: 16),
+                  label: const Text('Cek Kemiripan'),
+                ),
+                ElevatedButton.icon(
+                  key: const Key('cek_indikasi_ai_button'),
+                  style: AppTheme.softCompactButton,
+                  onPressed: _checkingAi || _submittedCount < 1
+                      ? null
+                      : () => _runAiAssessmentCheck(isSimilarity: false),
+                  icon: const Icon(Icons.psychology_outlined, size: 16),
+                  label: const Text('Cek Indikasi AI'),
+                ),
+              ],
+            ],
+          ),
+          if (_canFetch) ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Switch(
+                  key: const Key('penilaian_ai_free_model_switch'),
+                  value: _gunakanModelGratis,
+                  onChanged: _checkingAi
+                      ? null
+                      : (v) => setState(() => _gunakanModelGratis = v),
+                ),
+                const SizedBox(width: 8),
+                const Flexible(
+                  child: Text(
+                    'Gunakan model AI gratis',
+                    style: TextStyle(fontSize: 14.5, color: AppColors.text),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
         const SizedBox(height: 12),
         SizedBox(
@@ -1044,26 +1048,27 @@ class _PengumpulanPenilaianScreenState
                   onChanged: (v) => setState(() => _filter = v ?? 'Semua'),
                 ),
               ),
-              FilledButton(
-                key: const Key('simpan_nilai_button'),
-                onPressed: _isSaving || _items.isEmpty ? null : _saveScores,
-                style: FilledButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+              if (!widget.classData.diarsipkan)
+                FilledButton(
+                  key: const Key('simpan_nilai_button'),
+                  onPressed: _isSaving || _items.isEmpty ? null : _saveScores,
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: _isSaving
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('Simpan'),
                 ),
-                child: _isSaving
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Text('Simpan'),
-              ),
             ],
           ),
         ),
@@ -1205,26 +1210,28 @@ class _PengumpulanPenilaianScreenState
               const SizedBox(width: 8),
               SizedBox(
                 width: scoreBoxWidth,
-                child: TextField(
-                  key: ValueKey('nilai_input_${item.keyId}'),
-                  controller: _controllerFor(item),
-                  textAlign: TextAlign.right,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => _saveScores(),
-                  style: const TextStyle(
-                    fontSize: 15.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.text,
-                  ),
-                  decoration: const InputDecoration(
-                    hintText: '...',
-                    isDense: true,
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
+                child: widget.classData.diarsipkan
+                    ? Text(item.score?.toString() ?? '-', textAlign: TextAlign.right)
+                    : TextField(
+                      key: ValueKey('nilai_input_${item.keyId}'),
+                      controller: _controllerFor(item),
+                      textAlign: TextAlign.right,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _saveScores(),
+                      style: const TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
+                      decoration: const InputDecoration(
+                        hintText: '...',
+                        isDense: true,
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
               ),
               Text(
                 '/${_tugas.points}',

@@ -16,6 +16,7 @@ class KelasModel {
   final String namaPengampu;
   final String dibuat;
   final bool guru;
+  final bool diarsipkan;
   final String banner;
 
   KelasModel({
@@ -30,6 +31,7 @@ class KelasModel {
     this.namaPengampu = '',
     required this.dibuat,
     this.guru = false,
+    this.diarsipkan = false,
     this.banner = '',
   }) : pengampu = pengampu ?? pembuat ?? 0;
 
@@ -46,6 +48,7 @@ class KelasModel {
     String? namaPengampu,
     String? dibuat,
     bool? guru,
+    bool? diarsipkan,
     String? banner,
   }) {
     return KelasModel(
@@ -59,6 +62,7 @@ class KelasModel {
       namaPengampu: namaPengampu ?? this.namaPengampu,
       dibuat: dibuat ?? this.dibuat,
       guru: guru ?? this.guru,
+      diarsipkan: diarsipkan ?? this.diarsipkan,
       banner: banner ?? this.banner,
     );
   }
@@ -92,6 +96,7 @@ class KelasModel {
       banner: resolvedBanner,
       code: kodeKelas,
       isGuru: guru,
+      diarsipkan: diarsipkan,
     );
   }
 
@@ -110,6 +115,7 @@ class KelasModel {
       namaPengampu: json['nama_pengampu'] as String? ?? '',
       dibuat: json['dibuat']?.toString() ?? '',
       guru: json['guru'] as bool? ?? false,
+      diarsipkan: json['diarsipkan'] == true,
       banner: rawBanner,
     );
   }

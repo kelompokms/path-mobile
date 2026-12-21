@@ -21,12 +21,14 @@ class KelasRepository {
   String _extractMessage(String body, String fallback) =>
       extractApiErrorMessage(body, fallback);
 
-  Future<(List<KelasModel>?, String?)> getListKelas({bool? guru}) async {
+  Future<(List<KelasModel>?, String?)> getListKelas({bool? guru, bool arsip = false}) async {
     try {
       final baseUri = _client.uri('/kelas');
-      final uri = guru == null
-          ? baseUri
-          : baseUri.replace(queryParameters: {'guru': guru.toString()});
+      final params = {
+        if (guru != null) 'guru': guru.toString(),
+        if (arsip) 'arsip': 'true',
+      };
+      final uri = params.isEmpty ? baseUri : baseUri.replace(queryParameters: params);
       final response = await _client
           .get(uri)
           .timeout(const Duration(seconds: 10));
@@ -40,6 +42,7 @@ class KelasRepository {
       var kelasList = data
           .map((x) => KelasModel.fromJson(x as Map<String, dynamic>))
           .toList();
+      kelasList = kelasList.where((k) => k.diarsipkan == arsip).toList();
       if (guru != null) {
         kelasList = kelasList.where((k) => k.guru == guru).toList();
       }

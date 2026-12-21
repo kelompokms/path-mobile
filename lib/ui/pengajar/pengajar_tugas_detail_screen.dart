@@ -38,7 +38,9 @@ class PengajarTugasDetailScreen extends StatefulWidget {
 
 class _PengajarTugasDetailScreenState extends State<PengajarTugasDetailScreen> with ClassUpdates<PengajarTugasDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.classData.code;
+  String get classCode => widget.controller == null || widget.classData.diarsipkan
+      ? ''
+      : widget.classData.code;
 
   @override
   Future<void> refreshClass() async {

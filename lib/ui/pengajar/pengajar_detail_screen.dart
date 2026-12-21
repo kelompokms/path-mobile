@@ -39,7 +39,9 @@ class PengajarDetailScreen extends StatefulWidget {
 
 class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassUpdates<PengajarDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.classData.code;
+  String get classCode => widget.controller == null || widget.classData.diarsipkan
+      ? ''
+      : widget.classData.code;
 
   @override
   bool get refreshBlocked => _isLoading;
@@ -48,7 +50,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   Future<void> refreshClass() => _loadPosts(silent: true);
 
   late ClassItem _class;
-  bool get _isGuru => _class.isGuru;
+  bool get _canEdit => _class.isGuru && !_class.diarsipkan;
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -71,7 +73,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<void> _editKelas() async {
-    if (!_isGuru) return;
+    if (!_canEdit) return;
     final updated = await editKelasWithDialog(
       context,
       _class,
@@ -83,7 +85,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<void> _changeBanner() async {
-    if (!_isGuru && !(widget.controller?.isAdmin ?? false)) return;
+    if (!_canEdit && !(widget.controller?.isAdmin ?? false)) return;
     final updated = await changeKelasBannerWithDialog(
       context,
       _class,
@@ -142,7 +144,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<bool> _handleMateriCreated(MateriPengajar materi) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final ctrl = widget.controller;
     if (ctrl != null) {
       final (created, err) = await ctrl.createMateri(
@@ -175,7 +177,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<bool> _handleTugasCreated(TugasPengajar tugas) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final ctrl = widget.controller;
     if (ctrl != null) {
       final (created, err) = await ctrl.createTugas(
@@ -213,7 +215,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
     TugasPengajar target,
     TugasPengajar draft,
   ) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final ctrl = widget.controller;
     PostinganModel? savedModel;
     if (ctrl != null) {
@@ -257,7 +259,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<bool> _editMateri(MateriPengajar m) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final result =
         await showDialog<
           ({String title, String description, List<LampiranItem> lampiran})
@@ -312,7 +314,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<bool> _deleteMateri(MateriPengajar m) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final confirmed = await showConfirmDialog(
       context,
       title: 'Hapus Materi',
@@ -337,7 +339,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Future<bool> _deleteTugas(TugasPengajar t) async {
-    if (!_isGuru) return false;
+    if (!_canEdit) return false;
     final confirmed = await showConfirmDialog(
       context,
       title: 'Hapus Tugas',
@@ -374,7 +376,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
             maxWidth: 960,
           );
           final canManageClass =
-              _isGuru || (widget.controller?.isAdmin ?? false);
+              !_class.diarsipkan && (_class.isGuru || (widget.controller?.isAdmin ?? false));
           final tabBar = TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
@@ -411,10 +413,10 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
                         classData: _class,
                         baseUrl: widget.controller?.baseUrl,
                         showCodePill: true,
-                        onCodePillTap: _isGuru
+                        onCodePillTap: _canEdit
                             ? () => showClassCodeDialog(context, _class)
                             : null,
-                        onEditClass: _isGuru ? _editKelas : null,
+                        onEditClass: _canEdit ? _editKelas : null,
                         onChangeBanner: canManageClass ? _changeBanner : null,
                       ),
                     ),
@@ -445,13 +447,13 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
                   loadMembers: widget.controller == null
                       ? null
                       : () => widget.controller!.getListAnggota(_class.code),
-                  onPromoteToGuru: _isGuru && widget.controller != null
+                  onPromoteToGuru: _canEdit && widget.controller != null
                       ? (member) => widget.controller!.promoteToGuru(
                           _class.code,
                           member.penggunaId,
                         )
                       : null,
-                  onDemoteToMurid: _isGuru && widget.controller != null
+                  onDemoteToMurid: _canEdit && widget.controller != null
                       ? (member) => widget.controller!.demoteToMurid(
                           _class.code,
                           member.penggunaId,
@@ -474,7 +476,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Widget _buildMateriTab(double horizontalPadding) {
-    final header = _isGuru
+    final header = _canEdit
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: SizedBox(
@@ -557,19 +559,20 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
                     _materiList[i].title,
                   ],
                   page: PengajarMateriDetailScreen(
+                    diarsipkan: _class.diarsipkan,
                     kodeKelas: widget.classData.code,
                     materi: _materiList[i],
-                    isGuru: _isGuru,
+                    isGuru: _class.isGuru,
                     controller: widget.controller,
                     jenjang: _class.grade,
                     baseUrl: widget.controller?.baseUrl,
-                    onEdit: _isGuru ? () => _editMateri(_materiList[i]) : null,
+                    onEdit: _canEdit ? () => _editMateri(_materiList[i]) : null,
                     onDelete:
-                        _isGuru ? () => _deleteMateri(_materiList[i]) : null,
+                        _canEdit ? () => _deleteMateri(_materiList[i]) : null,
                   ),
                 ),
-                menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
-                onMenuItemSelected: _isGuru
+                menuLabels: _canEdit ? const ['Edit', 'Hapus'] : null,
+                onMenuItemSelected: _canEdit
                     ? (idx) {
                         if (idx == 0) {
                           _editMateri(_materiList[i]);
@@ -586,7 +589,7 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
   }
 
   Widget _buildTugasTab(double horizontalPadding) {
-    final header = _isGuru
+    final header = _canEdit
         ? Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: SizedBox(
@@ -672,18 +675,18 @@ class _PengajarDetailScreenState extends State<PengajarDetailScreen> with ClassU
                   page: PengajarTugasDetailScreen(
                     classData: _class,
                     tugas: _tugasList[i],
-                    isGuru: _isGuru,
+                    isGuru: _class.isGuru,
                     controller: widget.controller,
                     baseUrl: widget.controller?.baseUrl,
-                    onEdited: _isGuru
+                    onEdited: _canEdit
                         ? (draft) => _handleTugasEdited(_tugasList[i], draft)
                         : null,
                     onDelete:
-                        _isGuru ? () => _deleteTugas(_tugasList[i]) : null,
+                        _canEdit ? () => _deleteTugas(_tugasList[i]) : null,
                   ),
                 ),
-                menuLabels: _isGuru ? const ['Edit', 'Hapus'] : null,
-                onMenuItemSelected: _isGuru
+                menuLabels: _canEdit ? const ['Edit', 'Hapus'] : null,
+                onMenuItemSelected: _canEdit
                     ? (idx) {
                         if (idx == 0) {
                           openPage(

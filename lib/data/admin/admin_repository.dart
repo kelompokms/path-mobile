@@ -43,12 +43,14 @@ class AdminRepository {
   }
 
   Future<(List<AdminKelasModel>?, String?)> getAllKelas({
+    bool arsip = false,
     String? tahunAjaran,
     int? tingkat,
     String? nama,
   }) async {
     try {
       final queryParams = <String, String>{};
+      if (arsip) queryParams['arsip'] = 'true';
       final normalizedYear = tahunAjaran?.trim() ?? '';
       if (normalizedYear.isNotEmpty) {
         queryParams['tahun_ajaran'] = normalizedYear;
@@ -230,6 +232,31 @@ class AdminRepository {
     }
   }
 
+  Future<String?> setArsipKelas(String kodeKelas, bool arsip) async {
+    try {
+      final code = Uri.encodeComponent(kodeKelas);
+      final response = await _client
+          .patch(
+            _client
+                .uri('/admin/kelas/$code/arsip')
+                .replace(queryParameters: {'arsip': arsip.toString()}),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode != 204) {
+        return _extractMessage(
+          response.body,
+          'Gagal mengubah status arsip kelas',
+        );
+      }
+      return null;
+    } on TimeoutException {
+      return 'Request timed out. Please try again.';
+    } catch (e) {
+      return 'Network error: $e';
+    }
+  }
+
   Future<String?> updatePengampuKelas(String kodeKelas, int? pengampuId) async {
     try {
       final encodedCode = Uri.encodeComponent(kodeKelas);
@@ -304,10 +331,7 @@ class AdminRepository {
       }
 
       if (response.statusCode != 200 && response.statusCode != 201) {
-        return _extractMessage(
-          response.body,
-          'Gagal memperbarui banner kelas',
-        );
+        return _extractMessage(response.body, 'Gagal memperbarui banner kelas');
       }
       return null;
     } on TimeoutException {

@@ -15,6 +15,7 @@ class ClassItem {
   final int? coverIndex;
   final String code;
   final bool isGuru;
+  final bool diarsipkan;
   final String? banner;
 
   const ClassItem({
@@ -25,6 +26,7 @@ class ClassItem {
     this.coverIndex,
     this.code = 'ABC123',
     this.isGuru = false,
+    this.diarsipkan = false,
     this.banner,
   });
 
@@ -36,6 +38,7 @@ class ClassItem {
     int? coverIndex,
     String? code,
     bool? isGuru,
+    bool? diarsipkan,
     String? banner,
   }) {
     return ClassItem(
@@ -46,6 +49,7 @@ class ClassItem {
       coverIndex: coverIndex ?? this.coverIndex,
       code: code ?? this.code,
       isGuru: isGuru ?? this.isGuru,
+      diarsipkan: diarsipkan ?? this.diarsipkan,
       banner: banner ?? this.banner,
     );
   }

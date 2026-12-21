@@ -75,8 +75,8 @@ class PengajarRepository {
   String _extractMessage(String body, String fallback) =>
       extractApiErrorMessage(body, fallback);
 
-  Future<(List<KelasModel>?, String?)> getListKelas() {
-    return _kelasRepo.getListKelas(guru: true);
+  Future<(List<KelasModel>?, String?)> getListKelas({bool arsip = false}) {
+    return _kelasRepo.getListKelas(guru: true, arsip: arsip);
   }
 
   Future<(List<AnggotaKelasModel>?, String?)> getListAnggota(

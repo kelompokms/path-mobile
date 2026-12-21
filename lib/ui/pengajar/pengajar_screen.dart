@@ -3,6 +3,7 @@ import 'package:path_mobile/ui/core/app_theme.dart';
 import 'package:path_mobile/ui/core/class_card.dart';
 import 'package:path_mobile/ui/core/page_frame.dart';
 import 'package:path_mobile/ui/core/responsive.dart';
+import 'package:path_mobile/ui/kelas/arsip_kelas_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_controller.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_detail_screen.dart';
 import 'package:path_mobile/ui/pengajar/pengajar_items.dart';
@@ -26,6 +27,7 @@ class PengajarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageFrame(
       breadcrumb: const ['Pengajar'],
+      actions: [ArsipKelasButton(pengajarController: controller)],
       child: TeachingClassesSection(
         controller: controller,
         breadcrumbRoot: 'Pengajar',

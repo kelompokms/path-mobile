@@ -136,12 +136,9 @@ class ProfilRepository {
     }
   }
 
-  Future<String?> resetPassword(String oldPassword, String newPassword) async {
+  Future<String?> resetPassword(String newPassword) async {
     try {
-      final req = ResetPasswordRequest(
-        oldPassword: oldPassword,
-        newPassword: newPassword,
-      );
+      final req = ResetPasswordRequest(newPassword: newPassword);
       final response = await _client
           .post(
             _client.uri('/pengguna/reset-password'),
