@@ -679,6 +679,10 @@ void main() {
         expect(find.text('soal_revisi.pdf'), findsOneWidget);
         expect(find.text('https://example.org/tugas-baru'), findsOneWidget);
 
+        // Let the success snackbar clear before opening the form again.
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+
         // Edit again and clear all attachments -> sends []
         await tester.tap(find.byTooltip('Edit tugas'));
         await tester.pumpAndSettle();
@@ -691,7 +695,7 @@ void main() {
         await tester.pumpAndSettle();
 
         await tester.ensureVisible(find.text('Simpan'));
-        await tester.tap(find.text('Simpan'));
+        await tester.tap(find.text('Simpan').hitTestable());
         await tester.pumpAndSettle();
 
         expect(patchCalls, hasLength(2));

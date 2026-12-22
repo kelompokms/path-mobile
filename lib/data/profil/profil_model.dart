@@ -120,18 +120,11 @@ class UpdatePhoneRequest {
 }
 
 class ResetPasswordRequest {
-  final String oldPassword;
   final String newPassword;
 
-  const ResetPasswordRequest({
-    required this.oldPassword,
-    required this.newPassword,
-  });
+  const ResetPasswordRequest({required this.newPassword});
 
-  Map<String, dynamic> toJson() => {
-    'old_password': oldPassword,
-    'new_password': newPassword,
-  };
+  Map<String, dynamic> toJson() => {'new_password': newPassword};
 }
 
 class BantuanKontenModel {

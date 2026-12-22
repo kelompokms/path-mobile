@@ -17,9 +17,11 @@ class MateriDetailScreen extends StatefulWidget {
   final KelasController? controller;
   final String jenjang;
   final String kodeKelas;
+  final bool diarsipkan;
 
   const MateriDetailScreen({
     super.key,
+    this.diarsipkan = false,
     required this.materi,
     this.baseUrl,
     this.controller,
@@ -33,7 +35,9 @@ class MateriDetailScreen extends StatefulWidget {
 
 class _MateriDetailScreenState extends State<MateriDetailScreen> with ClassUpdates<MateriDetailScreen> {
   @override
-  String get classCode => widget.controller == null ? '' : widget.kodeKelas;
+  String get classCode => widget.controller == null || widget.diarsipkan
+      ? ''
+      : widget.kodeKelas;
 
   late MateriData _materi = widget.materi;
 
@@ -509,7 +513,7 @@ class _MateriDetailScreenState extends State<MateriDetailScreen> with ClassUpdat
               FileCard.fromItem(item, baseUrl: widget.baseUrl),
               const SizedBox(height: 10),
             ],
-            if (!_showAi) ...[
+            if (!widget.diarsipkan && !_showAi) ...[
               const SizedBox(height: 6),
               ElevatedButton(
                 onPressed: () => setState(() => _showAi = true),

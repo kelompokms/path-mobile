@@ -15,7 +15,7 @@ Future<void> showClassCodeDialog(BuildContext context, ClassItem classData) {
       shape: AppTheme.cardShape(radius: AppTheme.dialogRadius),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 14, 14, 18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -24,12 +24,14 @@ Future<void> showClassCodeDialog(BuildContext context, ClassItem classData) {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Kode kelas',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.text,
+                  const Expanded(
+                    child: Text(
+                      'Kode kelas',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
                     ),
                   ),
                   IconButton(

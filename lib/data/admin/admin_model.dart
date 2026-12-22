@@ -8,6 +8,7 @@ class AdminPenggunaModel {
   final String phone;
   final String profilePicture;
   final String role;
+  final DateTime? passwordDiubah;
   final List<String> kelas;
 
   const AdminPenggunaModel({
@@ -17,6 +18,7 @@ class AdminPenggunaModel {
     this.phone = '',
     this.profilePicture = '',
     required this.role,
+    this.passwordDiubah,
     this.kelas = const [],
   });
 
@@ -42,6 +44,9 @@ class AdminPenggunaModel {
       role: (json['role'] as String?)?.trim().isNotEmpty == true
           ? (json['role'] as String).trim().toLowerCase()
           : fallbackRole,
+      passwordDiubah: DateTime.tryParse(
+        json['password_diubah']?.toString() ?? '',
+      )?.toLocal(),
       kelas: parsedKelas,
     );
   }

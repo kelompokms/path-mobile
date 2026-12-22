@@ -80,11 +80,8 @@ void main() {
         {'phone': '+628123'},
       );
       expect(
-        const ResetPasswordRequest(
-          oldPassword: 'old',
-          newPassword: 'new',
-        ).toJson(),
-        {'old_password': 'old', 'new_password': 'new'},
+        const ResetPasswordRequest(newPassword: 'new').toJson(),
+        {'new_password': 'new'},
       );
     });
   });
@@ -195,7 +192,7 @@ void main() {
       expect(pfpErr, isNull);
       expect(pfpUpdated!.profilePicture, '/uploads/pfp/rin.png');
 
-      final resetErr = await repo.resetPassword('oldpw', 'newpw');
+      final resetErr = await repo.resetPassword('newpw');
       expect(resetErr, isNull);
 
       repo.logout();
@@ -209,7 +206,6 @@ void main() {
         'POST /pengguna/reset-password',
       ]);
       expect(jsonDecode(calls[4].body), {
-        'old_password': 'oldpw',
         'new_password': 'newpw',
       });
     });
@@ -233,7 +229,7 @@ void main() {
         )).$2,
         'Data tidak valid',
       );
-      expect(await errRepo.resetPassword('a', 'b'), 'Data tidak valid');
+      expect(await errRepo.resetPassword('b'), 'Data tidak valid');
 
       final timeoutRepo = ProfilRepository(
         HttpClient(client: MockClient((_) => throw TimeoutException('to'))),
@@ -243,7 +239,7 @@ void main() {
         'Request timed out. Please try again.',
       );
       expect(
-        await timeoutRepo.resetPassword('a', 'b'),
+        await timeoutRepo.resetPassword('b'),
         'Request timed out. Please try again.',
       );
     });
@@ -342,7 +338,7 @@ void main() {
       expect(ctrl.profil!.email, 'baru@example.com');
       expect(ctrl.profil!.phone, '0822');
 
-      expect(await ctrl.resetPassword('old', 'new'), isNull);
+      expect(await ctrl.resetPassword('new'), isNull);
 
       ctrl.logout();
       expect(ctrl.profil, isNull);

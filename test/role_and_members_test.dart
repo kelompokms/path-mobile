@@ -103,6 +103,15 @@ HttpClient _createMixedRoleClient({bool ignoreQueryFilter = false}) {
     client: MockClient((request) async {
       final path = request.url.path;
       if (path == '/kelas') {
+        if (request.url.queryParameters['arsip'] == 'true') {
+          return http.Response(
+            jsonEncode([
+              for (final kelas in allClasses)
+                {...kelas, 'diarsipkan': true, 'nama': 'Arsip ${kelas['nama']}'},
+            ]),
+            200,
+          );
+        }
         if (!ignoreQueryFilter) {
           final guruParam = request.url.queryParameters['guru'];
           if (guruParam == 'true') {
@@ -119,6 +128,21 @@ HttpClient _createMixedRoleClient({bool ignoreQueryFilter = false}) {
           }
         }
         return http.Response(jsonEncode(allClasses), 200);
+      }
+      if (path == '/kelas/BIO101/postingan/20/pengumpulan/saya') {
+        return http.Response(
+          jsonEncode({
+            'pengguna_id': 1,
+            'postingan_id': 20,
+            'submitted': true,
+            'lampiran': ['files/jawaban.pdf'],
+            'nilai': 90,
+          }),
+          200,
+        );
+      }
+      if (path == '/kelas/MAT202/postingan/20/pengumpulan') {
+        return http.Response(jsonEncode([]), 200);
       }
       if (path == '/kelas/BIO101' || path == '/kelas/MAT202') {
         final code = path.split('/').last;
@@ -142,6 +166,59 @@ HttpClient _createMixedRoleClient({bool ignoreQueryFilter = false}) {
 
 void main() {
   group('Role separation on DashboardScreen, KelasScreen & PengajarScreen', () {
+    for (final guru in [false, true]) {
+      testWidgets('Arsip kelas hanya baca untuk ${guru ? "guru" : "murid"}', (tester) async {
+        final client = _createMixedRoleClient();
+        final kCtrl = KelasController(KelasRepository(client));
+        final pCtrl = PengajarController(PengajarRepository(client));
+        addTearDown(kCtrl.dispose);
+        addTearDown(pCtrl.dispose);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: Scaffold(
+              body: KelasScreen(
+                controller: kCtrl,
+                pengajarController: pCtrl,
+                isGuruRole: guru,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        Future<void> tap(Finder finder) async {
+          await tester.ensureVisible(finder.first);
+          await tester.tap(finder.first);
+          await tester.pumpAndSettle();
+        }
+
+        final arsip = find.byKey(const Key('kelas_tab_arsip'));
+        await tap(arsip);
+        expect(tester.widget<ChoiceChip>(arsip).selected, isTrue);
+        expect(find.byKey(const Key('kelas_tab_diikuti')), findsOneWidget);
+        expect(find.byTooltip('Opsi kelas'), findsNothing);
+        expect(kCtrl.listKelas.any((k) => k.diarsipkan), isFalse);
+        expect(pCtrl.listKelas.any((k) => k.diarsipkan), isFalse);
+        await tap(find.text(guru ? 'Arsip Kelas Pengajar Matematika' : 'Arsip Kelas Siswa Biologi'));
+        expect(find.text('Arsip · Hanya baca'), findsOneWidget);
+        await tap(find.text('Tugas'));
+        await tap(find.text('Tugas Pertama'));
+        if (guru) {
+          await tap(find.text('Pengumpulan & Penilaian'));
+          expect(find.byKey(const Key('pengumpulan_status_filter')), findsOneWidget);
+          expect(find.byKey(const Key('simpan_nilai_button')), findsNothing);
+          expect(find.byKey(const Key('menerima_kiriman_switch')), findsNothing);
+          expect(find.text('Koreksi menggunakan AI'), findsNothing);
+          expect(find.byType(TextField), findsNothing);
+        } else {
+          expect(find.text('90/100'), findsOneWidget);
+          expect(find.textContaining('jawaban.pdf'), findsWidgets);
+          expect(find.text('Tarik Pengumpulan'), findsNothing);
+          expect(find.text('Tambah'), findsNothing);
+        }
+      });
+    }
+
     testWidgets(
       'separates enrolled and teaching/assistant classes cleanly even if API ignores query filter',
       (tester) async {
@@ -290,7 +367,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Buat Materi'), findsOneWidget);
-        expect(find.text('Kode kelas'), findsOneWidget);
+        expect(find.text('Kode: MAT202'), findsOneWidget);
 
         await tester.tap(find.text('Tugas'));
         await tester.pumpAndSettle();
@@ -570,6 +647,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('kelas_tab_mengajar')), findsNothing);
         expect(find.byKey(const Key('kelas_tab_mendampingi')), findsNothing);
+        final diikuti = find.byKey(const Key('kelas_tab_diikuti'));
+        final arsip = find.byKey(const Key('kelas_tab_arsip'));
+        expect(tester.widget<ChoiceChip>(diikuti).selected, isTrue);
+        await tester.tap(arsip);
+        await tester.pumpAndSettle();
+        expect(tester.widget<ChoiceChip>(arsip).selected, isTrue);
+        expect(find.text('Gabung Kelas'), findsNothing);
+        await tester.tap(diikuti);
+        await tester.pumpAndSettle();
         expect(find.text('Biologi X'), findsOneWidget);
         expect(find.text('Gabung Kelas'), findsOneWidget);
       },

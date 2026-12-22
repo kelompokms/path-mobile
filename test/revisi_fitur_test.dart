@@ -273,13 +273,22 @@ void main() {
         expect(find.byType(ClassDetailHeader), findsOneWidget);
         expect(find.text('Kode: KLS10A'), findsOneWidget);
         expect(find.byType(ClassCodeCard), findsNothing);
-        expect(find.widgetWithText(FilledButton, 'Buat Materi'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-
         await tester.tap(find.text('Kode: KLS10A'));
         await tester.pumpAndSettle();
         expect(find.text('Salin Kode'), findsOneWidget);
         expect(find.text('Salin Link Undangan'), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.close).last);
+        await tester.pumpAndSettle();
+        await tester.drag(find.byType(NestedScrollView), const Offset(0, -250));
+        await tester.pumpAndSettle();
+        expect(
+          find.ancestor(
+            of: find.text('Buat Materi').hitTestable(),
+            matching: find.bySubtype<FilledButton>(),
+          ),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
       },
     );
   });
@@ -819,7 +828,7 @@ void main() {
     );
   });
 
-  group('Poin 7 - Admin Logout moved to navbar', () {
+  group('Poin 7 - Admin logout via Profil', () {
     HttpClient createAdminClient() {
       return HttpClient(
         token: _makeJwt(id: 99, role: 'admin'),
@@ -848,7 +857,7 @@ void main() {
     }
 
     testWidgets(
-      'Admin logout is in BottomNavigationBar on mobile and NOT in PageFrame content header',
+      'Admin can cancel or confirm logout via Profil on mobile',
       (tester) async {
         final client = createAdminClient();
         final router = createRouter(httpClient: client);
@@ -870,23 +879,22 @@ void main() {
           ),
           findsNothing,
         );
-        expect(
-          find.descendant(
-            of: find.byType(BottomNavigationBar),
-            matching: find.byKey(const Key('admin_navbar_logout_button')),
-          ),
-          findsOneWidget,
-        );
+        await tester.tap(find.descendant(
+          of: find.byType(BottomNavigationBar),
+          matching: find.text('Profil'),
+        ));
+        await tester.pumpAndSettle();
+        expect(find.text('Keluar'), findsOneWidget);
 
         // Cancel logout keeps session active
-        await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
+        await tester.tap(find.text('Keluar'));
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(ElevatedButton, 'Tidak'));
         await tester.pumpAndSettle();
         expect(client.isAuthenticated, isTrue);
 
         // Confirm logout clears session and routes to /login
-        await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
+        await tester.tap(find.text('Keluar'));
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
         await tester.pumpAndSettle();
@@ -896,7 +904,7 @@ void main() {
     );
 
     testWidgets(
-      'Admin logout is in NavigationRail on desktop and logs out cleanly',
+      'Admin can log out via Profil on desktop',
       (tester) async {
         final client = createAdminClient();
         final router = createRouter(httpClient: client);
@@ -918,15 +926,14 @@ void main() {
           ),
           findsNothing,
         );
-        expect(
-          find.descendant(
-            of: find.byType(NavigationRail),
-            matching: find.byKey(const Key('admin_navbar_logout_button')),
-          ),
-          findsOneWidget,
-        );
+        await tester.tap(find.descendant(
+          of: find.byType(NavigationRail),
+          matching: find.text('Profil'),
+        ));
+        await tester.pumpAndSettle();
+        expect(find.text('Keluar'), findsOneWidget);
 
-        await tester.tap(find.byKey(const Key('admin_navbar_logout_button')));
+        await tester.tap(find.text('Keluar'));
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(ElevatedButton, 'Ya'));
         await tester.pumpAndSettle();

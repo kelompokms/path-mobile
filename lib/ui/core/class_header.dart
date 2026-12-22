@@ -102,7 +102,12 @@ class ClassDetailHeader extends StatelessWidget {
                                     icon: Icons.school_outlined,
                                     label: classData.grade,
                                   ),
-                                if (showCodePill &&
+                                if (classData.diarsipkan)
+                                  const _HeaderGlassBadge(
+                                    icon: Icons.lock_outline,
+                                    label: 'Arsip · Hanya baca',
+                                  )
+                                else if (showCodePill &&
                                     classData.code.trim().isNotEmpty)
                                   InkWell(
                                     onTap: onCodePillTap ?? () => _copyCode(context),

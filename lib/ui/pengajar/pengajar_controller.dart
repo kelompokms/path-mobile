@@ -51,6 +51,10 @@ class PengajarController extends ChangeNotifier {
     return int.tryParse(cleaned) ?? 10;
   }
 
+  Future<(List<KelasModel>?, String?)> getArsipKelas() {
+    return _repo.getListKelas(arsip: true);
+  }
+
   Future<void> getListKelas() async {
     if (_disposed) return;
     final seq = ++_loadSeq;

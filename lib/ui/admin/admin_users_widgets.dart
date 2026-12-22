@@ -97,6 +97,8 @@ class AdminUserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final diubah = user.passwordDiubah;
+    final format = MaterialLocalizations.of(context);
     final classSummary = user.kelas.isEmpty
         ? emptyClassLabel
         : '$classPrefix${user.kelas.join(', ')}';
@@ -173,10 +175,21 @@ class AdminUserCard extends StatelessWidget {
                       ),
                     ),
                   ],
+                  if (diubah != null)
+                    Text(
+                      'Password diubah ${format.formatMediumDate(diubah)} ${format.formatTimeOfDay(TimeOfDay.fromDateTime(diubah))}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.secondaryText,
+                      ),
+                    ),
                   const SizedBox(height: 4),
                   Text(
                     classSummary,
-                    style: const TextStyle(fontSize: 14.5, color: AppColors.text),
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      color: AppColors.text,
+                    ),
                   ),
                 ],
               ),
